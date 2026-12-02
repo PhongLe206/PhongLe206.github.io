@@ -1,7 +1,5 @@
-title: "Tên của bạn"
+title: "Portfolio cá nhân"
 description: "Ứng dụng, dự án và bài viết cá nhân"
 lang: vi
 theme: minima
-header_pages:
-  - apps.md
-  - bai-viet.md
+header_pages: []

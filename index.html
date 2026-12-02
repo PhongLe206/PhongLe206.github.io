@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ứng dụng, dự án và bài viết cá nhân.">
+  <title>Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f8f7f3;
+      --surface: #fffefa;
+      --ink: #182720;
+      --muted: #4e5e55;
+      --line: #cbd3ca;
+      --accent: #146449;
+      --tint: #e5f1e9;
+      --width: 66rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #141c18;
+        --surface: #1b2720;
+        --ink: #edf5ee;
+        --muted: #acbfb1;
+        --line: #3b5043;
+        --accent: #a0e2be;
+        --tint: #253c2e;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: .24em; }
+    a:hover { text-decoration-thickness: .14em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(calc(100% - 2.5rem), var(--width)); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .bar, nav { display: flex; align-items: center; flex-wrap: wrap; }
+    .bar { justify-content: space-between; gap: .55rem 1.5rem; padding-block: .95rem; }
+    nav { gap: .5rem clamp(.8rem, 3vw, 1.75rem); }
+    nav a, .identity { color: var(--ink); text-decoration: none; }
+    nav a { font-size: .91rem; padding-block: .35rem; }
+    nav a:hover, .identity:hover { text-decoration: underline; }
+    .identity { font-weight: 750; }
+    .skip { position: absolute; inset: .5rem auto auto .5rem; background: var(--surface); padding: .45rem .9rem; transform: translateY(-150%); }
+    .skip:focus { transform: none; }
+    .hero { padding-block: clamp(4rem, 10vw, 7.5rem) clamp(3.5rem, 8vw, 6.5rem); }
+    h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+    h1 { max-width: 17ch; font-size: clamp(3.25rem, 8vw, 7rem); letter-spacing: -.06em; line-height: 1.04; }
+    h2 { font-size: clamp(2rem, 4.8vw, 3.5rem); letter-spacing: -.04em; line-height: 1.14; }
+    h3 { font-size: 1.12rem; line-height: 1.45; }
+    .intro { color: var(--muted); max-width: 54ch; margin-top: 1.05rem; font-size: clamp(1rem, 2vw, 1.25rem); }
+    section { scroll-margin-top: 1.2rem; }
+    .section { border-top: 1px solid var(--line); padding-block: 1.75rem 3rem; }
+    .section-body { margin-top: 1.15rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+    .card, .empty { background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; padding: 1.2rem 1.35rem; }
+    .empty { color: var(--muted); }
+    .card p, .card .links { margin-top: .6rem; }
+    .card p { color: var(--muted); }
+    .card .meta { font-size: .85rem; color: var(--accent); }
+    .links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+    .social { margin-top: 1.4rem; }
+    .social a { background: var(--tint); padding: .4rem .8rem; border-radius: .5rem; }
+    .site-footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 32rem) {
+      .bar { align-items: flex-start; flex-direction: column; }
+      .wrap { width: calc(100% - 2rem); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Đến nội dung</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="identity" href="#gioi-thieu" id="brand">Portfolio</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#ung-dung">Ứng dụng</a>
+        <a href="#bai-viet">Bài viết</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="noi-dung" class="wrap">
+    <section class="hero" id="gioi-thieu" aria-labelledby="name">
+      <h1 id="name">Portfolio cá nhân</h1>
+      <p id="intro" class="intro">Nơi chia sẻ ứng dụng, dự án và bài viết cá nhân.</p>
+      <div id="social" class="links social" aria-label="Mạng xã hội" hidden></div>
+    </section>
+
+    <section class="section" id="ung-dung" aria-labelledby="apps-heading">
+      <h2 id="apps-heading">Ứng dụng</h2>
+      <div class="section-body" id="apps">
+        <p class="empty">Chưa có ứng dụng được đăng.</p>
+      </div>
+    </section>
+
+    <section class="section" id="bai-viet" aria-labelledby="posts-heading">
+      <h2 id="posts-heading">Bài viết</h2>
+      <div class="section-body" id="posts">
+        <p class="empty">Chưa có bài viết được đăng.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><a href="#gioi-thieu">Về đầu trang ↑</a></div>
+  </footer>
+
+  <!-- Cập nhật tên, link và nội dung trong khối JSON dưới đây. Xem README.md để lấy mẫu. -->
+  <script type="application/json" id="portfolio-data">
+  {
+    "name": "Portfolio cá nhân",
+    "intro": "Nơi chia sẻ ứng dụng, dự án và bài viết cá nhân.",
+    "social": [],
+    "apps": [],
+    "posts": []
+  }
+  </script>
+  <script>
+    const data = JSON.parse(document.getElementById("portfolio-data").textContent);
+
+    function makeElement(tag, text, className) {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      if (className) element.className = className;
+      return element;
+    }
+
+    function renderLinks(container, links) {
+      for (const link of links) {
+        if (!link.label || !link.url) continue;
+        let url;
+        try {
+          url = new URL(link.url, document.baseURI);
+        } catch {
+          continue;
+        }
+        const isLocalFile = location.protocol === "file:" && url.protocol === "file:";
+        if (!["https:", "http:"].includes(url.protocol) && !isLocalFile) continue;
+        const anchor = makeElement("a", link.label);
+        anchor.href = url.href;
+        container.append(anchor);
+      }
+      return container.childElementCount > 0;
+    }
+
+    function renderCards(id, items) {
+      if (!items.length) return;
+      const grid = makeElement("div", "", "grid");
+      for (const item of items) {
+        if (!item.title) continue;
+        const card = makeElement("article", "", "card");
+        card.append(makeElement("h3", item.title));
+        if (item.meta) card.append(makeElement("p", item.meta, "meta"));
+        if (item.description) card.append(makeElement("p", item.description));
+        const links = makeElement("div", "", "links");
+        if (renderLinks(links, item.links ?? [])) card.append(links);
+        grid.append(card);
+      }
+      if (grid.childElementCount) document.getElementById(id).replaceChildren(grid);
+    }
+
+    document.title = data.name;
+    document.getElementById("brand").textContent = data.name;
+    document.getElementById("name").textContent = data.name;
+    document.getElementById("intro").textContent = data.intro;
+    const social = document.getElementById("social");
+    social.hidden = !renderLinks(social, data.social);
+    renderCards("apps", data.apps);
+    renderCards("posts", data.posts);
+
+    async function loadPublishedPosts() {
+      if (location.protocol === "file:") return;
+      try {
+        const response = await fetch("./posts.json");
+        if (!response.ok) return;
+        const publishedPosts = await response.json();
+        renderCards("posts", [...publishedPosts, ...data.posts]);
+      } catch {
+        // Links entered directly in the HTML remain available without the Jekyll feed.
+      }
+    }
+
+    loadPublishedPosts();
+  </script>
+</body>
+</html>
