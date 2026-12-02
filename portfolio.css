@@ -91,12 +91,14 @@ h1 {
   font-weight: 750;
   line-height: 1.02;
   letter-spacing: -.063em;
+  text-wrap: balance;
 }
 .intro {
   max-width: 34ch;
   margin-top: 1.5rem;
   color: var(--muted);
   font-size: clamp(1.05rem, 1.6vw, 1.21rem);
+  text-wrap: balance;
 }
 .actions, .links { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
 .actions { margin-top: 2rem; }

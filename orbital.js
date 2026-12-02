@@ -31,8 +31,8 @@ if (context) {
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
     const centerX = width * .5;
-    const centerY = height * .51;
-    const scale = Math.min(width * .285, height * .39);
+    const centerY = height * .47;
+    const scale = Math.min(width * .285, height * .36);
     const slices = 96;
     const bands = 20;
     const points = Array.from({ length: bands }, (_, band) =>
