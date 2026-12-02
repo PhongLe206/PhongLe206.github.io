@@ -1,0 +1,7 @@
+title: "Tên của bạn"
+description: "Ứng dụng, dự án và bài viết cá nhân"
+lang: vi
+theme: minima
+header_pages:
+  - apps.md
+  - bai-viet.md
