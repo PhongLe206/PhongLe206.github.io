@@ -4,80 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ứng dụng, dự án và bài viết cá nhân.">
+  <meta name="theme-color" content="#090e18">
   <title>Portfolio</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --paper: #f8f7f3;
-      --surface: #fffefa;
-      --ink: #182720;
-      --muted: #4e5e55;
-      --line: #cbd3ca;
-      --accent: #146449;
-      --tint: #e5f1e9;
-      --width: 66rem;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #141c18;
-        --surface: #1b2720;
-        --ink: #edf5ee;
-        --muted: #acbfb1;
-        --line: #3b5043;
-        --accent: #a0e2be;
-        --tint: #253c2e;
-      }
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
-    a { color: var(--accent); text-underline-offset: .24em; }
-    a:hover { text-decoration-thickness: .14em; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    [hidden] { display: none !important; }
-    .wrap { width: min(calc(100% - 2.5rem), var(--width)); margin-inline: auto; }
-    .site-header { border-bottom: 1px solid var(--line); }
-    .bar, nav { display: flex; align-items: center; flex-wrap: wrap; }
-    .bar { justify-content: space-between; gap: .55rem 1.5rem; padding-block: .95rem; }
-    nav { gap: .5rem clamp(.8rem, 3vw, 1.75rem); }
-    nav a, .identity { color: var(--ink); text-decoration: none; }
-    nav a { font-size: .91rem; padding-block: .35rem; }
-    nav a:hover, .identity:hover { text-decoration: underline; }
-    .identity { font-weight: 750; }
-    .skip { position: absolute; inset: .5rem auto auto .5rem; background: var(--surface); padding: .45rem .9rem; transform: translateY(-150%); }
-    .skip:focus { transform: none; }
-    .hero { padding-block: clamp(4rem, 10vw, 7.5rem) clamp(3.5rem, 8vw, 6.5rem); }
-    h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
-    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
-    h1 { max-width: 17ch; font-size: clamp(3.25rem, 8vw, 7rem); letter-spacing: -.06em; line-height: 1.04; }
-    h2 { font-size: clamp(2rem, 4.8vw, 3.5rem); letter-spacing: -.04em; line-height: 1.14; }
-    h3 { font-size: 1.12rem; line-height: 1.45; }
-    .intro { color: var(--muted); max-width: 54ch; margin-top: 1.05rem; font-size: clamp(1rem, 2vw, 1.25rem); }
-    section { scroll-margin-top: 1.2rem; }
-    .section { border-top: 1px solid var(--line); padding-block: 1.75rem 3rem; }
-    .section-body { margin-top: 1.15rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
-    .card, .empty { background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; padding: 1.2rem 1.35rem; }
-    .empty { color: var(--muted); }
-    .card p, .card .links { margin-top: .6rem; }
-    .card p { color: var(--muted); }
-    .card .meta { font-size: .85rem; color: var(--accent); }
-    .links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
-    .social { margin-top: 1.4rem; }
-    .social a { background: var(--tint); padding: .4rem .8rem; border-radius: .5rem; }
-    .site-footer { border-top: 1px solid var(--line); padding-block: 1.25rem 2rem; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 32rem) {
-      .bar { align-items: flex-start; flex-direction: column; }
-      .wrap { width: calc(100% - 2rem); }
-    }
-  </style>
+  <link rel="stylesheet" href="./portfolio.css">
+  <script src="./orbital.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#noi-dung">Đến nội dung</a>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="identity" href="#gioi-thieu" id="brand">Portfolio</a>
-      <nav aria-label="Điều hướng chính">
-        <a href="#gioi-thieu">Giới thiệu</a>
+      <a class="identity" href="#gioi-thieu">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span id="brand">Portfolio cá nhân</span>
+      </a>
+      <nav class="navigation" aria-label="Điều hướng chính">
+        <a href="#gioi-thieu" aria-current="location">Giới thiệu</a>
         <a href="#ung-dung">Ứng dụng</a>
         <a href="#bai-viet">Bài viết</a>
       </nav>
@@ -86,28 +27,48 @@
 
   <main id="noi-dung" class="wrap">
     <section class="hero" id="gioi-thieu" aria-labelledby="name">
-      <h1 id="name">Portfolio cá nhân</h1>
-      <p id="intro" class="intro">Nơi chia sẻ ứng dụng, dự án và bài viết cá nhân.</p>
-      <div id="social" class="links social" aria-label="Mạng xã hội" hidden></div>
+      <div class="hero-copy">
+        <h1 id="name">Portfolio cá nhân</h1>
+        <p id="intro" class="intro">Nơi chia sẻ ứng dụng, dự án và bài viết cá nhân.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#ung-dung">Xem ứng dụng <span aria-hidden="true">↘</span></a>
+          <a class="button" href="#bai-viet">Đọc bài viết <span aria-hidden="true">↓</span></a>
+        </div>
+        <div id="social" class="links social" role="group" aria-label="Mạng xã hội" hidden></div>
+      </div>
+      <figure class="hero-graphic" aria-hidden="true">
+        <canvas id="orbital"></canvas>
+      </figure>
     </section>
 
-    <section class="section" id="ung-dung" aria-labelledby="apps-heading">
-      <h2 id="apps-heading">Ứng dụng</h2>
-      <div class="section-body" id="apps">
-        <p class="empty">Chưa có ứng dụng được đăng.</p>
-      </div>
-    </section>
+    <div class="content-grid">
+      <section class="collection" id="ung-dung" aria-labelledby="apps-heading">
+        <div class="collection-header">
+          <span class="collection-icon" aria-hidden="true">&lt;/&gt;</span>
+          <h2 id="apps-heading">Ứng dụng &amp; dự án</h2>
+        </div>
+        <div class="section-body" id="apps">
+          <p class="empty">Chưa có ứng dụng được đăng.</p>
+        </div>
+      </section>
 
-    <section class="section" id="bai-viet" aria-labelledby="posts-heading">
-      <h2 id="posts-heading">Bài viết</h2>
-      <div class="section-body" id="posts">
-        <p class="empty">Chưa có bài viết được đăng.</p>
-      </div>
-    </section>
+      <section class="collection" id="bai-viet" aria-labelledby="posts-heading">
+        <div class="collection-header">
+          <span class="collection-icon paper" aria-hidden="true">≡</span>
+          <h2 id="posts-heading">Bài viết</h2>
+        </div>
+        <div class="section-body" id="posts">
+          <p class="empty">Chưa có bài viết được đăng.</p>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap"><a href="#gioi-thieu">Về đầu trang ↑</a></div>
+    <div class="wrap footer-inner">
+      <span id="footer-name">Portfolio cá nhân</span>
+      <a href="#gioi-thieu">Về đầu trang <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 
   <!-- Cập nhật tên, link và nội dung trong khối JSON dưới đây. Xem README.md để lấy mẫu. -->
@@ -167,11 +128,24 @@
     document.title = data.name;
     document.getElementById("brand").textContent = data.name;
     document.getElementById("name").textContent = data.name;
+    document.getElementById("footer-name").textContent = data.name;
     document.getElementById("intro").textContent = data.intro;
     const social = document.getElementById("social");
     social.hidden = !renderLinks(social, data.social);
     renderCards("apps", data.apps);
     renderCards("posts", data.posts);
+
+    const navigationLinks = document.querySelectorAll(".navigation a");
+    function updateNavigation() {
+      const section = location.hash || "#gioi-thieu";
+      for (const link of navigationLinks) {
+        if (link.hash === section) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }
+
+    updateNavigation();
+    window.addEventListener("hashchange", updateNavigation);
 
     async function loadPublishedPosts() {
       if (location.protocol === "file:") return;
