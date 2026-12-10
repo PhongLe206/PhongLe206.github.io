@@ -3,15 +3,16 @@ layout: default
 title: Dự án
 description: "Mã nguồn, bản chạy thử và ghi chép triển khai các dự án."
 ---
+{% assign sorted_projects = site.projects | sort: 'order' %}
 <header class="page-heading">
-  <p class="page-eyebrow">INDEX // {{ site.data.projects.size }} DỰ ÁN</p>
+  <p class="page-eyebrow">INDEX // {{ sorted_projects.size }} DỰ ÁN</p>
   <h1>{{ page.title }}</h1>
   <p>{{ page.description | default: page.summary }}</p>
 </header>
 
 <section class="project-grid page-grid" aria-label="Danh sách dự án">
   <h2 class="visually-hidden">Các dự án</h2>
-  {% for project in site.data.projects %}
+  {% for project in sorted_projects %}
     {% include project-card.html project=project %}
   {% else %}
     <p class="empty-state">Chưa có dự án.</p>

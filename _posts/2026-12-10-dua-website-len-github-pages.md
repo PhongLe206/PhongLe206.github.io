@@ -2,6 +2,7 @@
 title: "Đưa website đầu tiên lên GitHub Pages"
 description: "Cách tạo địa chỉ github.io, bật xuất bản từ nhánh main và kiểm tra khi bản cập nhật chưa hiện."
 date: 2026-12-10 00:00:00 +0700
+tags: [github-pages, jekyll, huong-dan]
 ---
 
 GitHub Pages giúp bạn đưa một trang giới thiệu, blog hoặc danh mục dự án lên mạng từ các file trong một repository. Với website cá nhân, địa chỉ mặc định có dạng `https://<username>.github.io/`.

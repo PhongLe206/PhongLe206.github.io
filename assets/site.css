@@ -758,12 +758,66 @@ nav a[aria-current="page"]::after {
   line-height: 1.4;
 }
 
+.tag-list a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tag-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tag-count {
+  opacity: 0.75;
+}
+
+.post-tags {
+  margin-top: 0.55rem;
+}
+
+.article-tags {
+  margin-top: 1rem;
+}
+
+.tag-index {
+  margin-top: 1.25rem;
+}
+
+.tag-groups {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.75rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.tag-group {
+  scroll-margin-top: 5.5rem;
+}
+
+.page-sublink {
+  margin-top: 1rem;
+}
+
+.project-header-links {
+  margin-top: 1.15rem;
+  padding-top: 0;
+}
+
 .project-card h3 {
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.35;
   color: var(--text);
+}
+
+.project-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card h3 a:hover {
+  color: var(--accent);
 }
 
 .project-card p {

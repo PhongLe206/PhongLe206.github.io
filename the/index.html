@@ -1,0 +1,50 @@
+---
+layout: default
+title: Thẻ bài viết
+description: "Danh sách các chủ đề và thẻ được gắn trong các bài viết."
+---
+{% capture tag_names %}{% for tag in site.tags %}{{ tag[0] }}|{% endfor %}{% endcapture %}
+{% assign sorted_tags = tag_names | split: '|' | sort %}
+
+<header class="page-heading">
+  <p class="page-eyebrow">TAGS // {{ site.tags.size }} THẺ</p>
+  <h1>{{ page.title }}</h1>
+  <p>{{ page.description }}</p>
+
+  {% if site.tags.size > 0 %}
+  <ul class="tag-list tag-index" aria-label="Danh sách thẻ">
+    {% for tag_name in sorted_tags %}
+      {% if tag_name != '' %}
+        {% assign tag_posts = site.tags[tag_name] %}
+        <li><a href="#{{ tag_name | slugify }}">#{{ tag_name | escape }} <span class="tag-count">({{ tag_posts.size }})</span></a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  {% endif %}
+</header>
+
+{% if site.tags.size > 0 %}
+<div class="tag-groups">
+  {% for tag_name in sorted_tags %}
+    {% if tag_name != '' %}
+      {% assign tag_posts = site.tags[tag_name] %}
+      <section class="tag-group" id="{{ tag_name | slugify }}" aria-labelledby="tag-{{ tag_name | slugify }}">
+        <div class="section-heading">
+          <div class="section-title-group">
+            <h2 id="tag-{{ tag_name | slugify }}">#{{ tag_name | escape }}</h2>
+            <span class="section-index">{{ tag_posts.size }} bài</span>
+          </div>
+          <a href="#dau-trang">Lên đầu trang <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="post-list">
+          {% for post in tag_posts %}
+            {% include post-card.html post=post %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">Chưa có thẻ nào.</p>
+{% endif %}

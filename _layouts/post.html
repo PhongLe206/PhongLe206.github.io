@@ -17,6 +17,13 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     {% assign post_desc = page.description | default: page.summary %}
     {% if post_desc %}<p>{{ post_desc | escape }}</p>{% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+    <ul class="tag-list article-tags" aria-label="Thẻ bài viết">
+      {% for tag in page.tags %}
+      <li><a href="{{ '/the/' | relative_url }}#{{ tag | slugify }}">#{{ tag | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </header>
 
   <div class="prose">{{ content }}</div>

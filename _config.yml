@@ -15,6 +15,11 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
 
+collections:
+  projects:
+    output: true
+    permalink: /du-an/:name/
+
 defaults:
   - scope:
       path: ""
@@ -25,6 +30,11 @@ defaults:
       type: posts
     values:
       layout: post
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
 
 exclude:
   - README.md
