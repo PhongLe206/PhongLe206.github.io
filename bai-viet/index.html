@@ -4,10 +4,16 @@ title: Bài viết
 summary: "Hướng dẫn kỹ thuật, thủ thuật lập trình và ghi chép khi làm dự án."
 ---
 <header class="page-heading">
+  <p class="page-eyebrow">ARCHIVE // {{ site.posts.size }} BÀI VIẾT</p>
   <h1>{{ page.title }}</h1>
   <p>{{ page.summary }}</p>
 </header>
-<section class="card-list" aria-label="Danh sách bài viết">
+
+<section class="post-list" aria-label="Danh sách bài viết">
   <h2 class="visually-hidden">Bài mới nhất</h2>
-  {% for post in site.posts %}{% include post-card.html post=post %}{% else %}<p>Chưa có bài viết.</p>{% endfor %}
+  {% for post in site.posts %}
+    {% include post-card.html post=post %}
+  {% else %}
+    <p class="empty-state">Chưa có bài viết.</p>
+  {% endfor %}
 </section>

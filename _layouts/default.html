@@ -3,34 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8fafc">
   <meta name="description" content="{{ page.summary | default: site.data.profile.bio | escape }}">
-  <meta name="theme-color" content="#101812">
-  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.data.profile.name | escape }}</title>
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.data.profile.name | escape }}.</title>
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+  <script>
+    /* Áp dụng theme ngay trước khi render CSS để tránh nháy sáng/tối (FOUC) */
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = localStorage.getItem('ple-theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0f14' : '#f8fafc');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
   <a class="skip-link" href="#noi-dung">Chuyển đến nội dung</a>
+
   <header id="dau-trang" class="site-header">
     <div class="shell header-row">
-      <a class="brand" href="{{ '/' | relative_url }}"><span class="mark" aria-hidden="true">{{ site.data.profile.initial | escape }}</span>{{ site.data.profile.name | escape }}<span class="brand-dot" aria-hidden="true">.</span></a>
-      <nav aria-label="Điều hướng chính">
-        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Trang chủ</a>
-        <a href="{{ '/bai-viet/' | relative_url }}"{% if page.url == '/bai-viet/' %} aria-current="page"{% endif %}>Bài viết</a>
-        <a href="{{ '/du-an/' | relative_url }}"{% if page.url == '/du-an/' %} aria-current="page"{% endif %}>Dự án</a>
-      </nav>
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect class="brand-mark-bg" x="1" y="1" width="30" height="30" rx="7" stroke-width="1.25"/>
+          <path class="brand-mark-letter" fill-rule="evenodd" clip-rule="evenodd" d="M8.5 7.5H17.5A5.25 5.25 0 0 1 17.5 18H11.9V24.5H8.5V7.5ZM11.9 10.7V14.8H17.3A2.05 2.05 0 0 0 17.3 10.7H11.9Z"/>
+          <circle class="brand-mark-dot" cx="21.2" cy="22.4" r="2.1"/>
+        </svg>
+        <span class="brand-text">{{ site.data.profile.name | escape }}<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+
+      <div class="header-controls">
+        <nav aria-label="Điều hướng chính">
+          <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Trang chủ</a>
+          <a href="{{ '/bai-viet/' | relative_url }}"{% if page.url contains '/bai-viet/' %} aria-current="page"{% endif %}>Bài viết</a>
+          <a href="{{ '/du-an/' | relative_url }}"{% if page.url contains '/du-an/' %} aria-current="page"{% endif %}>Dự án</a>
+        </nav>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Chuyển đổi giao diện sáng/tối"
+          title="Chuyển đổi giao diện sáng/tối"
+          aria-pressed="false"
+        >
+          <!-- Icon Mặt trời: hiển thị khi đang ở Dark Mode -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Icon Mặt trăng: hiển thị khi đang ở Light Mode -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
+
   <main id="noi-dung" class="shell" tabindex="-1">{{ content }}</main>
+
   <footer class="site-footer">
     <div class="shell footer-row">
-      <span>{{ site.data.profile.name | escape }}</span>
+      <span class="footer-brand">{{ site.data.profile.name | escape }}<span class="brand-dot" aria-hidden="true">.</span></span>
       {% if site.data.profile.links.size > 0 %}
       <ul class="social-list" aria-label="Mạng xã hội">
-        {% for link in site.data.profile.links %}<li><a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a></li>{% endfor %}
+        {% for link in site.data.profile.links %}
+        <li><a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a></li>
+        {% endfor %}
       </ul>
       {% endif %}
-      <a href="#dau-trang">Về đầu trang <span aria-hidden="true">↑</span></a>
+      <a class="back-to-top" href="#dau-trang">Về đầu trang <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+
+  <script src="{{ '/assets/theme.js' | relative_url }}" defer></script>
 </body>
 </html>

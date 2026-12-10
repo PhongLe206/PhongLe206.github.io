@@ -3,28 +3,60 @@ layout: default
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="eyebrow"><span aria-hidden="true"></span> Blog cá nhân của {{ site.data.profile.name | escape }}</p>
+    <p class="eyebrow">
+      <span class="status-dot" aria-hidden="true"></span>
+      Blog cá nhân của {{ site.data.profile.name | escape }}
+    </p>
     <h1 id="hero-title">Ghi chép<br>về <em>code.</em></h1>
     <p class="hero-description">{{ site.data.profile.bio | escape }}</p>
+
     <div class="hero-actions">
       <a class="button primary" href="{{ '/bai-viet/' | relative_url }}">Đọc bài viết <span aria-hidden="true">↗</span></a>
       <a class="button secondary" href="{{ '/du-an/' | relative_url }}">Xem dự án <span aria-hidden="true">→</span></a>
     </div>
+
     {% if site.data.profile.links.size > 0 %}
     <ul class="social-list hero-social" aria-label="Mạng xã hội">
-      {% for link in site.data.profile.links %}<li><a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a></li>{% endfor %}
+      {% for link in site.data.profile.links %}
+      <li><a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a></li>
+      {% endfor %}
     </ul>
     {% endif %}
   </div>
-  <div class="hero-image" aria-hidden="true"><img src="{{ '/assets/ban-lam-viec.webp' | relative_url }}" alt="" width="1440" height="960" fetchpriority="high"></div>
 </section>
+
 <div class="home-sections">
   <section class="collection" aria-labelledby="home-posts">
-    <div class="section-heading"><h2 id="home-posts">Bài viết mới</h2><a href="{{ '/bai-viet/' | relative_url }}">Tất cả bài viết <span aria-hidden="true">↗</span></a></div>
-    {% for post in site.posts limit:1 %}{% include post-card.html post=post %}{% endfor %}
+    <div class="section-heading">
+      <div class="section-title-group">
+        <span class="section-index" aria-hidden="true">01</span>
+        <h2 id="home-posts">Bài viết mới</h2>
+      </div>
+      <a href="{{ '/bai-viet/' | relative_url }}">Tất cả bài viết <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="post-list">
+      {% for post in site.posts limit:3 %}
+        {% include post-card.html post=post %}
+      {% else %}
+        <p class="empty-state">Chưa có bài viết.</p>
+      {% endfor %}
+    </div>
   </section>
+
   <section class="collection" aria-labelledby="home-projects">
-    <div class="section-heading"><h2 id="home-projects">Dự án nổi bật</h2><a href="{{ '/du-an/' | relative_url }}">Tất cả dự án <span aria-hidden="true">↗</span></a></div>
-    {% for project in site.data.projects limit:1 %}{% include project-card.html project=project %}{% endfor %}
+    <div class="section-heading">
+      <div class="section-title-group">
+        <span class="section-index" aria-hidden="true">02</span>
+        <h2 id="home-projects">Dự án nổi bật</h2>
+      </div>
+      <a href="{{ '/du-an/' | relative_url }}">Tất cả dự án <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="project-grid">
+      {% for project in site.data.projects limit:2 %}
+        {% include project-card.html project=project %}
+      {% else %}
+        <p class="empty-state">Chưa có dự án.</p>
+      {% endfor %}
+    </div>
   </section>
 </div>

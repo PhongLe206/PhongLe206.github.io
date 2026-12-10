@@ -1,6 +1,10 @@
 {% assign project = include.project %}
-<article class="panel project-card">
-  {% if project.tools %}<ul class="tag-list" aria-label="Công nghệ">{% for tool in project.tools %}<li>{{ tool | escape }}</li>{% endfor %}</ul>{% endif %}
+<article class="project-card">
+  {% if project.tools %}
+  <ul class="tag-list" aria-label="Công nghệ">
+    {% for tool in project.tools %}<li>{{ tool | escape }}</li>{% endfor %}
+  </ul>
+  {% endif %}
   <h3>{{ project.name | escape }}</h3>
   <p>{{ project.summary | escape }}</p>
   <div class="card-links">

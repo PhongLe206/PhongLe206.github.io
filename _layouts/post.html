@@ -1,12 +1,27 @@
 ---
 layout: default
 ---
+{% assign words = content | strip_html | number_of_words %}
+{% assign mins = words | divided_by: 180 %}
+{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+
 <article class="article">
   <a class="back-link" href="{{ '/bai-viet/' | relative_url }}"><span aria-hidden="true">←</span> Tất cả bài viết</a>
+
   <header class="article-header">
-    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d.%m.%Y' }}</time>
+    <div class="article-meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d.%m.%Y' }}</time>
+      <span aria-hidden="true">·</span>
+      <span>~{{ mins }} phút đọc</span>
+    </div>
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
   </header>
+
   <div class="prose">{{ content }}</div>
+
+  <footer class="article-footer">
+    <a class="back-link" href="{{ '/bai-viet/' | relative_url }}"><span aria-hidden="true">←</span> Quay lại danh sách bài viết</a>
+    <a class="back-to-top" href="#dau-trang">Về đầu trang <span aria-hidden="true">↑</span></a>
+  </footer>
 </article>
