@@ -2,9 +2,9 @@
   <style>
     .badge { fill: #ffffff; stroke: #cbd5e1; }
     .ink { fill: #0f172a; }
-    .accent { fill: #0369a1; }
+    .accent { fill: #0270b0; }
     .wordmark {
-      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.03em;

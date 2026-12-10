@@ -9,7 +9,7 @@
 
   var STORAGE_KEY = 'ple-theme';
   var THEME_COLORS = {
-    light: '#f8fafc',
+    light: '#fafbfc',
     dark: '#0b0f14'
   };
 
