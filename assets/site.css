@@ -43,7 +43,7 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --shell-width: 1040px;
+  --shell-width: 1200px;
 }
 
 /* Dark Mode tokens khi người dùng chọn hoặc hệ thống mặc định Dark */
@@ -113,6 +113,7 @@
 }
 
 html {
+  font-size: clamp(15px, 14px + 0.2vw, 17px);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -120,6 +121,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background-color: var(--bg);
@@ -159,7 +161,7 @@ a:hover {
 
 /* Shell container */
 .shell {
-  width: min(100% - 48px, var(--shell-width));
+  width: min(100% - clamp(2rem, 6vw, 5rem), var(--shell-width));
   margin-inline: auto;
 }
 
@@ -221,6 +223,7 @@ a:hover {
   letter-spacing: -0.03em;
   text-decoration: none;
   color: var(--text);
+  white-space: nowrap;
 }
 
 .brand:hover {
@@ -276,6 +279,7 @@ nav a {
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 nav a:hover {
@@ -350,18 +354,18 @@ nav a[aria-current="page"]::after {
 .hero {
   position: relative;
   display: block;
-  padding-block: clamp(3.75rem, 8vw, 6.25rem);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
 }
 
 .hero-copy {
-  max-width: 44rem;
+  max-width: 46rem;
 }
 
 /* Lưới chấm khoa học tinh tế mờ dần ra viền */
 .hero::before {
   content: "";
   position: absolute;
-  inset: 0 -24px;
+  inset: 0;
   z-index: -1;
   background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
   background-size: 22px 22px;
@@ -564,7 +568,7 @@ nav a[aria-current="page"]::after {
 
 .post-row {
   display: grid;
-  grid-template-columns: 112px 1fr auto;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 0.65rem 1.75rem;
   padding: 1.35rem 0.65rem;
@@ -616,11 +620,11 @@ nav a[aria-current="page"]::after {
   white-space: nowrap;
 }
 
-/* Lưới dự án: thẻ phẳng sạch sẽ với 1px hairline border */
+/* Lưới dự án: thẻ phẳng sạch sẽ với 1px hairline border, tự co giãn theo số lượng thẻ */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .project-grid.page-grid {
@@ -632,7 +636,7 @@ nav a[aria-current="page"]::after {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.85rem;
-  padding: 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -673,6 +677,7 @@ nav a[aria-current="page"]::after {
 }
 
 .project-card p {
+  max-width: 68ch;
   color: var(--text-secondary);
   font-size: 0.925rem;
   line-height: 1.65;
@@ -695,7 +700,7 @@ nav a[aria-current="page"]::after {
 /* 6. Subpages & Article Reading View
    -------------------------------------------------------------------------- */
 .page-heading {
-  padding: clamp(3rem, 6vw, 4.5rem) 0 2.25rem;
+  padding: clamp(2.25rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .page-heading h1 {
@@ -720,7 +725,7 @@ nav a[aria-current="page"]::after {
 
 /* Chi tiết bài viết */
 .article {
-  max-width: 720px;
+  max-width: min(100%, 46rem);
   margin-inline: auto;
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
 }
@@ -984,11 +989,7 @@ nav a[aria-current="page"]::after {
 
 /* 8. Responsive Breakpoints & Reduced Motion
    -------------------------------------------------------------------------- */
-@media (max-width: 860px) {
-  .hero {
-    padding-block: 3rem;
-  }
-
+@media (max-width: 768px) {
   .post-row {
     grid-template-columns: 1fr;
     gap: 0.45rem;
@@ -1001,14 +1002,6 @@ nav a[aria-current="page"]::after {
 }
 
 @media (max-width: 640px) {
-  .shell {
-    width: calc(100% - 32px);
-  }
-
-  .hero::before {
-    inset: 0;
-  }
-
   .header-row {
     min-height: 60px;
     gap: 0.75rem;
@@ -1041,8 +1034,10 @@ nav a[aria-current="page"]::after {
     height: 32px;
   }
 
-  .project-grid {
-    grid-template-columns: 1fr;
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
   }
 
   .footer-row {
