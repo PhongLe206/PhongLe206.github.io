@@ -5,22 +5,12 @@ layout: default
   <a class="back-link" href="{{ '/du-an/' | relative_url }}"><span aria-hidden="true">←</span> Tất cả dự án</a>
 
   <header class="article-header">
-    {% if page.tools and page.tools.size > 0 %}
-    <ul class="tag-list" aria-label="Công nghệ">
-      {% for tool in page.tools %}<li>{{ tool | escape }}</li>{% endfor %}
-    </ul>
-    {% endif %}
+    {% include project-tools.html tools=page.tools %}
     <h1>{{ page.title | escape }}</h1>
     {% assign project_desc = page.description | default: page.summary %}
     {% if project_desc %}<p>{{ project_desc | escape }}</p>{% endif %}
 
-    {% if page.repo or page.demo or page.article %}
-    <div class="card-links project-header-links">
-      {% if page.repo %}<a class="text-link" href="{{ page.repo | escape }}" target="_blank" rel="noopener noreferrer">Xem mã nguồn <span aria-hidden="true">↗</span></a>{% endif %}
-      {% if page.demo %}<a class="text-link" href="{{ page.demo | escape }}" target="_blank" rel="noopener noreferrer">Xem demo <span aria-hidden="true">↗</span></a>{% endif %}
-      {% if page.article %}<a class="text-link" href="{{ page.article | relative_url }}">Đọc cách triển khai <span aria-hidden="true">↗</span></a>{% endif %}
-    </div>
-    {% endif %}
+    {% include project-links.html project=page %}
   </header>
 
   <div class="prose">{{ content }}</div>

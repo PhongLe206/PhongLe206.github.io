@@ -1,24 +1,8 @@
 {% assign project = include.project %}
 {% assign project_name = project.title | default: project.name %}
-{% assign project_desc = project.description | default: project.summary %}
 <article class="project-card">
-  {% if project.tools and project.tools.size > 0 %}
-  <ul class="tag-list" aria-label="Công nghệ">
-    {% for tool in project.tools %}<li>{{ tool | escape }}</li>{% endfor %}
-  </ul>
-  {% endif %}
-  <h3>
-    {% if project.url %}
-      <a href="{{ project.url | relative_url }}">{{ project_name | escape }}</a>
-    {% else %}
-      {{ project_name | escape }}
-    {% endif %}
-  </h3>
-  <p>{{ project_desc | escape }}</p>
-  <div class="card-links">
-    {% if project.url %}<a class="text-link" href="{{ project.url | relative_url }}" aria-label="Xem chi tiết dự án {{ project_name | escape }}">Chi tiết <span aria-hidden="true">→</span></a>{% endif %}
-    {% if project.repo %}<a class="text-link" href="{{ project.repo | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Xem mã nguồn của {{ project_name | escape }}">Mã nguồn <span aria-hidden="true">↗</span></a>{% endif %}
-    {% if project.demo %}<a class="text-link" href="{{ project.demo | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Xem demo của {{ project_name | escape }}">Demo <span aria-hidden="true">↗</span></a>{% endif %}
-    {% if project.article %}<a class="text-link" href="{{ project.article | relative_url }}" aria-label="Đọc cách triển khai {{ project_name | escape }}">Cách triển khai <span aria-hidden="true">↗</span></a>{% endif %}
-  </div>
+  {% include project-tools.html tools=project.tools %}
+  <h3><a href="{{ project.url | relative_url }}">{{ project_name | escape }}</a></h3>
+  <p>{{ project.description | default: project.summary | escape }}</p>
+  {% include project-links.html project=project show_details=true %}
 </article>

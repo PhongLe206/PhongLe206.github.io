@@ -123,4 +123,4 @@ Sau đó nạp tiện ích vào trình duyệt:
 - **Nếu giao diện trang web chưa tự trả về sau khi đóng hộp thoại in:** Mở lại popup và bấm **Khôi phục trang**.
 - **Khi cần làm mới phiên xem trên Studocu:** Dùng nút **Xóa cookie & tải lại** ngay trong popup thay vì phải vào phần cài đặt trình duyệt tìm xóa thủ công từng domain.
 
-[Mã nguồn Ple Dowload trên GitHub](https://github.com/PhongLe206/Ple-Dowload) · [Xem trong danh mục Dự án](/du-an/ple-dowload/)
+[Mã nguồn Ple Dowload trên GitHub](https://github.com/PhongLe206/Ple-Dowload) · [Xem trong danh mục Dự án]({{ '/du-an/ple-dowload/' | relative_url }})

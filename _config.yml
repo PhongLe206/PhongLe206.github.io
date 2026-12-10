@@ -6,6 +6,10 @@ lang: vi-VN
 timezone: Asia/Ho_Chi_Minh
 permalink: /bai-viet/:title/
 markdown: kramdown
+theme: null
+
+sass:
+  style: compressed
 
 author:
   name: "Ple"

@@ -6,8 +6,8 @@ description: "Mã nguồn, bản chạy thử và ghi chép triển khai các d�
 {% assign sorted_projects = site.projects | sort: 'order' %}
 <header class="page-heading">
   <p class="page-eyebrow">INDEX // {{ sorted_projects.size }} DỰ ÁN</p>
-  <h1>{{ page.title }}</h1>
-  <p>{{ page.description | default: page.summary }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p>{{ page.description | default: page.summary | escape }}</p>
 </header>
 
 <section class="project-grid page-grid" aria-label="Danh sách dự án">

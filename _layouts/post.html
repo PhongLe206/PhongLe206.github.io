@@ -1,9 +1,7 @@
 ---
 layout: default
 ---
-{% assign words = content | strip_html | number_of_words %}
-{% assign mins = words | divided_by: 220 %}
-{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+{% assign mins = content | strip_html | number_of_words | divided_by: 220.0 | ceil | at_least: 1 %}
 
 <article class="article">
   <a class="back-link" href="{{ '/bai-viet/' | relative_url }}"><span aria-hidden="true">←</span> Tất cả bài viết</a>
@@ -17,13 +15,7 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     {% assign post_desc = page.description | default: page.summary %}
     {% if post_desc %}<p>{{ post_desc | escape }}</p>{% endif %}
-    {% if page.tags and page.tags.size > 0 %}
-    <ul class="tag-list article-tags" aria-label="Thẻ bài viết">
-      {% for tag in page.tags %}
-      <li><a href="{{ '/the/' | relative_url }}#{{ tag | slugify }}">#{{ tag | escape }}</a></li>
-      {% endfor %}
-    </ul>
-    {% endif %}
+    {% include post-tags.html tags=page.tags class="article-tags" %}
   </header>
 
   <div class="prose">{{ content }}</div>

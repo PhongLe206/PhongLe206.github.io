@@ -1,0 +1,10 @@
+{% assign project = include.project %}
+{% assign name = project.title | default: project.name | escape %}
+{% if include.show_details or project.repo or project.demo or project.article %}
+<div class="card-links">
+  {% if include.show_details %}<a class="text-link" href="{{ project.url | relative_url }}" aria-label="Chi tiết dự án {{ name }}">Chi tiết <span aria-hidden="true">→</span></a>{% endif %}
+  {% if project.repo %}<a class="text-link" href="{{ project.repo | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Mã nguồn của {{ name }}">Mã nguồn <span aria-hidden="true">↗</span></a>{% endif %}
+  {% if project.demo %}<a class="text-link" href="{{ project.demo | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Demo của {{ name }}">Demo <span aria-hidden="true">↗</span></a>{% endif %}
+  {% if project.article %}<a class="text-link" href="{{ project.article | relative_url }}" aria-label="Cách triển khai {{ name }}">Cách triển khai <span aria-hidden="true">→</span></a>{% endif %}
+</div>
+{% endif %}
