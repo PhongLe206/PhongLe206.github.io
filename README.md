@@ -1,3 +1,3 @@
-# PhongLe206
+# Welcome
 
 [Mở website →](https://phongle206.github.io/)
