@@ -1,0 +1,14 @@
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+permalink: /bai-viet/:title/
+markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

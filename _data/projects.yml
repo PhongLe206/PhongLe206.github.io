@@ -1,0 +1,5 @@
+- name: "Website cá nhân"
+  summary: "Blog và danh mục dự án viết bằng Jekyll, với bài viết Markdown và nội dung cập nhật từ GitHub."
+  tools: [Jekyll, Markdown, GitHub Pages]
+  repo: "https://github.com/PhongLe206/PhongLe206.github.io"
+  article: "/bai-viet/dua-website-len-github-pages/"

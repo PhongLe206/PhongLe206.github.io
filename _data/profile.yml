@@ -1,0 +1,6 @@
+name: "Sample"
+initial: "S"
+bio: "Thủ thuật lập trình, ghi chép trong lúc làm dự án và mã nguồn để bạn có thể tự thử."
+links:
+  - label: "GitHub"
+    url: "https://github.com/PhongLe206"

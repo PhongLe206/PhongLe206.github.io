@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="article">
+  <a class="back-link" href="{{ '/bai-viet/' | relative_url }}"><span aria-hidden="true">←</span> Tất cả bài viết</a>
+  <header class="article-header">
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d.%m.%Y' }}</time>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

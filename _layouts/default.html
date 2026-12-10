@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'vi' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.summary | default: site.data.profile.bio | escape }}">
+  <meta name="theme-color" content="#101812">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.data.profile.name | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Chuyển đến nội dung</a>
+  <header id="dau-trang" class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="{{ '/' | relative_url }}"><span class="mark" aria-hidden="true">{{ site.data.profile.initial | escape }}</span>{{ site.data.profile.name | escape }}<span class="brand-dot" aria-hidden="true">.</span></a>
+      <nav aria-label="Điều hướng chính">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Trang chủ</a>
+        <a href="{{ '/bai-viet/' | relative_url }}"{% if page.url == '/bai-viet/' %} aria-current="page"{% endif %}>Bài viết</a>
+        <a href="{{ '/du-an/' | relative_url }}"{% if page.url == '/du-an/' %} aria-current="page"{% endif %}>Dự án</a>
+      </nav>
+    </div>
+  </header>
+  <main id="noi-dung" class="shell" tabindex="-1">{{ content }}</main>
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>{{ site.data.profile.name | escape }}</span>
+      {% if site.data.profile.links.size > 0 %}
+      <ul class="social-list" aria-label="Mạng xã hội">
+        {% for link in site.data.profile.links %}<li><a href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a></li>{% endfor %}
+      </ul>
+      {% endif %}
+      <a href="#dau-trang">Về đầu trang <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
