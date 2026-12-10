@@ -5,33 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafbfc">
-  <meta name="description" content="{{ page.summary | default: site.data.profile.bio | escape }}">
-  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.data.profile.name | escape }}.</title>
+  {% seo %}
+  {% feed_meta %}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
-  <script>
-    /* Áp dụng theme ngay trước khi render CSS để tránh nháy sáng/tối (FOUC) */
-    (function () {
-      var theme = 'light';
-      try {
-        var saved = localStorage.getItem('ple-theme');
-        if (saved === 'light' || saved === 'dark') {
-          theme = saved;
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          theme = 'dark';
-        }
-      } catch (e) {
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          theme = 'dark';
-        }
-      }
-      document.documentElement.setAttribute('data-theme', theme);
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0f14' : '#fafbfc');
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  {% include theme-init.html %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
@@ -40,10 +17,16 @@
   <header id="dau-trang" class="site-header">
     <div class="shell header-row">
       <a class="brand" href="{{ '/' | relative_url }}">
-        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect class="brand-mark-bg" x="1" y="1" width="30" height="30" rx="7" stroke-width="1.25"/>
-          <path class="brand-mark-letter" fill-rule="evenodd" clip-rule="evenodd" d="M8.5 7.5H17.5A5.25 5.25 0 0 1 17.5 18H11.9V24.5H8.5V7.5ZM11.9 10.7V14.8H17.3A2.05 2.05 0 0 0 17.3 10.7H11.9Z"/>
-          <circle class="brand-mark-dot" cx="21.2" cy="22.4" r="2.1"/>
+        <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ple-brand-grad" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22e5ff"/>
+              <stop offset="52%" stop-color="#0b84ff"/>
+              <stop offset="100%" stop-color="#1248e6"/>
+            </linearGradient>
+          </defs>
+          <path d="M6.5 27.5V7.5Q6.5 4.5 9.5 4.5H16.5A8.5 8.5 0 0 1 16.5 21.5H14.2Q12.6 21.5 12.6 23.1V24.5Q12.6 27.5 9.6 27.5H6.5Z" stroke="url(#ple-brand-grad)" stroke-width="2.8" stroke-linejoin="miter"/>
+          <path d="M6.5 21.8L11.5 16.8Q12.2 16.1 13.2 16.1H16.5A3.1 3.1 0 0 0 16.5 9.9H11.4" stroke="url(#ple-brand-grad)" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="round"/>
         </svg>
         <span class="brand-text">{{ site.data.profile.name | escape }}<span class="brand-dot" aria-hidden="true">.</span></span>
       </a>
@@ -89,13 +72,7 @@
   <footer class="site-footer">
     <div class="shell footer-row">
       <span class="footer-brand">{{ site.data.profile.name | escape }}<span class="brand-dot" aria-hidden="true">.</span></span>
-      {% if site.data.profile.links.size > 0 %}
-      <ul class="social-list" aria-label="Mạng xã hội">
-        {% for link in site.data.profile.links %}
-        <li><a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} <span aria-hidden="true">↗</span></a></li>
-        {% endfor %}
-      </ul>
-      {% endif %}
+      {% include social-links.html %}
       <a class="back-to-top" href="#dau-trang">Về đầu trang <span aria-hidden="true">↑</span></a>
     </div>
   </footer>

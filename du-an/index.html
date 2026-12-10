@@ -1,12 +1,12 @@
 ---
 layout: default
 title: Dự án
-summary: "Mã nguồn, bản chạy thử và ghi chép triển khai các dự án."
+description: "Mã nguồn, bản chạy thử và ghi chép triển khai các dự án."
 ---
 <header class="page-heading">
   <p class="page-eyebrow">INDEX // {{ site.data.projects.size }} DỰ ÁN</p>
   <h1>{{ page.title }}</h1>
-  <p>{{ page.summary }}</p>
+  <p>{{ page.description | default: page.summary }}</p>
 </header>
 
 <section class="project-grid page-grid" aria-label="Danh sách dự án">

@@ -2,7 +2,7 @@
 layout: default
 ---
 {% assign words = content | strip_html | number_of_words %}
-{% assign mins = words | divided_by: 180 %}
+{% assign mins = words | divided_by: 220 %}
 {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
 
 <article class="article">
@@ -15,7 +15,8 @@ layout: default
       <span>~{{ mins }} phút đọc</span>
     </div>
     <h1>{{ page.title | escape }}</h1>
-    {% if page.summary %}<p>{{ page.summary | escape }}</p>{% endif %}
+    {% assign post_desc = page.description | default: page.summary %}
+    {% if post_desc %}<p>{{ post_desc | escape }}</p>{% endif %}
   </header>
 
   <div class="prose">{{ content }}</div>

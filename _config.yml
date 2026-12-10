@@ -1,13 +1,31 @@
-lang: vi
+title: "Ple."
+description: "Nơi mình viết và chia sẻ đủ thứ mình thích, những điều tình cờ hứng thú hoặc muốn ghi lại theo từng lúc."
+url: "https://phongle206.github.io"
+baseurl: ""
+lang: vi-VN
 timezone: Asia/Ho_Chi_Minh
 permalink: /bai-viet/:title/
 markdown: kramdown
+
+author:
+  name: "Ple"
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+
 defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-default.png
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+
 exclude:
   - README.md
   - Gemfile

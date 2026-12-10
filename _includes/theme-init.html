@@ -1,0 +1,35 @@
+<script>
+  /* Áp dụng theme trước khi render CSS để tránh nháy sáng/tối (FOUC) và chia sẻ helper cho theme.js */
+  (function () {
+    var KEY = 'ple-theme';
+    var COLORS = { light: '#fafbfc', dark: '#0b0f14' };
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function getStored() {
+      try {
+        var v = localStorage.getItem(KEY);
+        return v === 'light' || v === 'dark' ? v : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getSystem() {
+      return mq && mq.matches ? 'dark' : 'light';
+    }
+
+    function apply(theme, persist) {
+      var mode = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', mode);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', COLORS[mode]);
+      if (persist) {
+        try { localStorage.setItem(KEY, mode); } catch (e) {}
+      }
+      return mode;
+    }
+
+    window.__pleTheme = { getStored: getStored, getSystem: getSystem, apply: apply, mediaQuery: mq };
+    apply(getStored() || getSystem(), false);
+  })();
+</script>

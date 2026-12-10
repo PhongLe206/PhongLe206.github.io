@@ -15,13 +15,7 @@ layout: default
       <a class="button secondary" href="{{ '/du-an/' | relative_url }}">Xem dự án <span aria-hidden="true">→</span></a>
     </div>
 
-    {% if site.data.profile.links.size > 0 %}
-    <ul class="social-list hero-social" aria-label="Mạng xã hội">
-      {% for link in site.data.profile.links %}
-      <li><a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} <span aria-hidden="true">↗</span></a></li>
-      {% endfor %}
-    </ul>
-    {% endif %}
+    {% include social-links.html class="hero-social" %}
   </div>
 </section>
 

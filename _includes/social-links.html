@@ -1,0 +1,7 @@
+{% if site.data.profile.links.size > 0 %}
+<ul class="social-list{% if include.class %} {{ include.class }}{% endif %}" aria-label="Mạng xã hội">
+  {% for link in site.data.profile.links %}
+  <li><a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} <span aria-hidden="true">↗</span></a></li>
+  {% endfor %}
+</ul>
+{% endif %}

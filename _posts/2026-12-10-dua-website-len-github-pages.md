@@ -1,6 +1,6 @@
 ---
 title: "Đưa website đầu tiên lên GitHub Pages"
-summary: "Cách tạo địa chỉ github.io, bật xuất bản từ nhánh main và kiểm tra khi bản cập nhật chưa hiện."
+description: "Cách tạo địa chỉ github.io, bật xuất bản từ nhánh main và kiểm tra khi bản cập nhật chưa hiện."
 date: 2026-12-10 00:00:00 +0700
 ---
 
