@@ -1,0 +1,41 @@
+{{- $profile := hugo.Data.site.profile -}}
+<footer id="site-footer" class="ple-footer print:hidden">
+  <div class="ple-container">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-6 ple-divider-b">
+      <div>
+        <a class="ple-brand" href="{{ "/" | relLangURL }}">
+          <span>{{ $profile.name | default "Ple" }}<span class="ple-brand-dot" aria-hidden="true">.</span></span>
+        </a>
+        <p class="text-sm ple-muted mt-2 max-w-md mb-0">
+          {{ $profile.tagline | default "Modern Personal Technology Hub" }} — {{ $profile.bio }}
+        </p>
+      </div>
+
+      <nav aria-label="Điều hướng chân trang" class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {{- range site.Menus.footer -}}
+          <a href="{{ .URL }}" class="ple-link-muted font-medium">{{ .Name }}</a>
+        {{- end -}}
+      </nav>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-6 text-sm ple-muted">
+      <p class="m-0">
+        &copy; {{ now.Format "2006" }} {{ $profile.name | default "Ple" }}. ({{ $profile.handle | default "PhongLe206" }})
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4">
+        {{- range $profile.links -}}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 ple-link-muted">
+            {{ partial "lucide.html" (dict "name" (.icon | default "external-link") "class" "w-3.5 h-3.5") }}
+            <span>{{ .label }}</span>
+          </a>
+        {{- end -}}
+        <button id="appearance-switcher-mobile" type="button" class="ple-icon-btn" aria-label="Đổi giao diện sáng / tối">
+          <span class="dark:hidden">{{ partial "lucide.html" (dict "name" "moon" "class" "w-3.5 h-3.5") }}</span>
+          <span class="hidden dark:inline">{{ partial "lucide.html" (dict "name" "sun" "class" "w-3.5 h-3.5") }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  {{- partial "extend-footer.html" . -}}
+</footer>

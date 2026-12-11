@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{- $profile := hugo.Data.site.profile -}}
+{{- $projects := where site.RegularPages "Section" "projects" -}}
+<article class="ple-container py-8 ple-stack-lg" data-pagefind-body>
+  {{ partial "ple/ascii-alias.html" . }}
+
+  <header class="ple-card">
+    <p class="ple-eyebrow">ABOUT // {{ $profile.handle | default "PhongLe206" }}</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0 mb-3">{{ .Title }}</h1>
+    <p class="text-base ple-secondary max-w-3xl mb-5">{{ $profile.about_intro | default $profile.bio }}</p>
+    <div class="flex flex-wrap gap-3">
+      {{- range $profile.links -}}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ple-btn ple-btn-secondary ple-btn-sm">
+          {{ partial "lucide.html" (dict "name" (.icon | default "external-link") "class" "w-4 h-4") }}
+          <span>{{ .label }}</span>
+        </a>
+      {{- end -}}
+    </div>
+  </header>
+
+  <section class="ple-card prose dark:prose-invert max-w-none">
+    {{ .Content }}
+  </section>
+
+  {{- with $profile.focus_areas -}}
+  <section aria-labelledby="about-focus-heading">
+    <h2 id="about-focus-heading" class="text-2xl font-bold mb-4">Lĩnh vực quan tâm &amp; Kỹ năng</h2>
+    <div class="ple-bento-grid ple-bento-grid-3">
+      {{- range . -}}
+        <div class="ple-card">
+          <span class="ple-icon-box mb-3">
+            {{ partial "lucide.html" (dict "name" (.icon | default "code") "class" "w-4 h-4") }}
+          </span>
+          <h3 class="text-base font-bold mt-0 mb-1.5">{{ .title }}</h3>
+          <p class="text-sm ple-secondary m-0">{{ .description }}</p>
+        </div>
+      {{- end -}}
+    </div>
+  </section>
+  {{- end -}}
+
+  <section aria-labelledby="about-projects-heading">
+    <div class="ple-section-head">
+      <h2 id="about-projects-heading" class="text-2xl font-bold m-0">Dự án tiêu biểu</h2>
+      <a href="/projects/" class="text-sm ple-link">Xem tất cả dự án &rarr;</a>
+    </div>
+    <div class="ple-bento-grid ple-bento-grid-2">
+      {{- range $projects.ByWeight -}}
+        <article class="ple-card">
+          <h3 class="text-lg font-bold mt-0 mb-1">
+            <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+          </h3>
+          <p class="text-sm ple-secondary mb-3">{{ .Description }}</p>
+          <div class="flex flex-wrap gap-1.5">
+            {{- range .Params.tools -}}
+              <span class="ple-badge">{{ . }}</span>
+            {{- end -}}
+          </div>
+        </article>
+      {{- end -}}
+    </div>
+  </section>
+</article>
+{{ end }}

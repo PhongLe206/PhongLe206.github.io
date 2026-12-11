@@ -1,0 +1,98 @@
+{{ define "main" }}
+{{- $snapshot := hugo.Data.github.snapshot -}}
+{{- $repoData := "" -}}
+{{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
+  {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
+{{- end -}}
+<article class="ple-container py-8" data-pagefind-body>
+  {{ partial "ple/ascii-alias.html" . }}
+
+  <div class="mb-4 text-sm">
+    <a href="/projects/" class="inline-flex items-center gap-1.5 ple-link-muted">
+      {{ partial "lucide.html" (dict "name" "arrow-left" "class" "w-4 h-4") }}
+      <span>Tất cả dự án</span>
+    </a>
+  </div>
+
+  <header class="ple-card mb-8">
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+      <span class="ple-badge ple-badge-success">{{ .Params.status | default "active" }}</span>
+      {{- with .Params.version -}}<span class="ple-badge ple-badge-accent font-mono">v{{ . }}</span>{{- end -}}
+      {{- range .Params.tools -}}
+        <span class="ple-badge">{{ . }}</span>
+      {{- end -}}
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0">{{ .Title }}</h1>
+    <p class="text-base ple-secondary mt-2 mb-4 max-w-3xl">{{ .Description }}</p>
+
+    {{- if $repoData -}}
+    <div class="flex flex-wrap items-center gap-5 text-xs font-mono ple-muted mb-5">
+      {{- with $repoData.language -}}<span>Ngôn ngữ chính: <strong class="ple-text">{{ . }}</strong></span>{{- end -}}
+      <span>Stars: <strong class="ple-text">{{ $repoData.stargazers_count }}</strong></span>
+      <span>Forks: <strong class="ple-text">{{ $repoData.forks_count }}</strong></span>
+      <span>Push gần nhất: <strong class="ple-text">{{ substr $repoData.pushed_at 0 10 }}</strong></span>
+    </div>
+    {{- end -}}
+
+    {{- if isset .Params "progress" -}}
+    <div class="mb-5 max-w-md">
+      <div class="flex justify-between text-xs font-mono mb-1">
+        <span>Tiến độ thực tế</span>
+        <span>{{ .Params.progress }}%</span>
+      </div>
+      <div class="ple-progress-track">
+        <div class="ple-progress-bar" style="width: {{ .Params.progress }}%"></div>
+      </div>
+    </div>
+    {{- end -}}
+
+    <div class="flex flex-wrap gap-2.5">
+      {{- if .Params.github_repo -}}
+        <a href="https://github.com/{{ .Params.github_repo }}" target="_blank" rel="noopener noreferrer" class="ple-btn ple-btn-primary ple-btn-sm">
+          {{ partial "lucide.html" (dict "name" "github" "class" "w-4 h-4") }}
+          <span>Mã nguồn trên GitHub</span>
+        </a>
+      {{- end -}}
+      {{- with .Params.demo -}}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="ple-btn ple-btn-secondary ple-btn-sm">Demo trực tiếp ↗</a>
+      {{- end -}}
+      {{- with .Params.docs_url -}}
+        <a href="{{ . }}" class="ple-btn ple-btn-secondary ple-btn-sm">Tài liệu</a>
+      {{- end -}}
+      {{- with .Params.app_page -}}
+        <a href="{{ . }}" class="ple-btn ple-btn-secondary ple-btn-sm">Trang Kho ứng dụng</a>
+      {{- end -}}
+      {{- with .Params.article -}}
+        <a href="{{ . }}" class="ple-btn ple-btn-secondary ple-btn-sm">Bài viết liên quan</a>
+      {{- end -}}
+    </div>
+  </header>
+
+  <div class="ple-detail-grid">
+    <div class="ple-card prose dark:prose-invert max-w-none">
+      {{ .Content }}
+    </div>
+
+    <aside class="ple-stack-lg">
+      {{- with .Params.goal -}}
+      <section class="ple-card">
+        <h2 class="text-base font-bold mb-2 mt-0">Mục tiêu</h2>
+        <p class="text-sm ple-secondary m-0">{{ . }}</p>
+      </section>
+      {{- end -}}
+
+      {{- with .Params.roadmap -}}
+      <section class="ple-card">
+        <h2 class="text-base font-bold mb-3 mt-0">Lộ trình phát triển (Roadmap)</h2>
+        <ul class="space-y-2 m-0 pl-5 text-sm ple-secondary">
+          {{- range . -}}
+            <li>{{ . }}</li>
+          {{- end -}}
+        </ul>
+      </section>
+      {{- end -}}
+    </aside>
+  </div>
+</article>
+{{ end }}

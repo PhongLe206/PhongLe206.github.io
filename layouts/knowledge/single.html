@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- $topics := hugo.Data.site.knowledge_topics.topics -}}
+<div class="ple-container py-8">
+  <div class="ple-docs-layout">
+    <aside class="ple-docs-sidebar" data-pagefind-ignore aria-label="Chủ đề kiến thức">
+      <div class="text-xs font-mono uppercase tracking-wider ple-muted mb-3">Kho kiến thức</div>
+      <ul class="list-none m-0 p-0 space-y-1 text-sm">
+        <li>
+          <a href="/knowledge/" class="ple-sidebar-link">Tổng quan</a>
+        </li>
+        {{- range $topics -}}
+          <li>
+            <a href="/knowledge/{{ .slug }}/" class="ple-sidebar-link">{{ .title }}</a>
+          </li>
+        {{- end -}}
+      </ul>
+    </aside>
+
+    <article class="ple-card min-w-0" data-pagefind-body>
+      {{ partial "ple/ascii-alias.html" . }}
+      <div class="text-xs font-mono ple-muted mb-2">
+        <a href="/knowledge/" class="ple-link-muted">Kho kiến thức</a>
+        {{- with .Parent -}}
+          <span> / </span>
+          <a href="{{ .RelPermalink }}" class="ple-link-muted">{{ .Title }}</a>
+        {{- end -}}
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight mt-0 mb-2">{{ .Title }}</h1>
+      {{- with .Description -}}
+        <p class="text-base ple-secondary mb-6">{{ . }}</p>
+      {{- end -}}
+      <div class="prose dark:prose-invert max-w-none">
+        {{ .Content }}
+      </div>
+    </article>
+  </div>
+</div>
+{{ end }}

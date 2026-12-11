@@ -1,0 +1,35 @@
+{{- $alg := site.Params.fingerprintAlgorithm | default "sha512" -}}
+{{- if and .Params.math (not (.HasShortcode "katex")) -}}
+  {{- $katexCSS := resources.Get "lib/katex/katex.min.css" | resources.Fingerprint $alg -}}
+  <link rel="stylesheet" href="{{ $katexCSS.RelPermalink }}" integrity="{{ $katexCSS.Data.Integrity }}">
+  {{- $katexLib := resources.Get "lib/katex/katex.min.js" -}}
+  {{- $katexRenderLib := resources.Get "lib/katex/auto-render.min.js" -}}
+  {{- $katexJS := slice $katexLib $katexRenderLib | resources.Concat "js/katex-auto.bundle.js" | resources.Fingerprint $alg -}}
+  <script defer src="{{ $katexJS.RelPermalink }}" integrity="{{ $katexJS.Data.Integrity }}" id="katex-render"></script>
+{{- end -}}
+
+{{- if and (strings.Contains .RawContent "```mermaid") (not (.HasShortcode "mermaid")) -}}
+  {{- $mermaidLib := resources.Get "lib/mermaid/mermaid.min.js" -}}
+  {{- $mermaidConfig := resources.Get "js/mermaid.js" | resources.Minify -}}
+  {{- $mermaidJS := slice $mermaidLib $mermaidConfig | resources.Concat "js/mermaid-auto.bundle.js" | resources.Fingerprint $alg -}}
+  <script defer src="{{ $mermaidJS.RelPermalink }}" integrity="{{ $mermaidJS.Data.Integrity }}"></script>
+{{- end -}}
+
+{{- if and .IsPage (eq .Section "apps") -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": {{ .Title | jsonify }},
+  "description": {{ .Description | default .Summary | plainify | jsonify }},
+  "softwareVersion": {{ .Params.version | default "1.0.0" | jsonify }},
+  "operatingSystem": {{ delimit (.Params.os | default (slice "Cross-platform")) ", " | jsonify }},
+  "applicationCategory": {{ .Params.app_type | default "UtilitiesApplication" | jsonify }},
+  "url": {{ .Permalink | jsonify }},
+  "author": {
+    "@type": "Person",
+    "name": {{ hugo.Data.site.profile.name | default "Ple" | jsonify }}
+  }
+}
+</script>
+{{- end -}}

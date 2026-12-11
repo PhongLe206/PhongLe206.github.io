@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{- $projects := .Pages.ByWeight -}}
+{{- $snapshot := hugo.Data.github.snapshot -}}
+<div class="ple-container py-8" data-pagefind-ignore>
+  <header class="mb-8">
+    <p class="ple-eyebrow">PORTFOLIO // {{ len $projects }} DỰ ÁN</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0">{{ .Title }}</h1>
+    {{- with .Description -}}
+      <p class="text-base ple-secondary mt-2 max-w-2xl">{{ . }}</p>
+    {{- end -}}
+  </header>
+
+  <section class="ple-bento-grid ple-bento-grid-2" aria-label="Danh sách dự án">
+    {{- range $projects -}}
+      {{- $repoData := "" -}}
+      {{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
+        {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
+      {{- end -}}
+      <article class="ple-card flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="ple-badge {{ if eq .Params.status "active" }}ple-badge-success{{ else }}ple-badge-accent{{ end }}">
+              {{ .Params.status | default "active" }}
+            </span>
+            {{- with .Params.version -}}
+              <span class="font-mono text-xs ple-accent-text">v{{ . }}</span>
+            {{- end -}}
+          </div>
+          <h2 class="text-xl font-bold mb-2 mt-0">
+            <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+          </h2>
+          <p class="text-sm ple-secondary mb-4">{{ .Description }}</p>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            {{- range .Params.tools -}}
+              <span class="ple-badge">{{ . }}</span>
+            {{- end -}}
+          </div>
+          {{- if $repoData -}}
+          <div class="flex flex-wrap items-center gap-4 text-xs font-mono ple-muted">
+            {{- with $repoData.language -}}<span>{{ . }}</span>{{- end -}}
+            <span>{{ $repoData.stargazers_count }} stars</span>
+            <span>{{ $repoData.forks_count }} forks</span>
+            <span>Cập nhật {{ substr $repoData.pushed_at 0 10 }}</span>
+          </div>
+          {{- end -}}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-3 ple-divider-t text-xs font-semibold">
+          <a href="{{ .RelPermalink }}" class="ple-link">Chi tiết &amp; Roadmap &rarr;</a>
+          {{- if .Params.github_repo -}}
+            <a href="https://github.com/{{ .Params.github_repo }}" target="_blank" rel="noopener noreferrer" class="ple-link-muted">GitHub ↗</a>
+          {{- end -}}
+          {{- with .Params.demo -}}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="ple-link-muted">Demo ↗</a>
+          {{- end -}}
+          {{- with .Params.app_page -}}
+            <a href="{{ . }}" class="ple-link-muted">Ứng dụng &rarr;</a>
+          {{- end -}}
+        </div>
+      </article>
+    {{- end -}}
+  </section>
+</div>
+{{ end }}

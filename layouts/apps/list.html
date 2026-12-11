@@ -1,0 +1,155 @@
+{{ define "main" }}
+{{- $apps := .Pages.ByLastmod.Reverse -}}
+{{- $featured := where $apps "Params.featured" true -}}
+{{- $snapshot := hugo.Data.github.snapshot -}}
+{{- $allOS := slice -}}
+{{- $allTypes := slice -}}
+{{- range $apps -}}
+  {{- range .Params.os -}}
+    {{- if not (in $allOS .) -}}{{- $allOS = $allOS | append . -}}{{- end -}}
+  {{- end -}}
+  {{- with .Params.app_type -}}
+    {{- if not (in $allTypes .) -}}{{- $allTypes = $allTypes | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<div class="ple-container py-8" data-pagefind-ignore>
+  <header class="mb-8">
+    <p class="ple-eyebrow">APP STORE // {{ len $apps }} ỨNG DỤNG</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0">{{ .Title }}</h1>
+    {{- with .Description -}}
+      <p class="text-base ple-secondary mt-2 max-w-2xl">{{ . }}</p>
+    {{- end -}}
+  </header>
+
+  {{- if gt (len $featured) 0 -}}
+  <section class="mb-8" aria-labelledby="apps-featured-heading">
+    <h2 id="apps-featured-heading" class="text-sm font-mono uppercase tracking-wider ple-accent-text mb-3">Ứng dụng nổi bật</h2>
+    <div class="ple-bento-grid ple-bento-grid-2">
+      {{- range $featured -}}
+        {{- $repoData := "" -}}
+        {{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
+          {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
+        {{- end -}}
+        <article class="ple-card ple-card-featured flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="ple-badge ple-badge-success">v{{ .Params.version }}</span>
+              <span class="ple-badge">{{ .Params.app_type }}</span>
+            </div>
+            <h3 class="text-xl font-bold mb-1">
+              <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+            </h3>
+            <p class="text-sm ple-secondary mb-3">{{ .Description }}</p>
+            <div class="flex flex-wrap gap-1.5">
+              {{- range .Params.os -}}
+                <span class="ple-badge">{{ . }}</span>
+              {{- end -}}
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 ple-divider-t">
+            <span class="text-xs font-mono ple-muted">
+              Cập nhật: {{ .Params.release_date | default (.Lastmod.Format "2006-01-02") }}
+              {{- if and $repoData (gt (int $repoData.total_downloads) 0) -}} · {{ $repoData.total_downloads }} lượt tải{{- end -}}
+            </span>
+            <a href="{{ .RelPermalink }}" class="ple-btn ple-btn-primary ple-btn-sm">Chi tiết &amp; Tải xuống</a>
+          </div>
+        </article>
+      {{- end -}}
+    </div>
+  </section>
+  {{- end -}}
+
+  <section aria-label="Bộ lọc kho ứng dụng">
+    <div class="ple-filter-bar">
+      <div>
+        <label for="apps-filter-query" class="sr-only">Tìm ứng dụng</label>
+        <input id="apps-filter-query" class="ple-input" type="search" placeholder="Tìm theo tên, tính năng hoặc mô tả...">
+      </div>
+      <div>
+        <label for="apps-filter-os" class="sr-only">Lọc theo hệ điều hành</label>
+        <select id="apps-filter-os" class="ple-select">
+          <option value="">Tất cả hệ điều hành</option>
+          {{- range $allOS -}}
+            <option value="{{ . }}">{{ . }}</option>
+          {{- end -}}
+        </select>
+      </div>
+      <div>
+        <label for="apps-filter-type" class="sr-only">Lọc theo loại ứng dụng</label>
+        <select id="apps-filter-type" class="ple-select">
+          <option value="">Tất cả loại</option>
+          {{- range $allTypes -}}
+            <option value="{{ . }}">{{ . }}</option>
+          {{- end -}}
+        </select>
+      </div>
+      <div class="flex gap-2">
+        <label for="apps-filter-status" class="sr-only">Lọc theo trạng thái</label>
+        <select id="apps-filter-status" class="ple-select">
+          <option value="">Mọi trạng thái</option>
+          <option value="stable">Ổn định (Stable)</option>
+          <option value="beta">Thử nghiệm (Beta)</option>
+          <option value="alpha">Sơ khai (Alpha)</option>
+          <option value="archived">Lưu trữ</option>
+        </select>
+        <label for="apps-filter-sort" class="sr-only">Sắp xếp</label>
+        <select id="apps-filter-sort" class="ple-select">
+          <option value="updated">Mới cập nhật</option>
+          <option value="title">Tên A-Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between mb-4 text-xs font-mono ple-muted">
+      <span id="apps-filter-count">{{ len $apps }} / {{ len $apps }} ứng dụng</span>
+    </div>
+
+    <div id="apps-catalog-grid" class="ple-bento-grid ple-bento-grid-2">
+      {{- range $apps -}}
+        {{- $osList := delimit (.Params.os | default slice) "|" -}}
+        <article
+          class="ple-card flex flex-col justify-between gap-4"
+          data-app-card
+          data-title="{{ .Title }}"
+          data-search="{{ .Title }} {{ .Description }} {{ delimit (.Params.formats | default slice) " " }} {{ delimit (.Params.os | default slice) " " }}"
+          data-os="{{ $osList }}"
+          data-type="{{ .Params.app_type }}"
+          data-status="{{ .Params.status | default "stable" }}"
+          data-updated="{{ .Params.release_date | default (.Lastmod.Format "2006-01-02") }}"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="ple-badge ple-badge-accent">v{{ .Params.version }}</span>
+                <span class="ple-badge">{{ .Params.app_type }}</span>
+                <span class="ple-badge {{ if eq .Params.status "stable" }}ple-badge-success{{ else }}ple-badge-warn{{ end }}">{{ .Params.status | default "stable" }}</span>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold mb-1">
+              <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+            </h3>
+            <p class="text-sm ple-secondary mb-3">{{ .Description }}</p>
+            <div class="flex flex-wrap gap-1.5">
+              {{- range .Params.formats -}}
+                <span class="ple-badge font-mono">{{ . }}</span>
+              {{- end -}}
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-3 ple-divider-t text-xs">
+            <span class="font-mono ple-muted">{{ .Params.file_size | default "GitHub Release" }}</span>
+            <a href="{{ .RelPermalink }}" class="ple-link">Mở trang ứng dụng &rarr;</a>
+          </div>
+        </article>
+      {{- end -}}
+    </div>
+
+    <p id="apps-filter-empty" class="text-sm ple-muted py-8 text-center" hidden>
+      Không tìm thấy ứng dụng phù hợp với bộ lọc hiện tại.
+    </p>
+  </section>
+</div>
+
+{{- $appsJS := resources.Get "js/apps-filter.js" | resources.Minify | resources.Fingerprint "sha512" -}}
+<script defer src="{{ $appsJS.RelPermalink }}" integrity="{{ $appsJS.Data.Integrity }}"></script>
+{{ end }}

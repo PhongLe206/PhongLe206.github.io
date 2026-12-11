@@ -1,0 +1,53 @@
+{{- $giscus := hugo.Data.site.giscus -}}
+{{- $show := .Params.showComments | default (site.Params.article.showComments | default true) -}}
+{{- if and $show $giscus $giscus.enabled $giscus.repo $giscus.repo_id $giscus.category_id -}}
+<section class="ple-card mt-10" aria-labelledby="comments-heading">
+  <h2 id="comments-heading" class="text-lg font-bold mb-4 mt-0">Bình luận</h2>
+  <div class="giscus-wrapper">
+    <script
+      src="https://giscus.app/client.js"
+      data-repo="{{ $giscus.repo }}"
+      data-repo-id="{{ $giscus.repo_id }}"
+      data-category="{{ $giscus.category | default "Announcements" }}"
+      data-category-id="{{ $giscus.category_id }}"
+      data-mapping="{{ $giscus.mapping | default "pathname" }}"
+      data-strict="{{ $giscus.strict | default "0" }}"
+      data-reactions-enabled="{{ $giscus.reactions_enabled | default "1" }}"
+      data-emit-metadata="{{ $giscus.emit_metadata | default "0" }}"
+      data-input-position="{{ $giscus.input_position | default "top" }}"
+      data-theme="preferred_color_scheme"
+      data-lang="{{ $giscus.lang | default "vi" }}"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+  <script>
+    (() => {
+      function syncGiscusTheme() {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        const isDark = document.documentElement.classList.contains('dark');
+        iframe.contentWindow?.postMessage(
+          { giscus: { setConfig: { theme: isDark ? 'dark_dimmed' : 'light' } } },
+          'https://giscus.app'
+        );
+      }
+      const obs = new MutationObserver(syncGiscusTheme);
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('message', (event) => {
+        if (event.origin === 'https://giscus.app') syncGiscusTheme();
+      });
+    })();
+  </script>
+</section>
+{{- else if and $show (eq .Section "posts") -}}
+<section class="ple-card mt-10" aria-labelledby="comments-heading">
+  <div>
+    <h2 id="comments-heading" class="text-base font-semibold m-0">Bình luận (Giscus)</h2>
+    <p class="text-sm ple-muted mt-1 mb-0">
+      Hệ thống bình luận qua GitHub Discussions sẽ hiển thị tại đây sau khi kích hoạt Discussions và cập nhật <code>category_id</code> trong <code>data/site/giscus.yaml</code>.
+    </p>
+  </div>
+</section>
+{{- end -}}

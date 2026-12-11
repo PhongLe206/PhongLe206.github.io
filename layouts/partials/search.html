@@ -1,0 +1,23 @@
+<div id="ple-search-modal" class="ple-search-modal" role="dialog" aria-modal="true" aria-labelledby="ple-search-label" hidden>
+  <div class="ple-search-panel">
+    <div class="ple-search-head">
+      {{ partial "lucide.html" (dict "name" "search" "class" "w-5 h-5 shrink-0 ple-accent-text") }}
+      <label id="ple-search-label" for="ple-search-input" class="sr-only">Tìm kiếm toàn trang</label>
+      <input
+        id="ple-search-input"
+        class="ple-search-input"
+        type="search"
+        placeholder="Tìm bài viết, ứng dụng, dự án, tài liệu (có dấu hoặc không dấu)..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button id="ple-search-close" type="button" class="ple-icon-btn" aria-label="Đóng tìm kiếm">
+        {{ partial "lucide.html" (dict "name" "x" "class" "w-4 h-4") }}
+      </button>
+    </div>
+    <div id="ple-search-status" class="ple-search-status" aria-live="polite">
+      Nhấn <kbd class="font-mono">Ctrl + K</kbd> hoặc <kbd class="font-mono">/</kbd> để mở nhanh · Phím mũi tên để chọn · <kbd class="font-mono">Esc</kbd> để đóng.
+    </div>
+    <div id="ple-search-results" class="ple-search-results" role="listbox" aria-label="Kết quả tìm kiếm"></div>
+  </div>
+</div>

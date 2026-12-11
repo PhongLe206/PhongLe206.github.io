@@ -1,0 +1,60 @@
+{{- $profile := hugo.Data.site.profile -}}
+{{- $currentURL := .RelPermalink -}}
+<div class="ple-header">
+  <div class="ple-container ple-header-inner">
+    <a class="ple-brand" href="{{ "/" | relLangURL }}" aria-label="{{ site.Title }} — Trang chủ">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ple-brand-grad" x1="6" y1="4" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#22e5ff"/>
+            <stop offset="52%" stop-color="#0b84ff"/>
+            <stop offset="100%" stop-color="#1248e6"/>
+          </linearGradient>
+        </defs>
+        <path d="M6.5 27.5V7.5Q6.5 4.5 9.5 4.5H16.5A8.5 8.5 0 0 1 16.5 21.5H14.2Q12.6 21.5 12.6 23.1V24.5Q12.6 27.5 9.6 27.5H6.5Z" stroke="url(#ple-brand-grad)" stroke-width="2.8" stroke-linejoin="miter"/>
+        <path d="M6.5 21.8L11.5 16.8Q12.2 16.1 13.2 16.1H16.5A3.1 3.1 0 0 0 16.5 9.9H11.4" stroke="url(#ple-brand-grad)" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="round"/>
+      </svg>
+      <span>{{ $profile.name | default "Ple" }}<span class="ple-brand-dot" aria-hidden="true">.</span></span>
+    </a>
+
+    <nav class="ple-nav" aria-label="Điều hướng chính">
+      {{- range site.Menus.main -}}
+        {{- $isActive := or (eq $currentURL .URL) (and (ne .URL "/") (strings.HasPrefix $currentURL .URL)) -}}
+        <a class="ple-nav-link" href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end -}}
+    </nav>
+
+    <div class="ple-header-actions">
+      <button type="button" class="ple-search-trigger" data-open-search aria-label="Tìm kiếm toàn trang">
+        {{ partial "lucide.html" (dict "name" "search" "class" "w-4 h-4") }}
+        <span class="hidden sm:inline">Tìm kiếm</span>
+        <kbd class="ple-kbd">Ctrl K</kbd>
+      </button>
+
+      <button id="appearance-switcher" type="button" class="ple-icon-btn" aria-label="Chuyển giao diện sáng / tối">
+        <span class="dark:hidden">{{ partial "lucide.html" (dict "name" "moon" "class" "w-4 h-4") }}</span>
+        <span class="hidden dark:inline">{{ partial "lucide.html" (dict "name" "sun" "class" "w-4 h-4") }}</span>
+      </button>
+
+      <button
+        id="ple-mobile-menu-btn"
+        type="button"
+        class="ple-icon-btn ple-mobile-toggle"
+        aria-expanded="false"
+        aria-controls="ple-mobile-drawer"
+        aria-label="Mở menu điều hướng"
+      >
+        {{ partial "lucide.html" (dict "name" "menu" "class" "w-4 h-4") }}
+      </button>
+    </div>
+  </div>
+
+  <div id="ple-mobile-drawer" class="ple-mobile-drawer" hidden>
+    <nav class="ple-mobile-nav" aria-label="Điều hướng di động">
+      {{- range site.Menus.main -}}
+        {{- $isActive := or (eq $currentURL .URL) (and (ne .URL "/") (strings.HasPrefix $currentURL .URL)) -}}
+        <a class="ple-nav-link" href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end -}}
+    </nav>
+  </div>
+</div>

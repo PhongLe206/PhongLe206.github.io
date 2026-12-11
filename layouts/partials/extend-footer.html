@@ -1,0 +1,18 @@
+{{- partial "search.html" . -}}
+
+{{- $searchJS := resources.Get "js/ple-search.js" | resources.Minify | resources.Fingerprint "sha512" -}}
+<script defer src="{{ $searchJS.RelPermalink }}" integrity="{{ $searchJS.Data.Integrity }}"></script>
+
+<script>
+  (() => {
+    const btn = document.getElementById('ple-mobile-menu-btn');
+    const drawer = document.getElementById('ple-mobile-drawer');
+    if (btn && drawer) {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        drawer.hidden = expanded;
+      });
+    }
+  })();
+</script>

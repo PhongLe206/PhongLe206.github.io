@@ -1,0 +1,345 @@
+{{- $home := hugo.Data.site.home -}}
+{{- $profile := hugo.Data.site.profile -}}
+{{- $topics := hugo.Data.site.knowledge_topics.topics -}}
+{{- $snapshot := hugo.Data.github.snapshot -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $apps := where site.RegularPages "Section" "apps" -}}
+{{- $projects := where site.RegularPages "Section" "projects" -}}
+{{- $featuredPosts := where $posts "Params.featured" true -}}
+{{- if eq (len $featuredPosts) 0 -}}
+  {{- $featuredPosts = $posts | first 2 -}}
+{{- end -}}
+{{- $featuredApps := where $apps "Params.featured" true -}}
+{{- if eq (len $featuredApps) 0 -}}
+  {{- $featuredApps = $apps | first 2 -}}
+{{- end -}}
+{{- $featuredProjects := where $projects "Params.featured" true -}}
+{{- if eq (len $featuredProjects) 0 -}}
+  {{- $featuredProjects = $projects | first 2 -}}
+{{- end -}}
+
+<div class="ple-container" data-pagefind-ignore>
+  {{/* 1. Hero Section */}}
+  <section class="ple-hero" aria-labelledby="ple-hero-title">
+    <div class="ple-hero-grid">
+      <div class="flex flex-col justify-center">
+        <p class="ple-eyebrow">
+          <span class="ple-status-dot" aria-hidden="true"></span>
+          {{ $home.eyebrow | default "PLE. 2.0 // PERSONAL TECHNOLOGY HUB" }}
+        </p>
+        <h1 id="ple-hero-title" class="ple-hero-title">
+          {{ $home.hero_title | default "Góc công nghệ" }}<br>
+          <span>{{ $home.hero_title_accent | default "của Ple." }}</span>
+        </h1>
+        <p class="ple-hero-desc">
+          {{ $home.hero_subtitle }}
+        </p>
+        <div class="flex flex-wrap items-center gap-3 mt-6">
+          <a class="ple-btn ple-btn-primary" href="{{ $home.primary_cta_url | default "/posts/" }}">
+            <span>{{ $home.primary_cta_label | default "Khám phá bài viết" }}</span>
+            {{ partial "lucide.html" (dict "name" "arrow-right" "class" "w-4 h-4") }}
+          </a>
+          <a class="ple-btn ple-btn-secondary" href="{{ $home.secondary_cta_url | default "/apps/" }}">
+            {{ partial "lucide.html" (dict "name" "package" "class" "w-4 h-4") }}
+            <span>{{ $home.secondary_cta_label | default "Kho ứng dụng" }}</span>
+          </a>
+          <button type="button" class="ple-btn ple-btn-secondary" data-open-search>
+            {{ partial "lucide.html" (dict "name" "search" "class" "w-4 h-4") }}
+            <span>Tìm nhanh</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 mt-6 text-sm">
+          {{- range $profile.links -}}
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 ple-link-muted font-medium">
+              {{ partial "lucide.html" (dict "name" (.icon | default "external-link") "class" "w-4 h-4") }}
+              <span>{{ .label }}</span>
+              {{ partial "lucide.html" (dict "name" "arrow-up-right" "class" "w-3.5 h-3.5") }}
+            </a>
+          {{- end -}}
+        </div>
+      </div>
+
+      {{/* Owner Identity & Hub Overview Card */}}
+      <aside class="ple-card flex flex-col justify-between gap-4" aria-label="Thông tin chủ sở hữu">
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <span class="ple-badge ple-badge-accent">
+              {{ partial "lucide.html" (dict "name" "user" "class" "w-3.5 h-3.5") }}
+              <span>{{ $profile.name }} · @{{ $profile.handle }}</span>
+            </span>
+            <a href="/about/" class="text-xs ple-link">Giới thiệu &rarr;</a>
+          </div>
+          <p class="text-sm leading-relaxed ple-secondary mb-4">
+            {{ $profile.about_intro | default $profile.bio }}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-3 ple-divider-t text-xs">
+          <a href="/posts/" class="ple-surface-box">
+            <div class="font-mono ple-accent-text font-semibold">{{ len $posts }} bài viết</div>
+            <div class="ple-muted mt-0.5">Blog &amp; Hướng dẫn</div>
+          </a>
+          <a href="/apps/" class="ple-surface-box">
+            <div class="font-mono ple-accent-text font-semibold">{{ len $apps }} ứng dụng</div>
+            <div class="ple-muted mt-0.5">Phần mềm &amp; Extension</div>
+          </a>
+          <a href="/projects/" class="ple-surface-box">
+            <div class="font-mono ple-accent-text font-semibold">{{ len $projects }} dự án</div>
+            <div class="ple-muted mt-0.5">Mã nguồn mở</div>
+          </a>
+          <a href="/knowledge/" class="ple-surface-box">
+            <div class="font-mono ple-accent-text font-semibold">{{ len $topics }} chủ đề</div>
+            <div class="ple-muted mt-0.5">Kho kiến thức</div>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {{/* 2. Bento Highlights: Featured Posts & Featured App */}}
+  {{- if or $home.show_featured_posts $home.show_featured_apps -}}
+  <section class="ple-section" aria-labelledby="home-featured-heading">
+    <div class="ple-section-head">
+      <div>
+        <p class="ple-eyebrow">01 // NỔI BẬT</p>
+        <h2 id="home-featured-heading" class="text-2xl font-bold m-0">{{ $home.featured_posts_heading | default "Bài viết & Ứng dụng nổi bật" }}</h2>
+      </div>
+      <a href="/posts/" class="text-sm ple-link">Tất cả bài viết &rarr;</a>
+    </div>
+
+    <div class="ple-bento-grid ple-bento-featured">
+      <div class="ple-stack-md">
+        {{- range $featuredPosts | first 2 -}}
+          <article class="ple-card flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs ple-muted mb-2">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>
+                <span>&middot;</span>
+                <span>~{{ .ReadingTime }} phút đọc</span>
+                {{- range first 1 .Params.categories -}}
+                  <span class="ple-badge ple-badge-accent">{{ . }}</span>
+                {{- end -}}
+              </div>
+              <h3 class="text-lg font-bold leading-snug mb-2">
+                <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+              </h3>
+              <p class="text-sm ple-secondary m-0">{{ .Description }}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <div class="flex flex-wrap gap-1.5">
+                {{- range first 3 .Params.tags -}}
+                  <span class="ple-badge">#{{ . }}</span>
+                {{- end -}}
+              </div>
+              <a href="{{ .RelPermalink }}" class="text-sm ple-link">Đọc bài &rarr;</a>
+            </div>
+          </article>
+        {{- end -}}
+      </div>
+
+      {{- if $home.show_featured_apps -}}
+      <div class="ple-stack-md">
+        {{- range $featuredApps | first 2 -}}
+          {{- $repoData := "" -}}
+          {{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
+            {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
+          {{- end -}}
+          <article class="ple-card ple-card-featured flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="ple-badge ple-badge-success">
+                  {{ partial "lucide.html" (dict "name" "package" "class" "w-3.5 h-3.5") }}
+                  <span>Ứng dụng nổi bật</span>
+                </span>
+                <span class="font-mono text-xs ple-muted">v{{ .Params.version }}</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">
+                <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+              </h3>
+              <p class="text-sm ple-secondary mb-4">{{ .Description }}</p>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <span class="ple-badge">{{ .Params.app_type }}</span>
+                {{- range first 3 .Params.os -}}
+                  <span class="ple-badge">{{ . }}</span>
+                {{- end -}}
+              </div>
+              {{- if $repoData -}}
+              <div class="flex flex-wrap items-center gap-4 text-xs font-mono ple-muted">
+                <span>{{ $repoData.language }}</span>
+                <span>{{ $repoData.stargazers_count }} stars</span>
+                {{- if gt (int $repoData.total_downloads) 0 -}}
+                  <span>{{ $repoData.total_downloads }} lượt tải</span>
+                {{- end -}}
+              </div>
+              {{- end -}}
+            </div>
+            <div class="flex flex-wrap gap-2 pt-3 ple-divider-t">
+              <a href="{{ .RelPermalink }}" class="ple-btn ple-btn-primary ple-btn-sm">Xem chi tiết &amp; Cài đặt</a>
+              {{- if .Params.github_repo -}}
+                <a href="https://github.com/{{ .Params.github_repo }}" target="_blank" rel="noopener noreferrer" class="ple-btn ple-btn-secondary ple-btn-sm">GitHub</a>
+              {{- end -}}
+            </div>
+          </article>
+        {{- end -}}
+      </div>
+      {{- end -}}
+    </div>
+  </section>
+  {{- end -}}
+
+  {{/* 3. Latest Posts */}}
+  {{- if $home.show_latest_posts -}}
+  <section class="ple-section" aria-labelledby="home-latest-posts">
+    <div class="ple-section-head">
+      <div>
+        <p class="ple-eyebrow">02 // BÀI VIẾT MỚI NHẤT</p>
+        <h2 id="home-latest-posts" class="text-2xl font-bold m-0">{{ $home.latest_posts_heading | default "Bài viết mới nhất" }}</h2>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="/tags/" class="ple-link-muted">Xem theo thẻ</a>
+        <a href="/posts/" class="ple-link">Tất cả bài viết &rarr;</a>
+      </div>
+    </div>
+    <div class="ple-stack-sm">
+      {{- range $posts.ByDate.Reverse | first ($home.latest_posts_limit | default 5) -}}
+        <article class="ple-card ple-row-card py-4">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 text-xs ple-muted mb-1">
+              <time datetime="{{ .Date.Format "2006-01-02" }}" class="font-mono">{{ .Date.Format "02.01.2006" }}</time>
+              <span>&middot;</span>
+              <span>~{{ .ReadingTime }} phút đọc</span>
+              {{- range first 1 .Params.categories -}}
+                <span class="ple-badge">{{ . }}</span>
+              {{- end -}}
+            </div>
+            <h3 class="text-base font-bold m-0">
+              <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+            </h3>
+            <p class="text-sm ple-secondary mt-1 mb-0 ple-line-clamp-2">{{ .Description }}</p>
+          </div>
+          <a href="{{ .RelPermalink }}" class="ple-btn ple-btn-secondary ple-btn-sm shrink-0">Đọc bài &rarr;</a>
+        </article>
+      {{- end -}}
+    </div>
+  </section>
+  {{- end -}}
+
+  {{/* 4. Featured Projects */}}
+  {{- if $home.show_featured_projects -}}
+  <section class="ple-section" aria-labelledby="home-projects-heading">
+    <div class="ple-section-head">
+      <div>
+        <p class="ple-eyebrow">03 // DỰ ÁN</p>
+        <h2 id="home-projects-heading" class="text-2xl font-bold m-0">{{ $home.featured_projects_heading | default "Dự án nổi bật" }}</h2>
+      </div>
+      <a href="/projects/" class="text-sm ple-link">Tất cả dự án &rarr;</a>
+    </div>
+    <div class="ple-bento-grid ple-bento-grid-2">
+      {{- range $featuredProjects.ByWeight | first 2 -}}
+        {{- $repoData := "" -}}
+        {{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
+          {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
+        {{- end -}}
+        <article class="ple-card flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap gap-1.5">
+                {{- range first 4 .Params.tools -}}
+                  <span class="ple-badge">{{ . }}</span>
+                {{- end -}}
+              </div>
+              {{- with .Params.version -}}
+                <span class="font-mono text-xs ple-accent-text">v{{ . }}</span>
+              {{- end -}}
+            </div>
+            <h3 class="text-lg font-bold mb-2">
+              <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+            </h3>
+            <p class="text-sm ple-secondary mb-3">{{ .Description }}</p>
+            {{- if $repoData -}}
+            <div class="flex flex-wrap items-center gap-4 text-xs font-mono ple-muted">
+              <span>{{ $repoData.language }}</span>
+              <span>{{ $repoData.stargazers_count }} stars</span>
+              <span>{{ $repoData.forks_count }} forks</span>
+            </div>
+            {{- end -}}
+          </div>
+          <div class="flex flex-wrap gap-3 text-xs font-semibold pt-3 ple-divider-t">
+            <a href="{{ .RelPermalink }}" class="ple-link">Chi tiết &rarr;</a>
+            {{- if .Params.github_repo -}}
+              <a href="https://github.com/{{ .Params.github_repo }}" target="_blank" rel="noopener noreferrer" class="ple-link-muted">Mã nguồn ↗</a>
+            {{- end -}}
+            {{- with .Params.demo -}}
+              <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="ple-link-muted">Demo ↗</a>
+            {{- end -}}
+          </div>
+        </article>
+      {{- end -}}
+    </div>
+  </section>
+  {{- end -}}
+
+  {{/* 5. Knowledge Base Topics */}}
+  {{- if $home.show_knowledge_topics -}}
+  <section class="ple-section" aria-labelledby="home-knowledge-heading">
+    <div class="ple-section-head">
+      <div>
+        <p class="ple-eyebrow">04 // KHO KIẾN THỨC</p>
+        <h2 id="home-knowledge-heading" class="text-2xl font-bold m-0">{{ $home.knowledge_heading | default "Kho kiến thức" }}</h2>
+      </div>
+      <a href="/knowledge/" class="text-sm ple-link">Mở Kho kiến thức &rarr;</a>
+    </div>
+    <div class="ple-bento-grid ple-bento-grid-3">
+      {{- range $topics -}}
+        <a href="/knowledge/{{ .slug }}/" class="ple-card no-underline flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="ple-icon-box">
+              {{ partial "lucide.html" (dict "name" (.icon | default "book-open") "class" "w-4 h-4") }}
+            </span>
+            {{ partial "lucide.html" (dict "name" "chevron-right" "class" "w-4 h-4 ple-muted") }}
+          </div>
+          <h3 class="text-base font-bold ple-text m-0 mt-1">{{ .title }}</h3>
+          <p class="text-xs ple-muted m-0 leading-relaxed">{{ .description }}</p>
+        </a>
+      {{- end -}}
+    </div>
+  </section>
+  {{- end -}}
+
+  {{/* 6. Recent Updates */}}
+  {{- if $home.show_recent_updates -}}
+  {{- $allItems := where site.RegularPages "Section" "in" (slice "posts" "apps" "projects" "lab") -}}
+  <section class="ple-section" aria-labelledby="home-updates-heading">
+    <div class="ple-section-head">
+      <div>
+        <p class="ple-eyebrow">05 // HOẠT ĐỘNG</p>
+        <h2 id="home-updates-heading" class="text-2xl font-bold m-0">{{ $home.updates_heading | default "Cập nhật gần đây" }}</h2>
+      </div>
+      <a href="/index.xml" class="inline-flex items-center gap-1.5 text-sm ple-link">
+        {{ partial "lucide.html" (dict "name" "rss" "class" "w-4 h-4") }}
+        <span>RSS Feed</span>
+      </a>
+    </div>
+    <div class="ple-card ple-card-flush">
+      <ul class="ple-list-divide">
+        {{- range $allItems.ByLastmod.Reverse | first ($home.recent_updates_limit | default 6) -}}
+          <li class="ple-list-row">
+            <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+              <span class="font-mono text-xs ple-muted">{{ .Lastmod.Format "02.01.2006" }}</span>
+              <span class="ple-badge">
+                {{- if eq .Section "posts" -}}Bài viết
+                {{- else if eq .Section "apps" -}}Ứng dụng
+                {{- else if eq .Section "projects" -}}Dự án
+                {{- else if eq .Section "lab" -}}Lab
+                {{- else -}}{{ .Section }}{{- end -}}
+              </span>
+              <a href="{{ .RelPermalink }}" class="font-medium text-sm ple-title-link truncate">{{ .Title }}</a>
+            </div>
+            <a href="{{ .RelPermalink }}" class="text-xs ple-link">Mở &rarr;</a>
+          </li>
+        {{- end -}}
+      </ul>
+    </div>
+  </section>
+  {{- end -}}
+</div>
