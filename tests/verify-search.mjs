@@ -168,6 +168,7 @@ async function main() {
       '--headless=new',
       '--disable-gpu',
       '--no-sandbox',
+      '--disable-dev-shm-usage',
       `--remote-debugging-port=${cdpPort}`,
       `--user-data-dir=${userDataDir}`,
       'about:blank',
