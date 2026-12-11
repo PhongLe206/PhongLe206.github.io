@@ -67,9 +67,6 @@ async function main() {
     'robots.txt',
     'index.xml',
     'feed.xml',
-    'favicon.svg',
-    'assets/favicon.svg',
-    'assets/og-default.png',
     'pagefind/pagefind.js',
     'bai-viet/index.html',
     'bai-viet/dua-website-len-github-pages/index.html',
@@ -99,6 +96,24 @@ async function main() {
 
   for (const rel of requiredFiles) {
     assert.equal(await exists(rel), true, `Missing required built file: public/${rel}`);
+  }
+
+  const legacyAssets = [
+    ['assets/favicon.svg', 'favicon.svg'],
+    ['assets/og-default.png', 'images/og-default.png'],
+    ...[
+      'inter-italic-latin.woff2',
+      'inter-italic-vietnamese.woff2',
+      'inter-normal-latin.woff2',
+      'inter-normal-vietnamese.woff2',
+      'jetbrains-mono-normal-latin.woff2',
+      'jetbrains-mono-normal-vietnamese.woff2',
+    ].map((font) => [`assets/fonts/${font}`, `fonts/${font}`]),
+  ];
+  for (const [legacyPath, currentPath] of legacyAssets) {
+    const legacy = await fs.readFile(path.join(PUBLIC, legacyPath));
+    const current = await fs.readFile(path.join(PUBLIC, currentPath));
+    assert.ok(legacy.equals(current), `Legacy asset differs from ${currentPath}: ${legacyPath}`);
   }
 
   // 2. Verify RSS feeds & sitemap XML are valid
