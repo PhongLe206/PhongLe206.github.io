@@ -1,7 +1,6 @@
 {{- $home := hugo.Data.site.home -}}
 {{- $profile := hugo.Data.site.profile -}}
 {{- $topics := hugo.Data.site.knowledge_topics.topics -}}
-{{- $snapshot := hugo.Data.github.snapshot -}}
 {{- $posts := where site.RegularPages "Section" "posts" -}}
 {{- $apps := where site.RegularPages "Section" "apps" -}}
 {{- $projects := where site.RegularPages "Section" "projects" -}}
@@ -140,10 +139,7 @@
       {{- if $home.show_featured_apps -}}
       <div class="ple-stack-md">
         {{- range $featuredApps | first 2 -}}
-          {{- $repoData := "" -}}
-          {{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
-            {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
-          {{- end -}}
+          {{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
           <article class="ple-card ple-card-featured flex flex-col justify-between gap-4">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -236,10 +232,7 @@
     </div>
     <div class="ple-bento-grid ple-bento-grid-2">
       {{- range $featuredProjects.ByWeight | first 2 -}}
-        {{- $repoData := "" -}}
-        {{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
-          {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
-        {{- end -}}
+        {{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
         <article class="ple-card flex flex-col justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">

@@ -1,5 +1,5 @@
 {{- $profile := hugo.Data.site.profile -}}
-{{- $currentURL := .RelPermalink -}}
+{{- $mainMenuLinks := partial "ple/main-menu-links.html" .RelPermalink -}}
 <div class="ple-header">
   <div class="ple-container ple-header-inner">
     <a class="ple-brand" href="{{ "/" | relLangURL }}" aria-label="{{ site.Title }} — Trang chủ">
@@ -18,10 +18,7 @@
     </a>
 
     <nav class="ple-nav" aria-label="Điều hướng chính">
-      {{- range site.Menus.main -}}
-        {{- $isActive := or (eq $currentURL .URL) (and (ne .URL "/") (strings.HasPrefix $currentURL .URL)) -}}
-        <a class="ple-nav-link" href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
-      {{- end -}}
+      {{- $mainMenuLinks -}}
     </nav>
 
     <div class="ple-header-actions">
@@ -51,10 +48,7 @@
 
   <div id="ple-mobile-drawer" class="ple-mobile-drawer" hidden>
     <nav class="ple-mobile-nav" aria-label="Điều hướng di động">
-      {{- range site.Menus.main -}}
-        {{- $isActive := or (eq $currentURL .URL) (and (ne .URL "/") (strings.HasPrefix $currentURL .URL)) -}}
-        <a class="ple-nav-link" href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
-      {{- end -}}
+      {{- $mainMenuLinks -}}
     </nav>
   </div>
 </div>
