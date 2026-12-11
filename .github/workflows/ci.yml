@@ -1,0 +1,54 @@
+name: CI Verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ["upgrade/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install Hugo Extended v0.172.0
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.172.0"
+          extended: true
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Sync public GitHub repository metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:github
+
+      - name: Build production site and Pagefind index
+        run: npm run build
+
+      - name: Run automated verification suite
+        run: npm test
+
+      - name: Upload preview build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ple-v2-preview
+          path: public/
+          retention-days: 7
