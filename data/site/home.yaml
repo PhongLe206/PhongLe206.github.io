@@ -1,0 +1,22 @@
+eyebrow: "PLE. 2.0 // PERSONAL TECHNOLOGY HUB"
+hero_title: "Góc công nghệ"
+hero_title_accent: "của Ple."
+hero_subtitle: "Nơi lưu giữ bài viết kỹ thuật, kho ứng dụng cá nhân, dự án mã nguồn mở, hệ thống kiến thức và các thử nghiệm công nghệ."
+primary_cta_label: "Khám phá bài viết"
+primary_cta_url: "/posts/"
+secondary_cta_label: "Kho ứng dụng"
+secondary_cta_url: "/apps/"
+show_featured_posts: true
+show_latest_posts: true
+show_featured_apps: true
+show_featured_projects: true
+show_knowledge_topics: true
+show_recent_updates: true
+latest_posts_limit: 5
+recent_updates_limit: 6
+featured_posts_heading: "Bài viết nổi bật"
+latest_posts_heading: "Bài viết mới nhất"
+featured_apps_heading: "Ứng dụng nổi bật"
+featured_projects_heading: "Dự án nổi bật"
+knowledge_heading: "Kho kiến thức"
+updates_heading: "Cập nhật gần đây"

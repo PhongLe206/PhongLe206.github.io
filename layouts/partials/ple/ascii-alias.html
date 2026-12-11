@@ -1,0 +1,6 @@
+{{- /* Indexes Vietnamese đ/Đ as d/D for Pagefind unaccented search queries */ -}}
+{{- $raw := printf "%s %s %s" (.Title | plainify) (.Description | default "" | plainify) (.Plain | default "") -}}
+{{- if or (strings.Contains $raw "đ") (strings.Contains $raw "Đ") -}}
+  {{- $folded := replace (replace $raw "đ" "d") "Đ" "D" -}}
+  <span class="sr-only" aria-hidden="true" data-pagefind-meta="title:{{ .Title }}">{{ $folded }}</span>
+{{- end -}}

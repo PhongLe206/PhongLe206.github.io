@@ -1,0 +1,104 @@
+# Kiến Trúc Hệ Thống — Ple. 2.0
+
+## 1. Tổng quan kiến trúc
+
+Ple. 2.0 được thiết kế theo mô hình **Static-First Modern Technology Hub** — toàn bộ HTML, CSS, chỉ mục tìm kiếm và dữ liệu đồng bộ được biên dịch trước khi triển khai lên **GitHub Pages**, không cần máy chủ backend hay cơ sở dữ liệu riêng, đảm bảo chi phí vận hành bằng **0**.
+
+```mermaid
+flowchart LR
+    Owner["Chủ sở hữu (Pages CMS / Git)"] --> Repo["GitHub Repo (PhongLe206.github.io)"]
+    GitHubAPI["GitHub REST API & Releases"] -->|Build-time Sync| Snapshot["data/github/snapshot.json"]
+    Repo --> CI["GitHub Actions (CI / Deploy)"]
+    Snapshot --> CI
+    CI --> Hugo["Hugo Extended v0.172.0 + Blowfish v3.12.0"]
+    Hugo --> Public["Static HTML / RSS / Sitemap / JSON-LD"]
+    Public --> Pagefind["Pagefind v1.6.0 Index"]
+    Pagefind --> Pages["GitHub Pages (phongle206.github.io)"]
+    Pages --> Visitor["Trình duyệt người dùng"]
+    Visitor -.->|Tùy chọn sau kích hoạt| Giscus["Giscus (GitHub Discussions)"]
+```
+
+---
+
+## 2. Stack công nghệ & phiên bản cố định
+
+| Thành phần | Công nghệ | Phiên bản | Giấy phép | Vai trò |
+| --- | --- | --- | --- | --- |
+| Static Site Generator | Hugo Extended | `v0.172.0` | Apache-2.0 | Biên dịch Markdown, template, asset pipeline |
+| Theme nền tảng | Blowfish (Git submodule) | `v3.12.0` | MIT | Khung layout, Tailwind CSS biên dịch sẵn, KaTeX/Mermaid vendored |
+| CMS | Pages CMS (`.pages.yml`) | Web app miễn phí | MIT | Quản trị bài viết, ứng dụng, dự án, ảnh và cấu hình qua trình duyệt |
+| Tìm kiếm | Pagefind | `1.6.0` | MIT | Tìm kiếm toàn văn tĩnh tiếng Việt (có dấu & không dấu), `Ctrl + K` |
+| Bình luận | Giscus | GitHub App | MIT | Bình luận gắn vào GitHub Discussions (cấu hình qua `data/site/giscus.yaml`) |
+| Biểu tượng | Lucide SVG inline | Inline partials | ISC | Icon vector đồng bộ, không phụ thuộc CDN hay JS runtime |
+| Công thức & Sơ đồ | KaTeX & Mermaid | Vendored trong Blowfish | MIT | Nạp có điều kiện trên trang có sử dụng |
+| Đồng bộ dự án & phát hành | GitHub REST API + Releases | Build-time script | — | Lấy stats repo công khai và asset phát hành tại thời điểm build |
+| CI/CD & Hosting | GitHub Actions + GitHub Pages | Free tier | — | Kiểm thử PR tự động và triển khai nhánh `main` |
+
+---
+
+## 3. Cấu trúc thư mục nguồn
+
+```text
+PhongLe206.github.io/
+├── .github/workflows/       # CI kiểm thử PR và Deploy GitHub Pages
+├── .pages.yml               # Schema quản trị nội dung cho Pages CMS
+├── archetypes/              # Mẫu tạo nhanh bài viết, ứng dụng, dự án, tài liệu, lab
+├── assets/
+│   ├── css/schemes/ple.css  # Bảng màu Ple. cho Blowfish
+│   ├── css/custom.css       # Design system Ple. 2.0 (Bento, Typography, Dark/Light)
+│   ├── images/og-default.png
+│   └── js/                  # Script cục bộ (Pagefind UI, Apps filter, Lab SHA-256)
+├── config/_default/         # hugo.toml, languages.vi.toml, menus.vi.toml, params.toml, markup.toml
+├── content/
+│   ├── posts/               # Bài viết kỹ thuật & hướng dẫn
+│   ├── apps/                # Kho ứng dụng và phần mềm
+│   ├── projects/            # Portfolio dự án
+│   ├── knowledge/           # Kho kiến thức phân cấp 9 lĩnh vực
+│   ├── lab/                 # Phòng thử nghiệm & công cụ web cục bộ
+│   ├── about/               # Trang giới thiệu cá nhân
+│   ├── tags/ & categories/  # Trang danh mục & thẻ
+├── data/
+│   ├── site/                # Dữ liệu CMS: profile, home, categories, knowledge_topics, giscus
+│   └── github/              # Cấu hình repo công khai & snapshot.json tại thời điểm build
+├── docs/                    # Bộ tài liệu kỹ thuật & hướng dẫn sử dụng
+├── i18n/                    # Ghi đè chuỗi tiếng Việt
+├── layouts/                 # Ghi đè template Hugo (không chỉnh sửa themes/blowfish)
+├── scripts/                 # sync-github.mjs và build.mjs
+├── static/                  # favicon.svg, fonts/*.woff2, ảnh upload CMS, tương thích /assets/
+├── tests/                   # Bộ kiểm thử tự động (content, build/links, Pagefind search)
+└── themes/blowfish/         # Submodule Blowfish v3.12.0
+```
+
+---
+
+## 4. Kiến trúc URL & bảo toàn liên kết cũ
+
+| Nội dung | URL mới (Ple. 2.0) | Alias / URL cũ được bảo toàn |
+| --- | --- | --- |
+| Trang chủ | `/` | `/` |
+| Danh sách bài viết | `/posts/` | `/bai-viet/` |
+| Bài viết chi tiết | `/posts/<slug>/` | `/bai-viet/<slug>/` |
+| Kho ứng dụng | `/apps/` | — |
+| Ứng dụng chi tiết | `/apps/<slug>/` | — |
+| Danh sách dự án | `/projects/` | `/du-an/` |
+| Dự án chi tiết | `/projects/<slug>/` | `/du-an/<slug>/` |
+| Kho kiến thức | `/knowledge/` | — |
+| Phòng thử nghiệm | `/lab/` | — |
+| Giới thiệu | `/about/` | — |
+| Thẻ bài viết | `/tags/` | `/the/` |
+| RSS Feed | `/index.xml` | `/feed.xml` |
+
+---
+
+## 5. Luồng dữ liệu & cơ chế dự phòng (Resilience)
+
+1. **GitHub API Sync (`scripts/sync-github.mjs`):**
+   - Chỉ đọc danh sách repository công khai khai báo trong `data/github/config.yaml`.
+   - Kiểm tra cờ `private === false` trước khi ghi vào `data/github/snapshot.json`.
+   - Nếu GitHub API lỗi hoặc chạm giới hạn rate limit, script giữ nguyên `data/github/snapshot.json` hiện có và thoát mã `0` để không làm gián đoạn quá trình build.
+2. **Pages CMS:**
+   - Mọi thao tác đăng bài, cập nhật ứng dụng, sửa bio trang chủ hoặc cấu hình liên kết xã hội đều commit trực tiếp vào repository qua `.pages.yml`.
+   - Khi commit vào `main`, GitHub Actions tự động đồng bộ GitHub snapshot, build Hugo, tạo chỉ mục Pagefind, chạy toàn bộ kiểm thử rồi mới deploy lên GitHub Pages.
+3. **Bảo mật tĩnh:**
+   - Goldmark đặt `unsafe = false` để vô hiệu hóa HTML thô tiêm vào Markdown (chống XSS).
+   - Không lưu token/secret trong mã nguồn; CI dùng `secrets.GITHUB_TOKEN` mặc định của GitHub Actions với quyền tối thiểu (`contents: read`).

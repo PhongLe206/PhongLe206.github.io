@@ -1,0 +1,35 @@
+[goldmark]
+  [goldmark.renderer]
+    unsafe = false
+  [goldmark.parser]
+    autoHeadingID = true
+    autoHeadingIDType = "github"
+    wrapStandAloneImageWithinParagraph = true
+    [goldmark.parser.attribute]
+      block = true
+      title = true
+  [goldmark.extensions]
+    definitionList = true
+    footnote = true
+    linkify = true
+    strikethrough = true
+    table = true
+    taskList = true
+    typographer = true
+    [goldmark.extensions.passthrough]
+      enable = true
+      [goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]
+
+[highlight]
+  codeFences = true
+  guessSyntax = true
+  lineNos = false
+  noClasses = false
+  tabWidth = 2
+
+[tableOfContents]
+  startLevel = 2
+  endLevel = 4
+  ordered = false

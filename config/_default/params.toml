@@ -1,0 +1,89 @@
+colorScheme = "ple"
+defaultAppearance = "dark"
+autoSwitchAppearance = true
+
+enableA11y = true
+enableSearch = false
+enableCodeCopy = true
+enableStructuredBreadcrumbs = true
+enableStyledScrollbar = true
+
+mainSections = ["posts"]
+disableImageOptimization = false
+disableImageOptimizationMD = false
+disableTextInHeader = false
+
+defaultSocialImage = "images/og-default.png"
+hotlinkFeatureImage = false
+
+highlightCurrentMenuArea = true
+smartTOC = true
+smartTOCHideUnfocusedChildren = true
+fingerprintAlgorithm = "sha512"
+
+[seo]
+  metaDescriptionOrder = ["description", "summary", "site"]
+
+[header]
+  layout = "fixed-fill-blur"
+
+[footer]
+  showMenu = true
+  showCopyright = true
+  showThemeAttribution = false
+  showAppearanceSwitcher = true
+  showScrollToTop = true
+
+[homepage]
+  layout = "custom"
+  showRecent = true
+  showRecentItems = 5
+
+[article]
+  showDate = true
+  showViews = false
+  showLikes = false
+  showDateOnlyInArticle = false
+  showDateUpdated = true
+  showAuthor = true
+  showAuthorBottom = false
+  showHero = false
+  showBreadcrumbs = true
+  showDraftLabel = true
+  showEdit = false
+  showHeadingAnchors = true
+  showPagination = true
+  invertPagination = false
+  showReadingTime = true
+  showReadingProgress = true
+  showTableOfContents = true
+  showRelatedContent = true
+  relatedContentLimit = 3
+  showTaxonomies = true
+  showCategories = true
+  showTags = true
+  showCategoriesInSecondaryColor = true
+  showAuthorsBadges = false
+  showWordCount = true
+  sharingLinks = ["facebook", "linkedin", "twitter", "telegram", "email"]
+  showZenMode = false
+  showComments = true
+  externalLinkForceNewTab = true
+
+[list]
+  showHero = false
+  showBreadcrumbs = true
+  showSummary = true
+  showCards = false
+  groupByYear = false
+  cardView = false
+
+[taxonomy]
+  showTermCount = true
+  showBreadcrumbs = true
+  showHero = false
+
+[term]
+  showBreadcrumbs = true
+  showHero = false
+  groupByYear = false

@@ -1,0 +1,21 @@
+{
+  "name": "ple-v2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Ple. 2.0 — Modern Personal Technology Hub built with Hugo, Blowfish, Pagefind, and Pages CMS.",
+  "type": "module",
+  "scripts": {
+    "sync:github": "node scripts/sync-github.mjs",
+    "build:hugo": "hugo --gc --minify",
+    "build:search": "pagefind --site public",
+    "build": "node scripts/build.mjs",
+    "test:content": "node tests/verify-content.mjs",
+    "test:build": "node tests/verify-build.mjs",
+    "test:search": "node tests/verify-search.mjs",
+    "test": "node tests/verify-content.mjs && node tests/verify-build.mjs && node tests/verify-search.mjs"
+  },
+  "devDependencies": {
+    "js-yaml": "4.3.3",
+    "pagefind": "1.6.0"
+  }
+}

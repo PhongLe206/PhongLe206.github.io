@@ -1,0 +1,11 @@
+enabled: false
+repo: "PhongLe206/PhongLe206.github.io"
+repo_id: "R_kgDOWOBFeQ"
+category: "Announcements"
+category_id: ""
+mapping: "pathname"
+strict: "0"
+reactions_enabled: "1"
+emit_metadata: "0"
+input_position: "top"
+lang: "vi"

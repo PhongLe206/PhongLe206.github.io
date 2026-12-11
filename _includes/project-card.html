@@ -1,8 +1,0 @@
-{% assign project = include.project %}
-{% assign project_name = project.title | default: project.name %}
-<article class="project-card">
-  {% include project-tools.html tools=project.tools %}
-  <h3><a href="{{ project.url | relative_url }}">{{ project_name | escape }}</a></h3>
-  <p>{{ project.description | default: project.summary | escape }}</p>
-  {% include project-links.html project=project show_details=true %}
-</article>

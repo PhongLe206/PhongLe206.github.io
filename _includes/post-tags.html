@@ -1,7 +1,0 @@
-{% if include.tags.size > 0 %}
-<ul class="tag-list tag-links {{ include.class }}" aria-label="Thẻ bài viết">
-  {% for tag in include.tags %}
-    <li><a href="{{ '/the/' | relative_url }}#{{ tag | slugify }}">#{{ tag | escape }}</a></li>
-  {% endfor %}
-</ul>
-{% endif %}

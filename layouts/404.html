@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="ple-container py-16 text-center max-w-2xl" data-pagefind-ignore>
+  <p class="ple-eyebrow justify-center">ERROR 404 // NOT FOUND</p>
+  <h1 class="text-4xl font-extrabold tracking-tight mb-3">Không tìm thấy trang</h1>
+  <p class="text-base ple-secondary mb-8">
+    Đường dẫn bạn truy cập có thể đã thay đổi hoặc chưa được xuất bản. Bạn có thể dùng tìm kiếm nhanh hoặc quay lại các phân hệ chính bên dưới.
+  </p>
+  <div class="flex flex-wrap justify-center gap-3">
+    <a href="{{ "/" | relLangURL }}" class="ple-btn ple-btn-primary">Về trang chủ</a>
+    <a href="/posts/" class="ple-btn ple-btn-secondary">Xem bài viết</a>
+    <a href="/apps/" class="ple-btn ple-btn-secondary">Kho ứng dụng</a>
+    <button type="button" class="ple-btn ple-btn-secondary" data-open-search>Tìm kiếm (Ctrl + K)</button>
+  </div>
+</div>
+{{ end }}

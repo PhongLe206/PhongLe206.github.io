@@ -1,0 +1,107 @@
+{{ define "main" }}
+{{- $posts := .Pages.ByDate.Reverse -}}
+<div class="ple-container py-8" data-pagefind-ignore>
+  <header class="mb-8">
+    <p class="ple-eyebrow">ARCHIVE // {{ len $posts }} BÀI VIẾT</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0">{{ .Title }}</h1>
+    {{- with .Description -}}
+      <p class="text-base ple-secondary mt-2 max-w-2xl">{{ . }}</p>
+    {{- end -}}
+
+    <div class="flex flex-wrap items-center justify-between gap-4 mt-5 pt-4 ple-divider-t">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" class="ple-badge ple-badge-accent" data-cat-filter="all">Tất cả ({{ len $posts }})</button>
+        {{- range hugo.Data.site.categories.categories -}}
+          <button type="button" class="ple-badge" data-cat-filter="{{ .name }}">{{ .name }}</button>
+        {{- end -}}
+        <a href="/tags/" class="ple-badge">Xem theo thẻ &rarr;</a>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <label for="posts-sort-select" class="ple-muted font-medium">Sắp xếp:</label>
+        <select id="posts-sort-select" class="ple-select ple-select-inline">
+          <option value="date">Mới đăng</option>
+          <option value="lastmod">Mới cập nhật</option>
+        </select>
+        <a href="{{ "posts/index.xml" | relURL }}" class="ple-badge">
+          {{ partial "lucide.html" (dict "name" "rss" "class" "w-3.5 h-3.5") }}
+          <span>RSS</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="posts-list-container" class="ple-stack-md" aria-label="Danh sách bài viết">
+    {{- range $posts -}}
+      {{- $cats := delimit (.Params.categories | default slice) "|" -}}
+      <article
+        class="ple-card flex flex-col gap-3"
+        data-post-item
+        data-categories="{{ $cats }}"
+        data-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}"
+        data-lastmod="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}"
+      >
+        <div class="flex flex-wrap items-center gap-2 text-xs ple-muted">
+          <time datetime="{{ .Date.Format "2006-01-02" }}" class="font-mono">{{ .Date.Format "02.01.2006" }}</time>
+          <span>&middot;</span>
+          <span>~{{ .ReadingTime }} phút đọc</span>
+          {{- if .Params.featured -}}
+            <span class="ple-badge ple-badge-accent">Nổi bật</span>
+          {{- end -}}
+          {{- range .Params.categories -}}
+            <span class="ple-badge">{{ . }}</span>
+          {{- end -}}
+        </div>
+        <h2 class="text-xl font-bold m-0 leading-snug">
+          <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+        </h2>
+        <p class="text-sm ple-secondary m-0">{{ .Description | default .Summary }}</p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div class="flex flex-wrap gap-1.5">
+            {{- range .Params.tags -}}
+              <a href="/tags/{{ . | urlize }}/" class="ple-badge">#{{ . }}</a>
+            {{- end -}}
+          </div>
+          <a href="{{ .RelPermalink }}" class="text-sm ple-link">Đọc bài &rarr;</a>
+        </div>
+      </article>
+    {{- else -}}
+      <p class="ple-muted">Chưa có bài viết nào.</p>
+    {{- end -}}
+  </section>
+</div>
+
+<script>
+  (() => {
+    const container = document.getElementById('posts-list-container');
+    const sortSelect = document.getElementById('posts-sort-select');
+    const catButtons = document.querySelectorAll('[data-cat-filter]');
+    if (!container) return;
+
+    const items = Array.from(container.querySelectorAll('[data-post-item]'));
+    let activeCat = 'all';
+
+    function render() {
+      const sortKey = sortSelect?.value === 'lastmod' ? 'lastmod' : 'date';
+      const sorted = items.slice().sort((a, b) => (b.dataset[sortKey] || '').localeCompare(a.dataset[sortKey] || ''));
+      for (const item of sorted) {
+        const cats = (item.dataset.categories || '').split('|');
+        item.hidden = activeCat !== 'all' && !cats.includes(activeCat);
+        container.appendChild(item);
+      }
+    }
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.catFilter || 'all';
+        catButtons.forEach((b) => b.classList.toggle('ple-badge-accent', b === btn));
+        render();
+      });
+    });
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', render);
+    }
+  })();
+</script>
+{{ end }}

@@ -1,0 +1,217 @@
+{{ define "main" }}
+{{- $snapshot := hugo.Data.github.snapshot -}}
+{{- $repoData := "" -}}
+{{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
+  {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
+{{- end -}}
+{{- $latestRelease := "" -}}
+{{- if and $repoData $repoData.latest_release -}}
+  {{- $latestRelease = $repoData.latest_release -}}
+{{- end -}}
+
+{{- $primaryDownload := .Params.download_url -}}
+{{- $primaryLabel := "Tải xuống" -}}
+{{- if and (not $primaryDownload) $latestRelease (gt (len $latestRelease.assets) 0) -}}
+  {{- $firstAsset := index $latestRelease.assets 0 -}}
+  {{- $primaryDownload = $firstAsset.browser_download_url -}}
+  {{- $primaryLabel = printf "Tải %s (%s)" $firstAsset.name $latestRelease.tag_name -}}
+{{- else if and (not $primaryDownload) $repoData $repoData.archive_zip_url -}}
+  {{- $primaryDownload = $repoData.archive_zip_url -}}
+  {{- $primaryLabel = "Tải mã nguồn (.zip)" -}}
+{{- else if and (not $primaryDownload) .Params.github_repo -}}
+  {{- $primaryDownload = printf "https://github.com/%s/releases" .Params.github_repo -}}
+  {{- $primaryLabel = "Mở trang phát hành GitHub" -}}
+{{- end -}}
+
+<article class="ple-container py-8" data-pagefind-body>
+  {{ partial "ple/ascii-alias.html" . }}
+
+  <div class="mb-4 text-sm">
+    <a href="/apps/" class="inline-flex items-center gap-1.5 ple-link-muted">
+      {{ partial "lucide.html" (dict "name" "arrow-left" "class" "w-4 h-4") }}
+      <span>Tất cả ứng dụng</span>
+    </a>
+  </div>
+
+  <header class="ple-card mb-8">
+    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+      <div class="flex items-start gap-4 min-w-0">
+        {{- with .Params.icon -}}
+          <img src="{{ . }}" alt="Biểu tượng {{ $.Title }}" class="ple-app-avatar object-cover">
+        {{- else -}}
+          <div class="ple-app-avatar">
+            {{ partial "lucide.html" (dict "name" "package" "class" "w-8 h-8") }}
+          </div>
+        {{- end -}}
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="ple-badge ple-badge-accent font-mono">v{{ .Params.version }}</span>
+            <span class="ple-badge {{ if eq .Params.status "stable" }}ple-badge-success{{ else }}ple-badge-warn{{ end }}">{{ .Params.status | default "stable" }}</span>
+            <span class="ple-badge">{{ .Params.app_type }}</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0">{{ .Title }}</h1>
+          <p class="text-base ple-secondary mt-2 mb-0 max-w-2xl">{{ .Description }}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
+        {{- if $primaryDownload -}}
+          <a href="{{ $primaryDownload }}" target="_blank" rel="noopener noreferrer" class="ple-btn ple-btn-primary">
+            {{ partial "lucide.html" (dict "name" "download" "class" "w-4 h-4") }}
+            <span>{{ $primaryLabel }}</span>
+          </a>
+        {{- end -}}
+        {{- if .Params.github_repo -}}
+          <a href="https://github.com/{{ .Params.github_repo }}" target="_blank" rel="noopener noreferrer" class="ple-btn ple-btn-secondary">
+            {{ partial "lucide.html" (dict "name" "github" "class" "w-4 h-4") }}
+            <span>Repository GitHub</span>
+          </a>
+        {{- end -}}
+      </div>
+    </div>
+
+    <dl class="ple-spec-grid">
+      <div>
+        <dt class="text-xs ple-muted">Phiên bản</dt>
+        <dd class="font-mono font-semibold mt-0.5 m-0">
+          {{- if $latestRelease -}}{{ $latestRelease.tag_name }}{{- else -}}v{{ .Params.version }}{{- end -}}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs ple-muted">Ngày phát hành</dt>
+        <dd class="font-mono font-semibold mt-0.5 m-0">{{ .Params.release_date | default (.Date.Format "2006-01-02") }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs ple-muted">Dung lượng</dt>
+        <dd class="font-mono font-semibold mt-0.5 m-0">{{ .Params.file_size | default "Xem trên GitHub Release" }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs ple-muted">Định dạng</dt>
+        <dd class="font-mono font-semibold mt-0.5 m-0">{{ delimit (.Params.formats | default (slice "Source")) ", " }}</dd>
+      </div>
+      <div class="ple-spec-span-2">
+        <dt class="text-xs ple-muted">Hệ điều hành / Nền tảng</dt>
+        <dd class="font-medium mt-0.5 m-0">{{ delimit (.Params.os | default (slice "Cross-platform")) ", " }}</dd>
+      </div>
+      <div class="ple-spec-span-2">
+        <dt class="text-xs ple-muted">Giấy phép</dt>
+        <dd class="font-medium mt-0.5 m-0">
+          {{- if and $repoData $repoData.license -}}
+            {{ $repoData.license }}
+          {{- else -}}
+            {{ .Params.license | default "Chưa công bố" }}
+          {{- end -}}
+        </dd>
+      </div>
+      {{- if and $repoData (gt (int $repoData.total_downloads) 0) -}}
+      <div class="ple-spec-span-full">
+        <dt class="text-xs ple-muted">Tổng lượt tải từ GitHub Releases</dt>
+        <dd class="font-mono font-semibold mt-0.5 m-0 ple-accent-text">{{ $repoData.total_downloads }} lượt tải</dd>
+      </div>
+      {{- end -}}
+    </dl>
+
+    {{- with .Params.sha256 -}}
+    <div class="mt-4 ple-surface-box text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <span class="font-semibold ple-secondary">Checksum SHA-256:</span>
+        <a href="/lab/sha256-verifier/" class="ple-link">Kiểm tra tệp trong Lab &rarr;</a>
+      </div>
+      <code class="font-mono break-all ple-text">{{ . }}</code>
+    </div>
+    {{- end -}}
+  </header>
+
+  <div class="ple-detail-grid">
+    <div class="ple-stack-lg">
+      {{- with .Params.screenshots -}}
+      <section class="ple-card" aria-label="Ảnh chụp màn hình">
+        <h2 class="text-lg font-bold mb-4 mt-0">Ảnh chụp màn hình</h2>
+        <div class="ple-bento-grid ple-bento-grid-2">
+          {{- range $idx, $img := . -}}
+            <img src="{{ $img }}" alt="Ảnh chụp màn hình {{ $.Title }} #{{ add $idx 1 }}" class="rounded-lg w-full h-auto" loading="lazy">
+          {{- end -}}
+        </div>
+      </section>
+      {{- end -}}
+
+      {{- with .Params.features -}}
+      <section class="ple-card" aria-label="Tính năng chính">
+        <h2 class="text-lg font-bold mb-3 mt-0">Tính năng nổi bật</h2>
+        <ul class="space-y-2 m-0 pl-5 text-sm ple-secondary">
+          {{- range . -}}
+            <li>{{ . }}</li>
+          {{- end -}}
+        </ul>
+      </section>
+      {{- end -}}
+
+      <section class="ple-card prose dark:prose-invert max-w-none">
+        {{ .Content }}
+      </section>
+    </div>
+
+    <aside class="ple-stack-lg">
+      {{- with .Params.requirements -}}
+      <section class="ple-card">
+        <h2 class="text-base font-bold mb-2 mt-0">Yêu cầu hệ thống</h2>
+        <p class="text-sm ple-secondary m-0">{{ . }}</p>
+      </section>
+      {{- end -}}
+
+      {{- if and $repoData (gt (len $repoData.releases) 0) -}}
+      <section class="ple-card">
+        <h2 class="text-base font-bold mb-3 mt-0">Phiên bản trên GitHub Releases</h2>
+        <ul class="ple-stack-sm m-0 p-0 list-none text-xs">
+          {{- range $repoData.releases -}}
+            <li class="ple-surface-box">
+              <div class="flex items-center justify-between font-mono font-semibold mb-1.5">
+                <a href="{{ .html_url }}" target="_blank" rel="noopener noreferrer" class="ple-link">{{ .tag_name }}</a>
+                <span class="ple-muted">{{ substr .published_at 0 10 }}</span>
+              </div>
+              {{- range .assets -}}
+                <div class="flex items-center justify-between gap-2 py-1 ple-divider-t">
+                  <a href="{{ .browser_download_url }}" target="_blank" rel="noopener noreferrer" class="truncate ple-title-link">{{ .name }}</a>
+                  <span class="font-mono ple-muted shrink-0">{{ div .size 1024 }} KB · {{ .download_count }} tải</span>
+                </div>
+              {{- end -}}
+            </li>
+          {{- end -}}
+        </ul>
+      </section>
+      {{- end -}}
+
+      {{- with .Params.changelog -}}
+      <section class="ple-card">
+        <h2 class="text-base font-bold mb-3 mt-0">Lịch sử phiên bản (Changelog)</h2>
+        <ul class="ple-list-divide text-sm">
+          {{- range . -}}
+            <li class="py-3 first:pt-0 last:pb-0">
+              <div class="flex items-center justify-between font-mono text-xs mb-1">
+                <strong class="ple-accent-text">v{{ .version }}</strong>
+                <span class="ple-muted">{{ .date }}</span>
+              </div>
+              <p class="text-xs ple-secondary m-0">{{ .notes }}</p>
+            </li>
+          {{- end -}}
+        </ul>
+      </section>
+      {{- end -}}
+
+      {{- if or .Params.article .Params.project_page -}}
+      <section class="ple-card">
+        <h2 class="text-base font-bold mb-3 mt-0">Liên kết liên quan</h2>
+        <div class="flex flex-col gap-2 text-sm">
+          {{- with .Params.article -}}
+            <a href="{{ . }}" class="ple-link">Đọc bài viết hướng dẫn &rarr;</a>
+          {{- end -}}
+          {{- with .Params.project_page -}}
+            <a href="{{ . }}" class="ple-link">Xem hồ sơ dự án &rarr;</a>
+          {{- end -}}
+        </div>
+      </section>
+      {{- end -}}
+    </aside>
+  </div>
+</article>
+{{ end }}

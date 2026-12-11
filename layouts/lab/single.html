@@ -1,0 +1,62 @@
+{{ define "main" }}
+<article class="ple-container py-8" data-pagefind-body>
+  {{ partial "ple/ascii-alias.html" . }}
+
+  <div class="mb-4 text-sm">
+    <a href="/lab/" class="inline-flex items-center gap-1.5 ple-link-muted">
+      {{ partial "lucide.html" (dict "name" "arrow-left" "class" "w-4 h-4") }}
+      <span>Quay lại Lab</span>
+    </a>
+  </div>
+
+  <header class="mb-6">
+    <div class="flex flex-wrap items-center gap-2 mb-2">
+      <span class="ple-badge ple-badge-success">{{ .Params.status | default "ready" }}</span>
+      {{- with .Params.category -}}<span class="ple-badge">{{ . }}</span>{{- end -}}
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0">{{ .Title }}</h1>
+    {{- with .Description -}}
+      <p class="text-base ple-secondary mt-2 max-w-2xl">{{ . }}</p>
+    {{- end -}}
+  </header>
+
+  {{- if eq .Params.tool_id "sha256-verifier" -}}
+  <section class="ple-card mb-8 ple-stack-md" data-pagefind-ignore aria-label="Công cụ tính và đối chiếu SHA-256">
+    <div id="sha-dropzone" class="ple-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả tệp để tính SHA-256">
+      <input id="sha-file-input" type="file" class="sr-only">
+      <p class="font-semibold text-sm mb-1">Kéo thả tệp vào đây hoặc bấm để chọn tệp từ máy</p>
+      <p class="text-xs ple-muted m-0">Xử lý hoàn toàn cục bộ trong trình duyệt — tệp không được tải lên mạng.</p>
+    </div>
+
+    <div>
+      <label for="sha-text-input" class="block text-sm font-semibold mb-1.5">Hoặc nhập văn bản cần băm SHA-256</label>
+      <textarea id="sha-text-input" class="ple-textarea font-mono text-xs" placeholder="Nhập chuỗi văn bản UTF-8..."></textarea>
+    </div>
+
+    <div class="ple-surface-box">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-semibold uppercase tracking-wider ple-muted">Kết quả SHA-256 (Hex)</span>
+        <button id="sha-copy-btn" type="button" class="ple-btn ple-btn-secondary ple-btn-sm" disabled>Sao chép mã băm</button>
+      </div>
+      <code id="sha-output" class="block font-mono text-sm break-all ple-accent-text">Chưa có dữ liệu đầu vào.</code>
+      <p id="sha-meta" class="text-xs ple-muted mt-2 mb-0"></p>
+    </div>
+
+    <div>
+      <label for="sha-expected-input" class="block text-sm font-semibold mb-1.5">Mã SHA-256 đối chiếu (tùy chọn)</label>
+      <input id="sha-expected-input" class="ple-input font-mono text-xs" type="text" placeholder="Dán chuỗi SHA-256 gốc từ GitHub Releases hoặc Kho ứng dụng để kiểm tra khớp...">
+      <div class="mt-2">
+        <span id="sha-match-status" class="ple-badge" hidden></span>
+      </div>
+    </div>
+  </section>
+
+  {{- $shaJS := resources.Get "js/lab-sha256.js" | resources.Minify | resources.Fingerprint "sha512" -}}
+  <script defer src="{{ $shaJS.RelPermalink }}" integrity="{{ $shaJS.Data.Integrity }}"></script>
+  {{- end -}}
+
+  <div class="ple-card prose dark:prose-invert max-w-none">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

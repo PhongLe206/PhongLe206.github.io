@@ -1,0 +1,43 @@
+{{ define "main" }}
+{{- $items := .Pages.ByDate.Reverse -}}
+<div class="ple-container py-8" data-pagefind-ignore>
+  <header class="mb-8">
+    <p class="ple-eyebrow">LAB // THỬ NGHIỆM CÔNG NGHỆ</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0">{{ .Title }}</h1>
+    {{- with .Description -}}
+      <p class="text-base ple-secondary mt-2 max-w-2xl">{{ . }}</p>
+    {{- end -}}
+  </header>
+
+  {{- with .Content -}}
+  <div class="ple-card prose dark:prose-invert max-w-none mb-8">
+    {{ . }}
+  </div>
+  {{- end -}}
+
+  <section class="ple-bento-grid ple-bento-grid-2 mb-10" aria-label="Công cụ hiện có">
+    {{- range $items -}}
+      <article class="ple-card flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="ple-badge ple-badge-success">{{ .Params.status | default "ready" }}</span>
+            {{- with .Params.category -}}<span class="ple-badge">{{ . }}</span>{{- end -}}
+          </div>
+          <h2 class="text-xl font-bold m-0 mb-2">
+            <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+          </h2>
+          <p class="text-sm ple-secondary m-0">{{ .Description }}</p>
+        </div>
+        <a href="{{ .RelPermalink }}" class="ple-btn ple-btn-primary ple-btn-sm">Mở công cụ &rarr;</a>
+      </article>
+    {{- end -}}
+  </section>
+
+  <section class="ple-card" aria-label="Định hướng mở rộng Lab">
+    <h2 class="text-lg font-bold mt-0 mb-2">Định hướng khu vực thử nghiệm</h2>
+    <p class="text-sm ple-secondary mb-0">
+      Kiến trúc Lab đã sẵn sàng cho các công cụ chạy 100% phía trình duyệt khi có nhu cầu thực tế: máy tính kỹ thuật, chuyển đổi dữ liệu, công cụ mạng và mô phỏng thuật toán/khoa học.
+    </p>
+  </section>
+</div>
+{{ end }}

@@ -1,0 +1,126 @@
+{{ define "main" }}
+{{- $topics := hugo.Data.site.knowledge_topics.topics -}}
+{{- $currentSlug := .Params.topic_slug | default "" -}}
+{{- $allPosts := where site.RegularPages "Section" "posts" -}}
+
+<div class="ple-container py-8" {{ if $currentSlug }}data-pagefind-body{{ else }}data-pagefind-ignore{{ end }}>
+  {{ if $currentSlug }}{{ partial "ple/ascii-alias.html" . }}{{ end }}
+  <header class="mb-8">
+    <p class="ple-eyebrow">KNOWLEDGE BASE // {{ len $topics }} CHỦ ĐỀ</p>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0">{{ .Title }}</h1>
+    {{- with .Description -}}
+      <p class="text-base ple-secondary mt-2 max-w-2xl">{{ . }}</p>
+    {{- end -}}
+  </header>
+
+  <div class="ple-docs-layout">
+    <aside class="ple-docs-sidebar" data-pagefind-ignore aria-label="Danh mục chủ đề kiến thức">
+      <div class="text-xs font-mono uppercase tracking-wider ple-muted mb-3">Chủ đề</div>
+      <nav>
+        <ul class="list-none m-0 p-0 space-y-1 text-sm">
+          <li>
+            <a href="/knowledge/" class="ple-sidebar-link {{ if not $currentSlug }}is-active{{ end }}">
+              {{ partial "lucide.html" (dict "name" "book-open" "class" "w-4 h-4") }}
+              <span>Tổng quan</span>
+            </a>
+          </li>
+          {{- range $topics -}}
+            {{- $active := eq $currentSlug .slug -}}
+            <li>
+              <a href="/knowledge/{{ .slug }}/" class="ple-sidebar-link {{ if $active }}is-active{{ end }}">
+                {{ partial "lucide.html" (dict "name" (.icon | default "file-text") "class" "w-4 h-4") }}
+                <span>{{ .title }}</span>
+              </a>
+            </li>
+          {{- end -}}
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="min-w-0 ple-stack-lg">
+      {{- if not $currentSlug -}}
+        {{- with .Content -}}
+          <div class="ple-card prose dark:prose-invert max-w-none">{{ . }}</div>
+        {{- end -}}
+        <div class="ple-bento-grid ple-bento-grid-2">
+          {{- range $topics -}}
+            {{- $topicPage := site.GetPage (printf "/knowledge/%s" .slug) -}}
+            {{- $docCount := 0 -}}
+            {{- if $topicPage -}}{{- $docCount = len $topicPage.RegularPages -}}{{- end -}}
+            <a href="/knowledge/{{ .slug }}/" class="ple-card no-underline flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="ple-icon-box">
+                    {{ partial "lucide.html" (dict "name" (.icon | default "book-open") "class" "w-4 h-4") }}
+                  </span>
+                  <span class="font-mono text-xs ple-muted">{{ $docCount }} tài liệu</span>
+                </div>
+                <h2 class="text-lg font-bold ple-text m-0">{{ .title }}</h2>
+                <p class="text-sm ple-secondary mt-1 mb-0">{{ .description }}</p>
+              </div>
+              <span class="text-xs ple-link">Mở chuyên mục &rarr;</span>
+            </a>
+          {{- end -}}
+        </div>
+      {{- else -}}
+        {{- $topicMeta := dict -}}
+        {{- range $topics -}}
+          {{- if eq .slug $currentSlug -}}{{- $topicMeta = . -}}{{- end -}}
+        {{- end -}}
+        {{- $docs := .RegularPages.ByWeight -}}
+        {{- $relatedPosts := slice -}}
+        {{- range $allPosts -}}
+          {{- $post := . -}}
+          {{- $matched := false -}}
+          {{- range ($topicMeta.related_tags | default slice) -}}
+            {{- if in $post.Params.tags . -}}{{- $matched = true -}}{{- end -}}
+          {{- end -}}
+          {{- if $matched -}}
+            {{- $relatedPosts = $relatedPosts | append $post -}}
+          {{- end -}}
+        {{- end -}}
+
+        {{- if gt (len $docs) 0 -}}
+        <section class="ple-stack-sm" aria-label="Tài liệu trong chủ đề">
+          <h2 class="text-lg font-bold m-0">Tài liệu chuyên đề</h2>
+          {{- range $docs -}}
+            <article class="ple-card">
+              <h3 class="text-base font-bold m-0">
+                <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+              </h3>
+              {{- with .Description -}}<p class="text-sm ple-secondary mt-1 mb-0">{{ . }}</p>{{- end -}}
+            </article>
+          {{- end -}}
+        </section>
+        {{- end -}}
+
+        {{- if gt (len $relatedPosts) 0 -}}
+        <section class="ple-stack-sm" aria-label="Bài viết liên quan theo chủ đề">
+          <h2 class="text-lg font-bold m-0">Bài viết liên quan</h2>
+          {{- range $relatedPosts -}}
+            <article class="ple-card ple-row-card">
+              <div>
+                <h3 class="text-base font-bold m-0">
+                  <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+                </h3>
+                <p class="text-sm ple-secondary mt-1 mb-0">{{ .Description }}</p>
+              </div>
+              <a href="{{ .RelPermalink }}" class="text-xs ple-link shrink-0">Đọc bài &rarr;</a>
+            </article>
+          {{- end -}}
+        </section>
+        {{- end -}}
+
+        {{- if and (eq (len $docs) 0) (eq (len $relatedPosts) 0) -}}
+        <div class="ple-card">
+          <h2 class="text-base font-bold m-0 mb-2">Chưa có tài liệu trong chuyên mục này</h2>
+          <p class="text-sm ple-secondary m-0">
+            Cấu trúc chuyên mục <strong>{{ .Title }}</strong> đã sẵn sàng. Bạn có thể tạo tài liệu mới trực tiếp trong Pages CMS hoặc tại <code>content/knowledge/{{ $currentSlug }}/</code>.
+          </p>
+        </div>
+        {{- end -}}
+      {{- end -}}
+    </div>
+  </div>
+</div>
+{{ end }}

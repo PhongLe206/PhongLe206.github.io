@@ -1,0 +1,613 @@
+media:
+  input: static/images
+  output: /images
+  extensions: [png, jpg, jpeg, webp, avif, gif, svg, pdf]
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: posts
+    label: Bài viết
+    type: collection
+    path: content/posts
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    exclude:
+      - _index.md
+    view:
+      fields: [title, date, draft, featured]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Tiêu đề
+        type: string
+        required: true
+      - name: slug
+        label: Đường dẫn (Slug)
+        type: string
+        description: "Ví dụ: huong-dan-su-dung-hugo (để trống để tự sinh theo tên tệp)"
+      - name: description
+        label: Mô tả ngắn (SEO)
+        type: text
+        required: true
+      - name: date
+        label: Ngày đăng
+        type: date
+        required: true
+        options:
+          format: "yyyy-MM-dd'T'HH:mm:ss+07:00"
+      - name: lastmod
+        label: Ngày cập nhật
+        type: date
+        options:
+          format: "yyyy-MM-dd'T'HH:mm:ss+07:00"
+      - name: draft
+        label: Bản nháp
+        type: boolean
+        default: false
+      - name: featured
+        label: Bài viết nổi bật
+        type: boolean
+        default: false
+      - name: categories
+        label: Danh mục
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - Hướng dẫn
+            - Ứng dụng
+            - Kỹ thuật
+            - Kiến thức
+      - name: tags
+        label: Thẻ (Tags)
+        type: string
+        list: true
+      - name: image
+        label: Ảnh đại diện
+        type: image
+      - name: math
+        label: Hỗ trợ công thức toán KaTeX
+        type: boolean
+        default: false
+      - name: showComments
+        label: Hiển thị bình luận
+        type: boolean
+        default: true
+      - name: body
+        label: Nội dung bài viết
+        type: rich-text
+
+  - name: apps
+    label: Kho ứng dụng
+    type: collection
+    path: content/apps
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    exclude:
+      - _index.md
+    view:
+      fields: [title, version, status, featured, release_date]
+      default:
+        sort: release_date
+        order: desc
+    fields:
+      - name: title
+        label: Tên ứng dụng
+        type: string
+        required: true
+      - name: slug
+        label: Đường dẫn (Slug)
+        type: string
+        required: true
+      - name: description
+        label: Mô tả ngắn
+        type: text
+        required: true
+      - name: version
+        label: Phiên bản hiện tại
+        type: string
+        required: true
+        default: "1.0.0"
+      - name: release_date
+        label: Ngày phát hành
+        type: date
+        required: true
+      - name: lastmod
+        label: Ngày cập nhật
+        type: date
+      - name: status
+        label: Trạng thái phát triển
+        type: select
+        required: true
+        default: stable
+        options:
+          values:
+            - { value: stable, label: Ổn định (Stable) }
+            - { value: beta, label: Thử nghiệm (Beta) }
+            - { value: alpha, label: Sơ khai (Alpha) }
+            - { value: archived, label: Lưu trữ (Archived) }
+      - name: featured
+        label: Ứng dụng nổi bật
+        type: boolean
+        default: false
+      - name: app_type
+        label: Loại ứng dụng
+        type: select
+        required: true
+        default: Desktop App
+        options:
+          creatable: true
+          values:
+            - Browser Extension
+            - Desktop App
+            - Android App
+            - CLI Tool
+            - Web Utility
+      - name: os
+        label: Hệ điều hành hỗ trợ
+        type: select
+        options:
+          multiple: true
+          values:
+            - Windows
+            - macOS
+            - Linux
+            - Android
+            - Browser Extension
+            - Web
+      - name: formats
+        label: Định dạng phân phối
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - EXE
+            - MSI
+            - APK
+            - ZIP
+            - Extension
+            - Source
+      - name: icon
+        label: Logo / Icon ứng dụng
+        type: image
+      - name: screenshots
+        label: Ảnh chụp màn hình
+        type: image
+        list: true
+      - name: github_repo
+        label: Repository GitHub (owner/repo)
+        type: string
+        description: "Ví dụ: PhongLe206/Ple-Dowload — tự động lấy Releases và lượt tải"
+      - name: download_url
+        label: Link tải trực tiếp (tùy chọn)
+        type: string
+        description: "Để trống nếu lấy tự động từ GitHub Releases"
+      - name: file_size
+        label: Dung lượng tệp
+        type: string
+      - name: sha256
+        label: Checksum SHA-256
+        type: string
+      - name: license
+        label: Giấy phép sử dụng
+        type: string
+      - name: requirements
+        label: Yêu cầu hệ thống
+        type: text
+      - name: features
+        label: Danh sách tính năng chính
+        type: string
+        list: true
+      - name: changelog
+        label: Lịch sử phiên bản (Changelog)
+        type: object
+        list: true
+        fields:
+          - name: version
+            label: Phiên bản
+            type: string
+          - name: date
+            label: Ngày
+            type: string
+          - name: notes
+            label: Ghi chú thay đổi
+            type: text
+      - name: article
+        label: Đường dẫn bài viết hướng dẫn
+        type: string
+      - name: project_page
+        label: Đường dẫn trang dự án
+        type: string
+      - name: draft
+        label: Bản nháp
+        type: boolean
+        default: false
+      - name: body
+        label: Mô tả chi tiết & hướng dẫn cài đặt
+        type: rich-text
+
+  - name: projects
+    label: Dự án
+    type: collection
+    path: content/projects
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    exclude:
+      - _index.md
+    view:
+      fields: [title, status, version, featured, weight]
+      default:
+        sort: weight
+        order: asc
+    fields:
+      - name: title
+        label: Tên dự án
+        type: string
+        required: true
+      - name: slug
+        label: Đường dẫn (Slug)
+        type: string
+        required: true
+      - name: description
+        label: Mô tả ngắn
+        type: text
+        required: true
+      - name: date
+        label: Ngày bắt đầu
+        type: date
+        required: true
+      - name: lastmod
+        label: Ngày cập nhật
+        type: date
+      - name: status
+        label: Trạng thái
+        type: select
+        default: active
+        options:
+          values:
+            - { value: active, label: Đang phát triển }
+            - { value: completed, label: Hoàn thành }
+            - { value: paused, label: Tạm dừng }
+            - { value: archived, label: Lưu trữ }
+      - name: featured
+        label: Dự án nổi bật
+        type: boolean
+        default: false
+      - name: weight
+        label: Thứ tự ưu tiên
+        type: number
+        default: 10
+      - name: version
+        label: Phiên bản
+        type: string
+      - name: tools
+        label: Công nghệ sử dụng
+        type: string
+        list: true
+      - name: image
+        label: Hình ảnh minh họa
+        type: image
+      - name: github_repo
+        label: Repository GitHub (owner/repo)
+        type: string
+      - name: demo
+        label: Link Demo
+        type: string
+      - name: docs_url
+        label: Link Documentation
+        type: string
+      - name: article
+        label: Bài viết liên quan
+        type: string
+      - name: app_page
+        label: Trang Kho ứng dụng
+        type: string
+      - name: goal
+        label: Mục tiêu dự án
+        type: text
+      - name: progress
+        label: Tiến độ thực tế (0-100, để trống nếu không dùng)
+        type: number
+      - name: roadmap
+        label: Lộ trình (Roadmap)
+        type: string
+        list: true
+      - name: draft
+        label: Bản nháp
+        type: boolean
+        default: false
+      - name: body
+        label: Nội dung chi tiết dự án
+        type: rich-text
+
+  - name: knowledge
+    label: Kho kiến thức
+    type: collection
+    path: content/knowledge
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      layout: tree
+      node: _index.md
+      fields: [title, weight, draft]
+    fields:
+      - name: title
+        label: Tiêu đề tài liệu
+        type: string
+        required: true
+      - name: description
+        label: Mô tả ngắn
+        type: text
+      - name: date
+        label: Ngày tạo
+        type: date
+      - name: lastmod
+        label: Ngày cập nhật
+        type: date
+      - name: weight
+        label: Thứ tự sắp xếp
+        type: number
+        default: 10
+      - name: tags
+        label: Thẻ liên quan
+        type: string
+        list: true
+      - name: draft
+        label: Bản nháp
+        type: boolean
+        default: false
+      - name: body
+        label: Nội dung tài liệu
+        type: rich-text
+
+  - name: lab
+    label: Phòng thử nghiệm (Lab)
+    type: collection
+    path: content/lab
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    exclude:
+      - _index.md
+    fields:
+      - name: title
+        label: Tên thử nghiệm / Công cụ
+        type: string
+        required: true
+      - name: slug
+        label: Đường dẫn (Slug)
+        type: string
+        required: true
+      - name: description
+        label: Mô tả ngắn
+        type: text
+        required: true
+      - name: date
+        label: Ngày tạo
+        type: date
+      - name: status
+        label: Trạng thái
+        type: select
+        default: experimental
+        options:
+          values:
+            - { value: ready, label: Sẵn sàng }
+            - { value: experimental, label: Thử nghiệm }
+      - name: category
+        label: Nhóm công cụ
+        type: string
+      - name: draft
+        label: Bản nháp
+        type: boolean
+        default: false
+      - name: body
+        label: Mô tả & Hướng dẫn sử dụng
+        type: rich-text
+
+  - name: about
+    label: Trang Giới thiệu
+    type: file
+    path: content/about/_index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Tiêu đề
+        type: string
+        required: true
+      - name: description
+        label: Mô tả trang
+        type: text
+      - name: body
+        label: Nội dung giới thiệu
+        type: rich-text
+
+  - name: profile
+    label: Thông tin cá nhân & Mạng xã hội
+    type: file
+    path: data/site/profile.yaml
+    format: yaml
+    fields:
+      - name: name
+        label: Tên hiển thị
+        type: string
+        required: true
+      - name: handle
+        label: Tên tài khoản GitHub
+        type: string
+      - name: brand
+        label: Tên thương hiệu
+        type: string
+      - name: tagline
+        label: Khẩu hiệu
+        type: string
+      - name: bio
+        label: Giới thiệu ngắn (Hero)
+        type: text
+      - name: about_intro
+        label: Giới thiệu chi tiết (Trang About)
+        type: text
+      - name: email
+        label: Email liên hệ
+        type: string
+      - name: location
+        label: Vị trí
+        type: string
+      - name: focus_areas
+        label: Lĩnh vực quan tâm
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Tiêu đề
+            type: string
+          - name: description
+            label: Mô tả
+            type: text
+          - name: icon
+            label: Tên icon Lucide
+            type: string
+      - name: links
+        label: Liên kết mạng xã hội
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Nhãn hiển thị
+            type: string
+          - name: url
+            label: Đường dẫn URL
+            type: string
+          - name: icon
+            label: Tên icon Lucide
+            type: string
+
+  - name: home_config
+    label: Cấu hình Trang chủ
+    type: file
+    path: data/site/home.yaml
+    format: yaml
+    fields:
+      - name: eyebrow
+        label: Nhãn trên Hero
+        type: string
+      - name: hero_title
+        label: Tiêu đề chính Hero
+        type: string
+      - name: hero_title_accent
+        label: Phần nhấn mạnh Hero
+        type: string
+      - name: hero_subtitle
+        label: Mô tả Hero
+        type: text
+      - name: primary_cta_label
+        label: Nút chính
+        type: string
+      - name: primary_cta_url
+        label: Đường dẫn nút chính
+        type: string
+      - name: secondary_cta_label
+        label: Nút phụ
+        type: string
+      - name: secondary_cta_url
+        label: Đường dẫn nút phụ
+        type: string
+      - name: show_featured_posts
+        label: Hiện bài viết nổi bật
+        type: boolean
+      - name: show_latest_posts
+        label: Hiện bài viết mới nhất
+        type: boolean
+      - name: show_featured_apps
+        label: Hiện ứng dụng nổi bật
+        type: boolean
+      - name: show_featured_projects
+        label: Hiện dự án nổi bật
+        type: boolean
+      - name: show_knowledge_topics
+        label: Hiện chủ đề kiến thức
+        type: boolean
+      - name: show_recent_updates
+        label: Hiện cập nhật gần đây
+        type: boolean
+      - name: latest_posts_limit
+        label: Số bài mới nhất
+        type: number
+      - name: recent_updates_limit
+        label: Số mục cập nhật gần đây
+        type: number
+
+  - name: categories_config
+    label: Cấu hình Danh mục
+    type: file
+    path: data/site/categories.yaml
+    format: yaml
+    fields:
+      - name: categories
+        label: Danh sách danh mục
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Tên danh mục
+            type: string
+          - name: slug
+            label: Slug
+            type: string
+          - name: description
+            label: Mô tả
+            type: text
+
+  - name: github_config
+    label: Đồng bộ Repository GitHub
+    type: file
+    path: data/github/config.yaml
+    format: yaml
+    fields:
+      - name: username
+        label: Tên tài khoản GitHub
+        type: string
+      - name: repositories
+        label: Danh sách repository công khai
+        type: object
+        list: true
+        fields:
+          - name: repo
+            label: Repository (owner/repo)
+            type: string
+          - name: featured
+            label: Nổi bật
+            type: boolean
+
+  - name: giscus_config
+    label: Cấu hình Bình luận (Giscus)
+    type: file
+    path: data/site/giscus.yaml
+    format: yaml
+    fields:
+      - name: enabled
+        label: Bật bình luận Giscus
+        type: boolean
+      - name: repo
+        label: Repository (owner/repo)
+        type: string
+      - name: repo_id
+        label: Repo ID
+        type: string
+      - name: category
+        label: Tên Discussion Category
+        type: string
+      - name: category_id
+        label: Category ID
+        type: string
+      - name: mapping
+        label: Kiểu ánh xạ (mapping)
+        type: string
+      - name: lang
+        label: Ngôn ngữ
+        type: string

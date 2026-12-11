@@ -1,0 +1,59 @@
+[[main]]
+  name = "Bài viết"
+  pageRef = "posts"
+  weight = 10
+
+[[main]]
+  name = "Ứng dụng"
+  pageRef = "apps"
+  weight = 20
+
+[[main]]
+  name = "Dự án"
+  pageRef = "projects"
+  weight = 30
+
+[[main]]
+  name = "Kiến thức"
+  pageRef = "knowledge"
+  weight = 40
+
+[[main]]
+  name = "Lab"
+  pageRef = "lab"
+  weight = 50
+
+[[main]]
+  name = "Giới thiệu"
+  pageRef = "about"
+  weight = 60
+
+[[footer]]
+  name = "Bài viết"
+  pageRef = "posts"
+  weight = 10
+
+[[footer]]
+  name = "Ứng dụng"
+  pageRef = "apps"
+  weight = 20
+
+[[footer]]
+  name = "Dự án"
+  pageRef = "projects"
+  weight = 30
+
+[[footer]]
+  name = "Kiến thức"
+  pageRef = "knowledge"
+  weight = 40
+
+[[footer]]
+  name = "Thẻ"
+  pageRef = "tags"
+  weight = 50
+
+[[footer]]
+  name = "RSS"
+  url = "/index.xml"
+  weight = 60
