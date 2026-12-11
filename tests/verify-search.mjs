@@ -37,6 +37,9 @@ function findBrowser() {
     'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/opt/google/chrome/chrome',
+    '/usr/bin/microsoft-edge',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
   ].filter(Boolean);
@@ -76,8 +79,11 @@ function startStaticServer() {
   });
 }
 
-async function waitForCdpUrl(port) {
-  for (let i = 0; i < 40; i++) {
+async function waitForCdpUrl(port, proc, getStderr) {
+  for (let i = 0; i < 120; i++) {
+    if (proc.exitCode !== null) {
+      throw new Error(`Browser exited early (${proc.exitCode}): ${getStderr()}`);
+    }
     try {
       const res = await fetch(`http://127.0.0.1:${port}/json/list`);
       const targets = await res.json();
@@ -88,7 +94,7 @@ async function waitForCdpUrl(port) {
     }
     await new Promise((r) => setTimeout(r, 150));
   }
-  throw new Error('Timed out waiting for headless browser CDP');
+  throw new Error(`Timed out waiting for headless browser CDP. stderr=${getStderr()}`);
 }
 
 class CdpClient {
@@ -162,23 +168,32 @@ async function main() {
   const userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ple-cdp-'));
   const cdpPort = 9229;
 
+  let browserStderr = '';
   const proc = spawn(
     browserPath,
     [
       '--headless=new',
       '--disable-gpu',
       '--no-sandbox',
+      '--disable-setuid-sandbox',
       '--disable-dev-shm-usage',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--remote-debugging-address=127.0.0.1',
+      '--remote-allow-origins=*',
       `--remote-debugging-port=${cdpPort}`,
       `--user-data-dir=${userDataDir}`,
       'about:blank',
     ],
-    { stdio: 'ignore' }
+    { stdio: ['ignore', 'ignore', 'pipe'] }
   );
+  proc.stderr?.on('data', (chunk) => {
+    browserStderr += chunk.toString();
+  });
 
   let cdp;
   try {
-    const wsUrl = await waitForCdpUrl(cdpPort);
+    const wsUrl = await waitForCdpUrl(cdpPort, proc, () => browserStderr.slice(-1000));
     cdp = new CdpClient(wsUrl);
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
