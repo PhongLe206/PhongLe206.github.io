@@ -54,3 +54,13 @@ Tất cả **4 nhóm tiêu chí (Performance, Accessibility, Best Practices, SEO
 - **HTTP Security Headers:** Do GitHub Pages là hosting tĩnh và không hỗ trợ cấu hình custom HTTP response headers (`CSP`, `X-Frame-Options`, `HSTS` tùy chỉnh ở tầng server), cơ chế chống XSS được bảo vệ tại tầng biên dịch bằng `goldmark.renderer.unsafe = false`, Subresource Integrity (`sha512`) cho asset cục bộ và loại bỏ script theo dõi bên thứ ba.
 - **Kiểm thử sau triển khai thực tế:** Việc truy cập `https://phongle206.github.io/` trên production sẽ được thực hiện sau khi bạn merge Pull Request `upgrade/ple-v2` vào `main` và bật **Source: GitHub Actions** trong **Settings → Pages**.
 - **Pages CMS & Giscus:** Tệp `.pages.yml` đã được kiểm chứng cú pháp hợp lệ; việc đăng nhập thử trên `app.pagescms.org` và bình luận Giscus thực tế cần bạn cấp quyền GitHub App cho repository và bật Discussions.
+
+---
+
+## 5. Xác nhận thực tế trên môi trường Production (`https://phongle206.github.io/`)
+
+- **Triển khai GitHub Pages (`Deploy Ple. 2.0 to GitHub Pages`):** Đã chuyển nguồn GitHub Pages sang **GitHub Actions**, hợp nhất `upgrade/ple-v2` vào `main` (`95e017c`) và triển khai thành công (`56s`).
+- **Tối ưu hiển thị SVG & theme toggle:** Phát hiện qua kiểm tra trực quan trình duyệt thực tế và khắc phục kích thước cố định cho Lucide SVG (`layouts/partials/lucide.html`), nhãn nút tìm kiếm (`.ple-search-label`) và biểu tượng sáng/tối (`.ple-theme-icon-light` / `.ple-theme-icon-dark`).
+- **Pages CMS (`app.pagescms.org`):** Đã kết nối `PhongLe206/PhongLe206.github.io` (nhánh `main`), xác nhận toàn bộ danh mục tiếng Việt (`Bài viết`, `Kho ứng dụng`, `Dự án`, `Kho kiến thức`, `Lab`, cấu hình trang chủ/cá nhân, Media) tải hoàn chỉnh không lỗi schema.
+- **Bình luận Giscus:** Đã bật **Discussions** trên repository, cài đặt ứng dụng `giscus` chỉ cho repository `PhongLe206/PhongLe206.github.io`, cấu hình `category: "Announcements"` và `category_id: "DIC_kwDOWOBFec4DNMdN"` trong `data/site/giscus.yaml` (`enabled: true`).
+- **Phát hành GitHub Release cho `Ple-Dowload`:** Đã đóng gói và phát hành tag `v2.2.0` (`Ple-Dowload-v2.2.0.zip`, dung lượng `51,338` bytes = `50.1 KB`, SHA-256 `492fad9ab18aaf52374e482099084a79885adc556f4ed765a043e33051660e45`) và cập nhật vào `content/apps/ple-dowload.md`.

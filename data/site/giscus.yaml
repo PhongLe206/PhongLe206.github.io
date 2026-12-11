@@ -1,8 +1,8 @@
-enabled: false
+enabled: true
 repo: "PhongLe206/PhongLe206.github.io"
 repo_id: "R_kgDOWOBFeQ"
 category: "Announcements"
-category_id: ""
+category_id: "DIC_kwDOWOBFec4DNMdN"
 mapping: "pathname"
 strict: "0"
 reactions_enabled: "1"

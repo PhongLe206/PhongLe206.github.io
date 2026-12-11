@@ -1,7 +1,12 @@
 {{- $name := .name | default . -}}
 {{- $class := .class | default "w-4 h-4 shrink-0" -}}
 {{- $stroke := .stroke | default "1.8" -}}
-<svg class="{{ $class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ $stroke }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{{- $size := "16" -}}
+{{- if strings.Contains $class "w-3.5" -}}{{- $size = "14" -}}
+{{- else if strings.Contains $class "w-5" -}}{{- $size = "20" -}}
+{{- else if strings.Contains $class "w-8" -}}{{- $size = "32" -}}
+{{- end -}}
+<svg class="ple-icon {{ $class }}" width="{{ $size }}" height="{{ $size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ $stroke }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 {{- if eq $name "search" -}}
   <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
 {{- else if eq $name "sun" -}}

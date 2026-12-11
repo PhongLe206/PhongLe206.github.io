@@ -520,6 +520,51 @@ html.dark .ple-btn-primary {
   background: var(--ple-surface-2);
   color: var(--ple-text-secondary);
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.ple-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.ple-theme-icon-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ple-theme-icon-dark {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+html.dark .ple-theme-icon-light {
+  display: none;
+}
+
+html.dark .ple-theme-icon-dark {
+  display: inline-flex;
+}
+
+.ple-search-label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .ple-search-label {
+    display: inline;
+  }
+}
+
+.ple-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  font-weight: 500;
 }
 
 button.ple-badge {

@@ -20,8 +20,8 @@ formats:
   - Source
 github_repo: "PhongLe206/Ple-Dowload"
 download_url: ""
-file_size: "75 KB (mã nguồn)"
-sha256: ""
+file_size: "50.1 KB (.zip)"
+sha256: "492fad9ab18aaf52374e482099084a79885adc556f4ed765a043e33051660e45"
 license: "Chưa công bố tệp LICENSE trên repository"
 requirements: "Trình duyệt nhân Chromium 119 trở lên (Google Chrome, Microsoft Edge, Brave, Cốc Cốc, Vivaldi, Arc)."
 article: "/posts/ple-dowload-in-tai-lieu-studocu-scribd/"

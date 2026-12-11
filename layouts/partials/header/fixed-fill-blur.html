@@ -27,13 +27,13 @@
     <div class="ple-header-actions">
       <button type="button" class="ple-search-trigger" data-open-search aria-label="Tìm kiếm toàn trang">
         {{ partial "lucide.html" (dict "name" "search" "class" "w-4 h-4") }}
-        <span class="hidden sm:inline">Tìm kiếm</span>
+        <span class="ple-search-label">Tìm kiếm</span>
         <kbd class="ple-kbd">Ctrl K</kbd>
       </button>
 
       <button id="appearance-switcher" type="button" class="ple-icon-btn" aria-label="Chuyển giao diện sáng / tối">
-        <span class="dark:hidden">{{ partial "lucide.html" (dict "name" "moon" "class" "w-4 h-4") }}</span>
-        <span class="hidden dark:inline">{{ partial "lucide.html" (dict "name" "sun" "class" "w-4 h-4") }}</span>
+        <span class="ple-theme-icon-light">{{ partial "lucide.html" (dict "name" "moon" "class" "w-4 h-4") }}</span>
+        <span class="ple-theme-icon-dark">{{ partial "lucide.html" (dict "name" "sun" "class" "w-4 h-4") }}</span>
       </button>
 
       <button

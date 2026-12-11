@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T04:12:24.995Z",
+  "generated_at": "2026-12-11T05:54:56.162Z",
   "source": "github-rest-api",
   "status": "ok",
   "repositories": {
@@ -18,9 +18,43 @@
       "license": "",
       "default_branch": "main",
       "updated_at": "2026-12-10T14:03:58Z",
-      "pushed_at": "2026-12-10T14:06:37Z",
-      "latest_release": null,
-      "releases": [],
+      "pushed_at": "2026-12-11T05:53:54Z",
+      "latest_release": {
+        "tag_name": "v2.2.0",
+        "name": "Ple Dowload v2.2.0",
+        "published_at": "2026-12-11T05:53:54Z",
+        "prerelease": false,
+        "html_url": "https://github.com/PhongLe206/Ple-Dowload/releases/tag/v2.2.0",
+        "body": "Phat hanh chinh thuc Ple Dowload v2.2.0 (Manifest V3 cho Chromium 119+).\r\n\r\nTinh nang chinh:\r\n- Hai engine rieng cho Studocu va Scribd (ho tro iframe & nhieu kho trang).\r\n- - 4 muc toc do (Cham, Vua, Nhanh, Rat nhanh) + khoi phuc DOM nguyen trang.\r\n- - Tu dong tu choi cookie banner & xoa cookie phan vung Studocu.\r\n- - Giao dien P-SUITE Dark Tech song ngu VI/EN.\r\nSHA-256 (Ple-Dowload-v2.2.0.zip): 492fad9ab18aaf52374e482099084a79885adc556f4ed765a043e33051660e45",
+        "assets": [
+          {
+            "name": "Ple-Dowload-v2.2.0.zip",
+            "size": 51338,
+            "download_count": 0,
+            "content_type": "application/x-zip-compressed",
+            "browser_download_url": "https://github.com/PhongLe206/Ple-Dowload/releases/download/v2.2.0/Ple-Dowload-v2.2.0.zip"
+          }
+        ]
+      },
+      "releases": [
+        {
+          "tag_name": "v2.2.0",
+          "name": "Ple Dowload v2.2.0",
+          "published_at": "2026-12-11T05:53:54Z",
+          "prerelease": false,
+          "html_url": "https://github.com/PhongLe206/Ple-Dowload/releases/tag/v2.2.0",
+          "body": "Phat hanh chinh thuc Ple Dowload v2.2.0 (Manifest V3 cho Chromium 119+).\r\n\r\nTinh nang chinh:\r\n- Hai engine rieng cho Studocu va Scribd (ho tro iframe & nhieu kho trang).\r\n- - 4 muc toc do (Cham, Vua, Nhanh, Rat nhanh) + khoi phuc DOM nguyen trang.\r\n- - Tu dong tu choi cookie banner & xoa cookie phan vung Studocu.\r\n- - Giao dien P-SUITE Dark Tech song ngu VI/EN.\r\nSHA-256 (Ple-Dowload-v2.2.0.zip): 492fad9ab18aaf52374e482099084a79885adc556f4ed765a043e33051660e45",
+          "assets": [
+            {
+              "name": "Ple-Dowload-v2.2.0.zip",
+              "size": 51338,
+              "download_count": 0,
+              "content_type": "application/x-zip-compressed",
+              "browser_download_url": "https://github.com/PhongLe206/Ple-Dowload/releases/download/v2.2.0/Ple-Dowload-v2.2.0.zip"
+            }
+          ]
+        }
+      ],
       "total_downloads": 0,
       "archive_zip_url": "https://github.com/PhongLe206/Ple-Dowload/archive/refs/heads/main.zip"
     },
@@ -39,7 +73,7 @@
       "license": "",
       "default_branch": "main",
       "updated_at": "2026-12-10T15:12:50Z",
-      "pushed_at": "2026-12-11T03:23:45Z",
+      "pushed_at": "2026-12-11T05:43:56Z",
       "latest_release": null,
       "releases": [],
       "total_downloads": 0,

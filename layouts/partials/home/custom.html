@@ -50,7 +50,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-4 mt-6 text-sm">
           {{- range $profile.links -}}
-            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 ple-link-muted font-medium">
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ple-social-link ple-link-muted">
               {{ partial "lucide.html" (dict "name" (.icon | default "external-link") "class" "w-4 h-4") }}
               <span>{{ .label }}</span>
               {{ partial "lucide.html" (dict "name" "arrow-up-right" "class" "w-3.5 h-3.5") }}
