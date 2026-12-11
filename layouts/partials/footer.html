@@ -11,9 +11,9 @@
         </p>
       </div>
 
-      <nav aria-label="Điều hướng chân trang" class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <nav aria-label="Điều hướng chân trang" class="flex flex-wrap gap-x-3 gap-y-1 text-sm">
         {{- range site.Menus.footer -}}
-          <a href="{{ .URL }}" class="ple-link-muted font-medium">{{ .Name }}</a>
+          <a href="{{ .URL }}" class="ple-link-muted ple-footer-link font-medium">{{ .Name }}</a>
         {{- end -}}
       </nav>
     </div>
@@ -23,9 +23,9 @@
         &copy; {{ now.Format "2006" }} {{ $profile.name | default "Ple" }}. ({{ $profile.handle | default "PhongLe206" }})
       </p>
 
-      <div class="flex flex-wrap items-center gap-4">
+      <div class="flex flex-wrap items-center gap-3">
         {{- range $profile.links -}}
-          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 ple-link-muted">
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ple-link-muted ple-footer-link">
             {{ partial "lucide.html" (dict "name" (.icon | default "external-link") "class" "w-3.5 h-3.5") }}
             <span>{{ .label }}</span>
           </a>
