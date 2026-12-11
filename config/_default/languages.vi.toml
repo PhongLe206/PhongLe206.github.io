@@ -1,0 +1,23 @@
+locale = "vi-VN"
+label = "Tiếng Việt"
+weight = 1
+title = "Ple."
+copyright = "© {year} Ple. — PhongLe206"
+
+[params]
+  displayName = "VI"
+  isoCode = "vi-VN"
+  htmlCode = "vi"
+  rtl = false
+  dateFormat = "02.01.2006"
+  description = "Không gian công nghệ cá nhân của Ple — chia sẻ bài viết kỹ thuật, kiến thức, ứng dụng và dự án mã nguồn mở."
+
+  [params.author]
+    name = "Ple"
+    headline = "Modern Personal Technology Hub"
+    bio = "Chỗ ghi lại mấy thứ hay ho mình gặp, vài ý tưởng lặt vặt và những gì đang thấy thích ở hiện tại."
+    links = [
+      { github = "https://github.com/PhongLe206" },
+      { facebook = "https://www.facebook.com/levanphong1236" },
+      { email = "https://mail.google.com/mail/?view=cm&fs=1&to=contact.phongle@gmail.com" }
+    ]

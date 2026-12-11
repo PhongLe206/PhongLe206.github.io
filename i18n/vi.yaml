@@ -1,0 +1,64 @@
+global:
+  language_selection: "Tiếng Việt"
+
+article:
+  anchor_label: "Liên kết tới tiêu đề này"
+  date: "{{ .Date }}"
+  date_updated: "Cập nhật: {{ .Date }}"
+  draft: "Bản nháp"
+  edit_title: "Chỉnh sửa nội dung"
+  reading_time:
+    one: "1 phút đọc"
+    other: "{{ .Count }} phút đọc"
+  reading_time_title: "Thời gian đọc"
+  table_of_contents: "Mục lục"
+  word_count:
+    one: "{{ .Count }} từ"
+    other: "{{ .Count }} từ"
+  part_of_series: "Bài viết này thuộc chuỗi:"
+  part: "Phần"
+  this_article: "Bài viết này"
+  related_articles: "Bài viết liên quan"
+
+author:
+  byline_title: "Tác giả"
+
+code:
+  copy: "Sao chép"
+  copied: "Đã sao chép"
+
+error:
+  404_title: "Không tìm thấy trang :confused:"
+  404_error: "Lỗi 404"
+  404_description: "Trang bạn đang tìm có thể đã đổi địa chỉ hoặc chưa được tạo."
+
+footer:
+  dark_appearance: "Chuyển sang giao diện tối"
+  light_appearance: "Chuyển sang giao diện sáng"
+  powered_by: "Vận hành bởi {{ .Hugo }} &amp; {{ .Theme }}"
+
+list:
+  externalurl_title: "Liên kết tới trang ngoài"
+  no_articles: "Chưa có nội dung nào trong mục này."
+
+nav:
+  scroll_to_top_title: "Về đầu trang"
+  skip_to_content: "Chuyển đến nội dung"
+
+search:
+  open_button_title: "Tìm kiếm (Ctrl+K)"
+  close_button_title: "Đóng (Esc)"
+  input_placeholder: "Tìm bài viết, ứng dụng, dự án, tài liệu..."
+
+sharing:
+  email: "Gửi qua Email"
+  facebook: "Chia sẻ lên Facebook"
+  linkedin: "Chia sẻ lên LinkedIn"
+  twitter: "Chia sẻ lên X"
+  telegram: "Chia sẻ qua Telegram"
+
+shortcode:
+  recent_articles: "Bài viết mới nhất"
+
+recent:
+  show_more: "Xem tất cả"

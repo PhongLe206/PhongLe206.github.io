@@ -1,0 +1,60 @@
+baseURL = "https://phongle206.github.io/"
+theme = "blowfish"
+defaultContentLanguage = "vi"
+timeZone = "Asia/Ho_Chi_Minh"
+
+enableRobotsTXT = true
+enableGitInfo = true
+enableEmoji = true
+summaryLength = 0
+buildDrafts = false
+buildFuture = false
+
+[pagination]
+  pagerSize = 12
+
+[imaging]
+  anchor = "Center"
+  [imaging.jpeg]
+    quality = 85
+  [imaging.webp]
+    quality = 85
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  series = "series"
+
+[sitemap]
+  changefreq = "weekly"
+  filename = "sitemap.xml"
+  priority = 0.6
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[permalinks]
+  [permalinks.page]
+    posts = "/posts/:slug/"
+    apps = "/apps/:slug/"
+    projects = "/projects/:slug/"
+    lab = "/lab/:slug/"
+
+[related]
+  threshold = 0
+  toLower = false
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 80
+  [[related.indices]]
+    name = "series"
+    weight = 60
+  [[related.indices]]
+    name = "date"
+    weight = 10

@@ -1,0 +1,20 @@
+# Hugo generated output
+public/
+resources/_gen/
+.hugo_build.lock
+
+# Node
+node_modules/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+
+# Local audit reports
+reports/
+lighthouse-*.json
+lighthouse-*.html
