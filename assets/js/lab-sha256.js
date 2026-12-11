@@ -53,7 +53,7 @@
 
   if (fileInput) {
     fileInput.addEventListener('change', () => {
-      if (fileInput.files?.[0]) handleFile(fileInput.files[0]);
+      handleFile(fileInput.files?.[0]);
     });
   }
 
@@ -75,7 +75,7 @@
     dropzone.addEventListener('drop', (e) => {
       e.preventDefault();
       dropzone.classList.remove('is-dragover');
-      if (e.dataTransfer?.files?.[0]) handleFile(e.dataTransfer.files[0]);
+      handleFile(e.dataTransfer?.files?.[0]);
     });
   }
 

@@ -10,8 +10,6 @@
   const countEl = document.getElementById('apps-filter-count');
   const emptyEl = document.getElementById('apps-filter-empty');
 
-  const cards = Array.from(grid.querySelectorAll('[data-app-card]'));
-
   function normalizeText(value) {
     return (value || '')
       .toLowerCase()
@@ -19,6 +17,11 @@
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/đ/g, 'd');
   }
+
+  const cards = Array.from(grid.querySelectorAll('[data-app-card]'), (element) => {
+    const { search, os = '', type, status, title = '', updated = '' } = element.dataset;
+    return { element, search: normalizeText(search), os: os.split('|'), type, status, title, updated };
+  });
 
   function applyFilter() {
     const q = normalizeText(queryInput?.value || '').trim();
@@ -29,30 +32,25 @@
 
     const visible = [];
     for (const card of cards) {
-      const text = normalizeText(card.dataset.search || '');
-      const cardOs = (card.dataset.os || '').split('|');
-      const cardType = card.dataset.type || '';
-      const cardStatus = card.dataset.status || '';
-
-      const matchesQ = !q || text.includes(q);
-      const matchesOs = !os || cardOs.includes(os);
-      const matchesType = !appType || cardType === appType;
-      const matchesStatus = !status || cardStatus === status;
+      const matchesQ = !q || card.search.includes(q);
+      const matchesOs = !os || card.os.includes(os);
+      const matchesType = !appType || card.type === appType;
+      const matchesStatus = !status || card.status === status;
 
       const show = matchesQ && matchesOs && matchesType && matchesStatus;
-      card.hidden = !show;
+      card.element.hidden = !show;
       if (show) visible.push(card);
     }
 
     visible.sort((a, b) => {
       if (sortMode === 'title') {
-        return (a.dataset.title || '').localeCompare(b.dataset.title || '', 'vi');
+        return a.title.localeCompare(b.title, 'vi');
       }
-      return (b.dataset.updated || '').localeCompare(a.dataset.updated || '');
+      return b.updated.localeCompare(a.updated);
     });
 
-    for (const card of visible) {
-      grid.appendChild(card);
+    for (const { element } of visible) {
+      grid.appendChild(element);
     }
 
     if (countEl) {

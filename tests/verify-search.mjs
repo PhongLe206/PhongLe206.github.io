@@ -257,10 +257,16 @@ async function main() {
       input.dispatchEvent(new Event('input', { bubbles: true }));
       await new Promise(r => setTimeout(r, 450));
       const count = document.querySelectorAll('#ple-search-results .ple-search-item').length;
-      return { opened: !modal.hidden, resultCount: count };
+      const opened = !modal.hidden;
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      const escapeClosed = modal.hidden;
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+      return { opened, resultCount: count, escapeClosed, shortcutOpened: !modal.hidden };
     })()`);
     assert.equal(modalWorks.opened, true, 'Search modal did not open');
     assert.ok(modalWorks.resultCount > 0, 'Search modal UI did not render live results');
+    assert.equal(modalWorks.escapeClosed, true, 'Esc did not close the search modal');
+    assert.equal(modalWorks.shortcutOpened, true, 'Ctrl+K did not open the search modal');
 
     // 3. Test Dark / Light mode switcher
     const themeToggleOk = await cdp.eval(`(() => {
@@ -284,6 +290,36 @@ async function main() {
       return document.getElementById('sha-output').textContent.trim();
     })()`);
     assert.equal(actualSha, expectedSha, 'Lab SHA-256 Web Crypto output mismatch');
+
+    const droppedFileSha = await cdp.eval(`(async () => {
+      const transfer = new DataTransfer();
+      transfer.items.add(new File(['Ple 2.0'], 'checksum.txt'));
+      document.getElementById('sha-dropzone').dispatchEvent(new DragEvent('drop', { dataTransfer: transfer }));
+      await new Promise(r => setTimeout(r, 200));
+      return {
+        hash: document.getElementById('sha-output').textContent.trim(),
+        label: document.getElementById('sha-meta').textContent,
+      };
+    })()`);
+    assert.equal(droppedFileSha.hash, expectedSha, 'Dropped file SHA-256 output mismatch');
+    assert.ok(droppedFileSha.label.includes('checksum.txt'), 'Lab did not process the dropped file');
+
+    await navigateAndWait(cdp, `${baseUrl}/apps/`);
+    const filters = await cdp.eval(`(() => {
+      const card = document.querySelector('[data-app-card][data-title="Ple Dowload"]');
+      const query = document.getElementById('apps-filter-query');
+      const filter = (value) => {
+        query.value = value;
+        query.dispatchEvent(new Event('input', { bubbles: true }));
+        return !card.hidden;
+      };
+      const accented = filter('plé dowload');
+      const unmatched = filter('missing-app-xyz');
+      const emptyMessageShown = !document.getElementById('apps-filter-empty').hidden;
+      const reset = filter('');
+      return { accented, unmatched, emptyMessageShown, reset };
+    })()`);
+    assert.deepEqual(filters, { accented: true, unmatched: false, emptyMessageShown: true, reset: true });
 
     // 5. Test responsive zero horizontal overflow across key routes & viewports
     const routes = [
@@ -326,7 +362,7 @@ async function main() {
     assert.equal(runtimeErrors.length, 0, `Uncaught browser exceptions: ${JSON.stringify(runtimeErrors)}`);
 
     console.log(
-      `[verify-search] Passed: ${queries.length} Pagefind queries (accented & unaccented), search modal UI, dark/light toggle, SHA-256 Web Crypto, and ${routes.length * viewports.length} responsive viewport checks.`
+      `[verify-search] Passed: ${queries.length} Pagefind queries (accented & unaccented), search modal and shortcuts, dark/light toggle, app filters, SHA-256 text and file, and ${routes.length * viewports.length} responsive viewport checks.`
     );
   } finally {
     if (cdp) cdp.close();

@@ -36,6 +36,20 @@ buildFuture = false
   taxonomy = ["HTML"]
   term = ["HTML"]
 
+[module]
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "static/fonts"
+    target = "static/assets/fonts"
+  [[module.mounts]]
+    source = "static/favicon.svg"
+    target = "static/assets/favicon.svg"
+  [[module.mounts]]
+    source = "assets/images/og-default.png"
+    target = "static/assets/og-default.png"
+
 [permalinks]
   [permalinks.page]
     posts = "/posts/:slug/"

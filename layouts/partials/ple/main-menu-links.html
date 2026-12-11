@@ -1,0 +1,5 @@
+{{- $currentURL := . -}}
+{{- range site.Menus.main -}}
+  {{- $isActive := or (eq $currentURL .URL) (and (ne .URL "/") (strings.HasPrefix $currentURL .URL)) -}}
+  <a class="ple-nav-link" href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
+{{- end -}}

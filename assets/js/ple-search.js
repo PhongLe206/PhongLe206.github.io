@@ -89,16 +89,11 @@
 
     if ((!search || search.results.length === 0) && /[đĐ]/.test(trimmed)) {
       search = await pf.search(normalizeVietnameseD(trimmed));
-    } else if (!search || search.results.length === 0) {
-      const asciiFolded = normalizeVietnameseD(trimmed);
-      if (asciiFolded !== trimmed) {
-        search = await pf.search(asciiFolded);
-      }
     }
 
     const hits = search ? search.results.slice(0, 12) : [];
     if (hits.length === 0) {
-      resultsEl.innerHTML = '<div class="p-4 text-sm text-[var(--ple-text-muted)]">Không tìm thấy kết quả phù hợp.</div>';
+      resultsEl.innerHTML = '<div class="p-4 text-sm">Không tìm thấy kết quả phù hợp.</div>';
       if (statusEl) statusEl.textContent = '0 kết quả.';
       return;
     }

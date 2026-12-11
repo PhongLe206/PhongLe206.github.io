@@ -82,20 +82,35 @@ PhongLe206.github.io/
 | Ứng dụng chi tiết | `/apps/<slug>/` | — |
 | Danh sách dự án | `/projects/` | `/du-an/` |
 | Dự án chi tiết | `/projects/<slug>/` | `/du-an/<slug>/` |
-| Kho kiến thức | `/knowledge/` | — |
-| Phòng thử nghiệm | `/lab/` | — |
+| Kho kiến thức | `/knowledge/`, `/knowledge/<chủ-đề>/` | — |
+| Phòng thử nghiệm | `/lab/`, `/lab/sha256-verifier/` | — |
 | Giới thiệu | `/about/` | — |
 | Thẻ bài viết | `/tags/` | `/the/` |
+| Danh mục và chuỗi bài | `/categories/`, `/series/` | — |
 | RSS Feed | `/index.xml` | `/feed.xml` |
+
+## 5. Bản đồ phụ thuộc theo tính năng
+
+| Phạm vi | Nguồn và luồng thực thi |
+| --- | --- |
+| Trang chủ và giới thiệu | `layouts/partials/home/custom.html` lấy thiết lập từ `data/site/home.yaml`, hồ sơ và chủ đề từ `data/site/`, rồi chọn nội dung nổi bật từ các section. `layouts/about/list.html`, header và footer dùng chung `profile.yaml`. |
+| Điều hướng, giao diện và SEO | Menu trong `config/_default/menus.vi.toml` đi vào các partial header/footer. Blowfish xử lý chế độ sáng/tối, metadata và render thẻ phân loại. `assets/css/custom.css`, `assets/css/schemes/ple.css` và `i18n/vi.yaml` cung cấp giao diện, font và các chuỗi tiếng Việt. `layouts/404.html` hiển thị trang lỗi. |
+| Bài viết và bình luận | `content/posts/` cấp Markdown, thẻ phân loại và alias cho `layouts/posts/list.html` và `layouts/_default/single.html`. `data/site/categories.yaml` cấp các lựa chọn lọc bài. Bình luận đi qua hook của Blowfish, `layouts/partials/comments.html` và `data/site/giscus.yaml`. Hook head nạp KaTeX/Mermaid khi nội dung yêu cầu. |
+| Ứng dụng và dự án | `content/apps/` và `content/projects/` cấp thông tin cho các layout tương ứng. Partial `ple/github-repository.html` đọc snapshot để hiển thị thống kê và dữ liệu phát hành. `layouts/apps/list.html` tạo dữ liệu tìm kiếm, hệ điều hành, loại, trạng thái và ngày cập nhật để `assets/js/apps-filter.js` lọc và sắp xếp. |
+| Kho kiến thức | `data/site/knowledge_topics.yaml` cấp chủ đề, thanh điều hướng và tag liên quan. `topic_slug` trong các trang chủ đề xác định nội dung hiển thị ở `layouts/knowledge/`. |
+| Lab SHA-256 | `tool_id` trong `content/lab/sha256-verifier.md` chọn giao diện trong `layouts/lab/single.html`. `assets/js/lab-sha256.js` nhận văn bản hoặc tệp, rồi tính và đối chiếu hash bằng Web Crypto trên trình duyệt. |
+| Tìm kiếm | `scripts/build.mjs` chạy Pagefind trên HTML Hugo xuất. `data-pagefind-body` và `data-pagefind-ignore` giới hạn mục được lập chỉ mục, còn partial `ple/ascii-alias.html` bổ sung cách viết bỏ dấu cho `đ/Đ`. `extend-footer.html` nạp hộp thoại và `assets/js/ple-search.js` để truy vấn `/pagefind/pagefind.js`. |
+| Tài nguyên và CMS | `static/fonts/`, `static/favicon.svg` và `assets/images/og-default.png` là nguồn font, favicon và ảnh chia sẻ. Mount trong `config/_default/hugo.toml` xuất các URL Jekyll dưới `/assets/` từ cùng nguồn. `.pages.yml` cấu hình trình soạn thảo cho `content/`, `data/` và ảnh tải lên tại `static/images/`. `archetypes/` cấp mẫu cho `hugo new`. |
+| Build, kiểm thử và triển khai | `package-lock.json` cố định các gói npm. `scripts/build.mjs` chạy Hugo, tạo `feed.xml` và chỉ mục Pagefind. CI và Deploy đều dùng ba bước kiểm thử nội dung, bản build và trình duyệt. Build tìm Hugo qua `PATH` hoặc thư mục cài đặt Windows, còn kiểm thử trình duyệt nhận `CHROME_PATH` nếu cần chỉ định executable. |
 
 ---
 
-## 5. Luồng dữ liệu & cơ chế dự phòng (Resilience)
+## 6. Luồng dữ liệu & cơ chế dự phòng
 
 1. **GitHub API Sync (`scripts/sync-github.mjs`):**
-   - Chỉ đọc danh sách repository công khai khai báo trong `data/github/config.yaml`.
+   - Đọc danh sách repository trong `data/github/config.yaml` và nhận `GITHUB_TOKEN` nếu có.
    - Kiểm tra cờ `private === false` trước khi ghi vào `data/github/snapshot.json`.
-   - Nếu GitHub API lỗi hoặc chạm giới hạn rate limit, script giữ nguyên `data/github/snapshot.json` hiện có và thoát mã `0` để không làm gián đoạn quá trình build.
+   - Khi một số yêu cầu lấy metadata thất bại, script dùng lại mục snapshot tương ứng nếu có. Khi không đồng bộ thành công repository nào, script giữ nguyên snapshot sẵn có.
 2. **Pages CMS:**
    - Mọi thao tác đăng bài, cập nhật ứng dụng, sửa bio trang chủ hoặc cấu hình liên kết xã hội đều commit trực tiếp vào repository qua `.pages.yml`.
    - Khi commit vào `main`, GitHub Actions tự động đồng bộ GitHub snapshot, build Hugo, tạo chỉ mục Pagefind, chạy toàn bộ kiểm thử rồi mới deploy lên GitHub Pages.

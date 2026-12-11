@@ -1,7 +1,6 @@
 {{ define "main" }}
 {{- $apps := .Pages.ByLastmod.Reverse -}}
 {{- $featured := where $apps "Params.featured" true -}}
-{{- $snapshot := hugo.Data.github.snapshot -}}
 {{- $allOS := slice -}}
 {{- $allTypes := slice -}}
 {{- range $apps -}}
@@ -27,10 +26,7 @@
     <h2 id="apps-featured-heading" class="text-sm font-mono uppercase tracking-wider ple-accent-text mb-3">Ứng dụng nổi bật</h2>
     <div class="ple-bento-grid ple-bento-grid-2">
       {{- range $featured -}}
-        {{- $repoData := "" -}}
-        {{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
-          {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
-        {{- end -}}
+        {{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
         <article class="ple-card ple-card-featured flex flex-col justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">

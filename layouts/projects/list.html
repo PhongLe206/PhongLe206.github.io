@@ -1,6 +1,5 @@
 {{ define "main" }}
 {{- $projects := .Pages.ByWeight -}}
-{{- $snapshot := hugo.Data.github.snapshot -}}
 <div class="ple-container py-8" data-pagefind-ignore>
   <header class="mb-8">
     <p class="ple-eyebrow">PORTFOLIO // {{ len $projects }} DỰ ÁN</p>
@@ -12,10 +11,7 @@
 
   <section class="ple-bento-grid ple-bento-grid-2" aria-label="Danh sách dự án">
     {{- range $projects -}}
-      {{- $repoData := "" -}}
-      {{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
-        {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
-      {{- end -}}
+      {{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
       <article class="ple-card flex flex-col justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">

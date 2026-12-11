@@ -1,9 +1,5 @@
 {{ define "main" }}
-{{- $snapshot := hugo.Data.github.snapshot -}}
-{{- $repoData := "" -}}
-{{- if and .Params.github_repo $snapshot $snapshot.repositories -}}
-  {{- $repoData = index $snapshot.repositories .Params.github_repo -}}
-{{- end -}}
+{{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
 {{- $latestRelease := "" -}}
 {{- if and $repoData $repoData.latest_release -}}
   {{- $latestRelease = $repoData.latest_release -}}
