@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <defs>
+    <linearGradient id="p-suite-grad" x1="7" y1="6" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22e5ff"/>
+      <stop offset="52%" stop-color="#0b84ff"/>
+      <stop offset="100%" stop-color="#1248e6"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="#182232" stroke="#334155" stroke-width="1.25"/>
+  <g transform="translate(3.2 3.2) scale(0.8)">
+    <path d="M6.5 27.5V7.5Q6.5 4.5 9.5 4.5H16.5A8.5 8.5 0 0 1 16.5 21.5H14.2Q12.6 21.5 12.6 23.1V24.5Q12.6 27.5 9.6 27.5H6.5Z" stroke="url(#p-suite-grad)" stroke-width="2.8" stroke-linejoin="miter"/>
+    <path d="M6.5 21.8L11.5 16.8Q12.2 16.1 13.2 16.1H16.5A3.1 3.1 0 0 0 16.5 9.9H11.4" stroke="url(#p-suite-grad)" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="round"/>
+  </g>
+</svg>

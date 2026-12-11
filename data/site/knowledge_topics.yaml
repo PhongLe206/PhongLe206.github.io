@@ -1,0 +1,46 @@
+topics:
+  - slug: "lap-trinh"
+    title: "Lập trình"
+    description: "Ngôn ngữ, cấu trúc dữ liệu, thuật toán và thực hành phần mềm sạch."
+    icon: "code"
+    related_tags: ["javascript", "manifest-v3", "hugo"]
+  - slug: "cong-nghe"
+    title: "Công nghệ"
+    description: "Công cụ web, trình duyệt, tự động hóa và hệ sinh thái phần mềm mở."
+    icon: "sparkles"
+    related_tags: ["trinh-duyet", "chrome-extension", "github-pages", "jekyll"]
+  - slug: "dien-tu"
+    title: "Điện tử"
+    description: "Mạch điện cơ bản, linh kiện, đo kiểm và thiết kế phần cứng."
+    icon: "circuit-board"
+    related_tags: ["dien-tu", "phan-cung"]
+  - slug: "ky-thuat-may-tinh"
+    title: "Kỹ thuật máy tính"
+    description: "Kiến trúc máy tính, hệ điều hành, bộ nhớ và nguyên lý xử lý."
+    icon: "cpu"
+    related_tags: ["he-dieu-hanh", "kien-truc-may-tinh"]
+  - slug: "mang-may-tinh"
+    title: "Mạng máy tính"
+    description: "Giao thức TCP/IP, DNS, HTTP, bảo mật mạng và định tuyến."
+    icon: "network"
+    related_tags: ["mang-may-tinh", "bao-mat"]
+  - slug: "tri-tue-nhan-tao"
+    title: "Trí tuệ nhân tạo"
+    description: "Học máy, mô hình ngôn ngữ, suy luận và ứng dụng AI thực tiễn."
+    icon: "brain"
+    related_tags: ["ai", "machine-learning"]
+  - slug: "he-thong-nhung"
+    title: "Hệ thống nhúng"
+    description: "Vi điều khiển, firmware, giao tiếp ngoại vi và thời gian thực."
+    icon: "terminal"
+    related_tags: ["embedded", "firmware"]
+  - slug: "khoa-hoc"
+    title: "Khoa học"
+    description: "Toán học ứng dụng, vật lý, mô phỏng và phương pháp khoa học."
+    icon: "atom"
+    related_tags: ["khoa-hoc", "toan-hoc"]
+  - slug: "tai-lieu-hoc-tap"
+    title: "Tài liệu học tập"
+    description: "Tổng hợp giáo trình, ghi chú môn học và tài liệu tham khảo."
+    icon: "book-open"
+    related_tags: ["huong-dan", "tai-lieu"]

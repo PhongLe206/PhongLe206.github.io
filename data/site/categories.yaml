@@ -1,0 +1,13 @@
+categories:
+  - name: "Hướng dẫn"
+    slug: "huong-dan"
+    description: "Hướng dẫn cài đặt, cấu hình và thực hành từng bước."
+  - name: "Ứng dụng"
+    slug: "ung-dung"
+    description: "Giới thiệu, kiến trúc và cách sử dụng phần mềm, tiện ích."
+  - name: "Kỹ thuật"
+    slug: "ky-thuat"
+    description: "Phân tích chuyên sâu về lập trình, hệ thống và công nghệ."
+  - name: "Kiến thức"
+    slug: "kien-thuc"
+    description: "Tài liệu nền tảng về khoa học, điện tử, mạng và máy tính."
