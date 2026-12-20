@@ -11,6 +11,9 @@
   if (!outputEl || !window.crypto?.subtle) return;
 
   let currentHash = '';
+  let requestId = 0;
+  let copyResetTimer = null;
+  const defaultCopyLabel = copyBtn?.textContent || 'Sao chép mã băm';
 
   function toHex(buffer) {
     return Array.from(new Uint8Array(buffer))
@@ -18,11 +21,23 @@
       .join('');
   }
 
+  function showCopyFeedback(label) {
+    if (!copyBtn) return;
+    clearTimeout(copyResetTimer);
+    copyBtn.textContent = label;
+    copyResetTimer = setTimeout(() => {
+      copyBtn.textContent = defaultCopyLabel;
+      copyResetTimer = null;
+    }, 1500);
+  }
+
   function updateComparison() {
     if (!matchEl) return;
     const expected = (expectedInput?.value || '').trim().toLowerCase();
     if (!currentHash || !expected) {
       matchEl.hidden = true;
+      matchEl.className = 'ple-badge';
+      matchEl.textContent = '';
       return;
     }
     matchEl.hidden = false;
@@ -35,8 +50,22 @@
     }
   }
 
-  async function hashBuffer(buffer, label) {
+  function resetResult(outputText, metaText = '') {
+    clearTimeout(copyResetTimer);
+    copyResetTimer = null;
+    currentHash = '';
+    outputEl.textContent = outputText;
+    if (metaEl) metaEl.textContent = metaText;
+    if (copyBtn) {
+      copyBtn.disabled = true;
+      copyBtn.textContent = defaultCopyLabel;
+    }
+    updateComparison();
+  }
+
+  async function hashBuffer(reqId, buffer, label) {
     const digest = await crypto.subtle.digest('SHA-256', buffer);
+    if (reqId !== requestId) return;
     currentHash = toHex(digest);
     outputEl.textContent = currentHash;
     if (metaEl) metaEl.textContent = label;
@@ -46,9 +75,22 @@
 
   async function handleFile(file) {
     if (!file) return;
-    if (metaEl) metaEl.textContent = `Đang tính SHA-256 cho "${file.name}" (${(file.size / 1024).toFixed(1)} KB)...`;
-    const buffer = await file.arrayBuffer();
-    await hashBuffer(buffer, `Tệp: ${file.name} (${file.size.toLocaleString('vi-VN')} bytes)`);
+    const reqId = ++requestId;
+    resetResult(
+      'Đang tính SHA-256...',
+      `Đang tính SHA-256 cho "${file.name}" (${(file.size / 1024).toFixed(1)} KB)...`
+    );
+    try {
+      const buffer = await file.arrayBuffer();
+      if (reqId !== requestId) return;
+      await hashBuffer(reqId, buffer, `Tệp: ${file.name} (${file.size.toLocaleString('vi-VN')} bytes)`);
+    } catch (err) {
+      if (reqId !== requestId) return;
+      resetResult(
+        'Không thể đọc hoặc tính SHA-256 cho tệp này.',
+        err?.message || 'Lỗi đọc tệp hoặc tính mã băm.'
+      );
+    }
   }
 
   if (fileInput) {
@@ -81,17 +123,23 @@
 
   if (textInput) {
     textInput.addEventListener('input', async () => {
+      const reqId = ++requestId;
       const value = textInput.value;
       if (!value) {
-        currentHash = '';
-        outputEl.textContent = 'Chưa có dữ liệu đầu vào.';
-        if (metaEl) metaEl.textContent = '';
-        if (copyBtn) copyBtn.disabled = true;
-        updateComparison();
+        resetResult('Chưa có dữ liệu đầu vào.', '');
         return;
       }
-      const bytes = new TextEncoder().encode(value);
-      await hashBuffer(bytes, `Văn bản UTF-8 (${bytes.byteLength} bytes)`);
+      resetResult('Đang tính SHA-256...', 'Đang tính SHA-256 cho văn bản...');
+      try {
+        const bytes = new TextEncoder().encode(value);
+        await hashBuffer(reqId, bytes, `Văn bản UTF-8 (${bytes.byteLength} bytes)`);
+      } catch (err) {
+        if (reqId !== requestId) return;
+        resetResult(
+          'Không thể tính SHA-256 cho văn bản này.',
+          err?.message || 'Lỗi Web Crypto API.'
+        );
+      }
     });
   }
 
@@ -101,13 +149,23 @@
 
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
-      if (!currentHash) return;
-      await navigator.clipboard.writeText(currentHash);
-      const prev = copyBtn.textContent;
-      copyBtn.textContent = 'Đã sao chép';
-      setTimeout(() => {
-        copyBtn.textContent = prev;
-      }, 1500);
+      const hashToCopy = currentHash;
+      const reqAtClick = requestId;
+      if (!hashToCopy) return;
+      if (!navigator.clipboard?.writeText) {
+        showCopyFeedback('Không thể sao chép');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(hashToCopy);
+        if (reqAtClick === requestId && currentHash === hashToCopy) {
+          showCopyFeedback('Đã sao chép');
+        }
+      } catch {
+        if (reqAtClick === requestId) {
+          showCopyFeedback('Không thể sao chép');
+        }
+      }
     });
   }
 })();

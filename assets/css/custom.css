@@ -99,7 +99,6 @@ body {
   background-color: var(--ple-bg) !important;
   color: var(--ple-text) !important;
   font-family: var(--ple-sans) !important;
-  overflow-x: clip;
 }
 
 code, kbd, pre, .font-mono, .ple-mono {
@@ -193,7 +192,8 @@ code, kbd, pre, .font-mono, .ple-mono {
   padding-inline: 1.5rem;
 }
 @media (min-width: 640px) { .ple-header { margin-inline: -3.5rem; padding-inline: 3.5rem; } }
-@media (min-width: 768px) { .ple-header { margin-inline: -6rem; padding-inline: 6rem; } }
+/* Blowfish v3.12 applies md:px-24 at 853px, not 768px */
+@media (min-width: 853px) { .ple-header { margin-inline: -6rem; padding-inline: 6rem; } }
 @media (min-width: 1024px) { .ple-header { margin-inline: -8rem; padding-inline: 8rem; } }
 
 .ple-header-inner {
@@ -748,7 +748,8 @@ a.ple-badge:hover {
   padding-inline: 1.5rem;
 }
 @media (min-width: 640px) { .ple-footer { margin-inline: -3.5rem; padding-inline: 3.5rem; } }
-@media (min-width: 768px) { .ple-footer { margin-inline: -6rem; padding-inline: 6rem; } }
+/* Blowfish v3.12 applies md:px-24 at 853px, not 768px */
+@media (min-width: 853px) { .ple-footer { margin-inline: -6rem; padding-inline: 6rem; } }
 @media (min-width: 1024px) { .ple-footer { margin-inline: -8rem; padding-inline: 8rem; } }
 
 .ple-footer-top {
