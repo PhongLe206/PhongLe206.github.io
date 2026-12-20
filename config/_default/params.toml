@@ -11,6 +11,7 @@ enableStyledScrollbar = true
 mainSections = ["posts"]
 disableImageOptimization = false
 disableImageOptimizationMD = false
+disableImageZoom = true
 disableTextInHeader = false
 
 defaultSocialImage = "images/og-default.png"

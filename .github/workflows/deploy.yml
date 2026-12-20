@@ -1,4 +1,4 @@
-name: Deploy Ple. 2.0 to GitHub Pages
+name: Deploy Ple. 3.0 to GitHub Pages
 
 on:
   push:

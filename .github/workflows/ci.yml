@@ -40,10 +40,3 @@ jobs:
 
       - name: Run automated verification suite
         run: npm test
-
-      - name: Upload preview build artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ple-v2-preview
-          path: public/
-          retention-days: 7

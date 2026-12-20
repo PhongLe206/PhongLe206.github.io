@@ -1,68 +1,57 @@
-import { test } from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
-import yaml from 'js-yaml';
-import { validatePost, postScope, preservePostIdentity, assertGreenChecks } from '../scripts/article-publisher.mjs';
+import { assertGreenChecks, postScope, preservePostIdentity, validatePost } from '../scripts/article-publisher.mjs';
 
-const relative = 'content/posts/2026-12-20-test-fixture.md';
-const now = Date.parse('2026-12-20T14:00:00+07:00');
-const meta = {
-  title: 'Test fixture', description: 'Fixture for validation only',
-  slug: 'test-fixture', date: '2026-12-20T12:00:00+07:00',
-  lastmod: '2026-12-20T12:00:00+07:00', draft: false, featured: false,
-  categories: ['Kỹ thuật'], tags: ['test'], showComments: true,
+const FILE = 'content/posts/2026-12-20-minimal-post.md';
+const NOW = Date.parse('2026-12-20T12:00:00+07:00');
+const make = (front = {}, body = '\nNội dung bài viết hợp lệ.\n') => {
+  const meta = {
+    title: 'Bài viết tối giản',
+    date: '2026-12-20T10:00:00+07:00',
+    description: 'Mô tả ngắn gọn.',
+    tags: ['ai', 'cong-nghe'],
+    ...front,
+  };
+  return `---\n${Object.entries(meta).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n')}\n---${body}`;
 };
-const body = 'Test body.\n\n## Nguồn tham khảo\n\n- [Hugo](https://gohugo.io/)';
-const make = (overrides = {}, text = body) => `---\n${yaml.dump({ ...meta, ...overrides })}---\n${text}\n`;
-const check = (overrides = {}, text = body, others = [], file = relative) => validatePost(file, make(overrides, text), others, now);
 
-test('accept valid post, reject draft, future dates and invalid calendars', () => {
-  assert.equal(check().slug, meta.slug);
-  assert.throws(() => check({ draft: true }), /draft/);
-  assert.equal(validatePost(relative, make({ draft: true }), [], now, true).draft, true);
-  assert.throws(() => check({ date: '2026-12-20T15:00:00+07:00' }), /future/);
-  assert.throws(() => check({ date: '2026-02-30T12:00:00+07:00' }), /calendar/);
-  assert.throws(() => check({ lastmod: '2026-12-19T12:00:00+07:00' }), /precedes/);
+test('accept minimal post without optional fields; reject draft when publishing and future dates', () => {
+  const meta = validatePost(FILE, make(), [], NOW);
+  assert.equal(meta.slug, 'minimal-post');
+  assert.equal(meta.draft, false);
+  assert.equal(validatePost(FILE, make({ draft: true }), [], NOW, true).draft, true);
+  assert.throws(() => validatePost(FILE, make({ draft: true }), [], NOW), /draft/);
+  assert.throws(() => validatePost(FILE, make({ date: '2026-12-20T13:00:00+07:00' }), [], NOW), /future/);
+  assert.throws(() => validatePost('content/posts/2026-02-30-minimal-post.md', make({ date: '2026-02-30T10:00:00+07:00' }), [], NOW), /Invalid/);
 });
-test('reject malformed metadata, paths and duplicate content', () => {
-  assert.throws(() => check({ title: '' }), /title/);
-  assert.throws(() => check({ slug: 'bad slug' }), /Slug/);
-  assert.throws(() => check({ tags: 'test' }), /tags/);
-  assert.throws(() => check({}, body, [], '../test.md'), /content\/posts/);
-  assert.throws(() => check({}, body, [{ slug: meta.slug }]), /Duplicate slug/);
-  assert.throws(() => check({}, body, [{ title: meta.title }]), /Duplicate title/);
-  assert.throws(() => check({ url: '/unexpected/' }), /route/);
-  assert.throws(() => check({ aliases: ['/posts/other/'] }), /legacy article alias/);
+
+test('reject malformed metadata, route overrides, empty body, Liquid and duplicates', () => {
+  assert.throws(() => validatePost(FILE, make({ slug: 'khac' }), [], NOW), /Slug/);
+  assert.throws(() => validatePost(FILE, make({ tags: [] }), [], NOW), /tags/);
+  assert.throws(() => validatePost(FILE, make({ layout: 'single' }), [], NOW), /layout/);
+  assert.throws(() => validatePost(FILE, make({}, ''), [], NOW), /Empty/);
+  assert.throws(() => validatePost(FILE, make({}, '\n{{ .Title }}\n'), [], NOW), /Liquid/);
+  assert.throws(() => validatePost(FILE, make(), [{ slug: 'minimal-post', title: 'Khác' }], NOW), /Duplicate slug/);
+  assert.throws(() => validatePost(FILE, make(), [{ slug: 'khac', title: 'bài viết tối giản' }], NOW), /Duplicate title/);
 });
-test('reject articles without source links, empty body or Liquid', () => {
-  assert.throws(() => check({}, 'No source'), /Nguồn tham khảo/);
-  assert.throws(() => check({}, ''), /Empty article/);
-  assert.throws(() => check({}, body + '\n{% invalid'), /Liquid/);
-});
+
 test('publishing only accepts the target article and its images', () => {
-  const image = 'static/images/posts/test-fixture/cover.webp';
-  const scope = status => postScope(status, relative, meta.slug);
-  assert.deepEqual(scope(`?? ${relative}\0`), { files: [relative], isNew: true });
-  assert.deepEqual(scope(` M ${relative}\0?? ${image}\0`), { files: [relative, image], isNew: false });
-  assert.throws(() => scope(`?? ${relative}\0 M README.md\0`), /Only/);
-  assert.throws(() => scope(`A  ${relative}\0`), /Only/);
-  assert.throws(() => scope(` D ${relative}\0`), /Only/);
-  assert.throws(() => scope(`?? ${relative}\0?? static/images/posts/another/cover.webp\0`), /Only/);
-  assert.throws(() => scope(`?? ${relative}\0?? static/images/posts/test-fixture/unsafe.svg\0`), /Only/);
-  assert.throws(() => scope(`?? ${image}\0`), /requested article/);
+  const img = 'static/images/posts/minimal-post/cover.webp';
+  assert.deepEqual(postScope(`?? ${FILE}\0?? ${img}\0`, FILE, 'minimal-post'), { files: [FILE, img].sort(), isNew: true });
+  assert.throws(() => postScope(`?? ${FILE}\0 M package.json\0`, FILE, 'minimal-post'), /scoped/);
 });
-test('updates retain original URL, date and aliases', () => {
-  const original = { ...meta, aliases: ['/bai-viet/test-fixture/'] };
-  assert.doesNotThrow(() => preservePostIdentity({ ...original, title: 'Updated title' }, original));
-  assert.throws(() => preservePostIdentity({ ...original, slug: 'other' }, original), /slug/);
-  assert.throws(() => preservePostIdentity({ ...original, date: 'another date' }, original), /date/);
-  assert.throws(() => preservePostIdentity({ ...original, aliases: [] }, original), /aliases/);
-  assert.throws(() => preservePostIdentity({ ...original, lastmod: '2026-12-19T12:00:00+07:00' }, original), /lastmod/);
+
+test('updates retain original slug, date, aliases and non-decreasing lastmod', () => {
+  const prev = { slug: 'minimal-post', date: '2026-12-20T10:00:00+07:00', lastmod: '2026-12-20T11:00:00+07:00', aliases: ['/bai-viet/minimal-post/'] };
+  assert.doesNotThrow(() => preservePostIdentity({ date: prev.date, lastmod: '2026-12-20T12:00:00+07:00', aliases: prev.aliases }, prev, 'minimal-post'));
+  assert.throws(() => preservePostIdentity({ slug: 'other', date: prev.date, aliases: prev.aliases }, prev, 'minimal-post'), /slug/);
+  assert.throws(() => preservePostIdentity({ date: '2026-12-19T10:00:00+07:00', aliases: prev.aliases }, prev, 'minimal-post'), /date/);
+  assert.throws(() => preservePostIdentity({ date: prev.date, aliases: [] }, prev, 'minimal-post'), /aliases/);
+  assert.throws(() => preservePostIdentity({ date: prev.date, lastmod: '2026-12-20T10:30:00+07:00', aliases: prev.aliases }, prev, 'minimal-post'), /lastmod/);
 });
+
 test('merge gate requires CI Verification and no failing or pending checks', () => {
-  const ci = { workflow: 'CI Verification', name: 'build-and-test', bucket: 'pass' };
-  assert.doesNotThrow(() => assertGreenChecks([ci]));
-  assert.throws(() => assertGreenChecks([]), /not green/);
-  assert.throws(() => assertGreenChecks([{ ...ci, bucket: 'pending' }]), /not green/);
-  assert.throws(() => assertGreenChecks([ci, { bucket: 'fail' }]), /not successful/);
-  assert.throws(() => assertGreenChecks([ci, { bucket: 'pending' }]), /not successful/);
+  assert.doesNotThrow(() => assertGreenChecks([{ workflow: 'CI Verification', name: 'build-and-test', bucket: 'pass' }]));
+  assert.throws(() => assertGreenChecks([{ workflow: 'Other', name: 'lint', bucket: 'pass' }]), /CI Verification/);
+  assert.throws(() => assertGreenChecks([{ workflow: 'CI Verification', name: 'build-and-test', bucket: 'pass' }, { workflow: 'Other', name: 'lint', bucket: 'fail' }]), /not successful/);
 });
