@@ -751,6 +751,52 @@ a.ple-badge:hover {
 @media (min-width: 768px) { .ple-footer { margin-inline: -6rem; padding-inline: 6rem; } }
 @media (min-width: 1024px) { .ple-footer { margin-inline: -8rem; padding-inline: 8rem; } }
 
+.ple-footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ple-footer-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.ple-footer-bio {
+  font-size: 0.875rem;
+  margin: 0.5rem 0 0;
+  max-width: 28rem;
+}
+
+.ple-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.ple-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.ple-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
 .ple-footer-link {
   display: inline-flex;
   align-items: center;
