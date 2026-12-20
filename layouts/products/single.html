@@ -1,0 +1,158 @@
+{{ define "main" }}
+{{- $primaryDownload := .Params.download_url -}}
+{{- if and (not $primaryDownload) .Params.github_repo (eq .Params.type_label "Browser Extension") -}}
+  {{- $primaryDownload = printf "https://github.com/%s/releases" .Params.github_repo -}}
+{{- end -}}
+
+<article class="ple-container py-10" data-pagefind-body>
+  {{ partial "ple/ascii-alias.html" . }}
+
+  <div class="mb-6 text-sm">
+    <a href="/products/" class="ple-back-link">
+      {{ partial "lucide.html" (dict "name" "arrow-left" "class" "w-4 h-4") }}
+      <span>Tất cả sản phẩm</span>
+    </a>
+  </div>
+
+  <header class="ple-card ple-product-hero mb-8">
+    <div class="ple-meta-row mb-3">
+      {{- with .Params.type_label -}}<span class="ple-badge">{{ . }}</span>{{- end -}}
+      {{- with .Params.status -}}<span class="ple-badge ple-badge-accent">{{ . }}</span>{{- end -}}
+      {{- with .Params.version -}}<span class="ple-mono ple-text-xs ple-muted">v{{ . }}</span>{{- end -}}
+    </div>
+
+    <h1 class="ple-page-title">{{ .Title }}</h1>
+    {{- with .Description -}}
+      <p class="ple-page-desc">{{ . }}</p>
+    {{- end -}}
+
+    {{- if or $primaryDownload .Params.github_repo .Params.demo_url .Params.article .Params.tool_id -}}
+    <div class="ple-actions mt-5">
+      {{- if .Params.tool_id -}}
+        <a href="#tool" class="ple-btn ple-btn-primary">Sử dụng trực tiếp</a>
+      {{- end -}}
+      {{- with $primaryDownload -}}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="ple-btn ple-btn-primary">Tải xuống</a>
+      {{- end -}}
+      {{- with .Params.github_repo -}}
+        <a href="https://github.com/{{ . }}" target="_blank" rel="noopener noreferrer" class="ple-btn ple-btn-secondary">Xem GitHub</a>
+      {{- end -}}
+      {{- with .Params.demo_url -}}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="ple-btn ple-btn-secondary">Truy cập ↗</a>
+      {{- end -}}
+      {{- with .Params.article -}}
+        <a href="{{ . }}" class="ple-btn ple-btn-secondary">Đọc hướng dẫn</a>
+      {{- end -}}
+    </div>
+    {{- end -}}
+
+    {{- if or .Params.file_size .Params.os .Params.license .Params.requirements -}}
+    <dl class="ple-spec-grid mt-6">
+      {{- with .Params.os -}}
+      <div>
+        <dt class="ple-spec-label">Nền tảng</dt>
+        <dd class="ple-spec-value">{{ delimit . ", " }}</dd>
+      </div>
+      {{- end -}}
+      {{- with .Params.file_size -}}
+      <div>
+        <dt class="ple-spec-label">Dung lượng</dt>
+        <dd class="ple-spec-value ple-mono">{{ . }}</dd>
+      </div>
+      {{- end -}}
+      {{- with .Params.license -}}
+      <div>
+        <dt class="ple-spec-label">Giấy phép</dt>
+        <dd class="ple-spec-value">{{ . }}</dd>
+      </div>
+      {{- end -}}
+      {{- with .Params.requirements -}}
+      <div class="ple-spec-span-full">
+        <dt class="ple-spec-label">Yêu cầu</dt>
+        <dd class="ple-spec-value">{{ . }}</dd>
+      </div>
+      {{- end -}}
+    </dl>
+    {{- end -}}
+
+    {{- with .Params.sha256 -}}
+    <div class="ple-surface-box mt-4">
+      <div class="ple-checksum-head">
+        <span class="ple-text-xs ple-muted">SHA-256</span>
+        <a href="/products/sha256-verifier/" class="ple-link ple-text-xs">Kiểm tra tệp &rarr;</a>
+      </div>
+      <code class="ple-mono ple-text-xs ple-break-all">{{ . }}</code>
+    </div>
+    {{- end -}}
+  </header>
+
+  {{- if eq .Params.tool_id "sha256-verifier" -}}
+  <section id="tool" class="ple-card ple-stack-md mb-8" data-pagefind-ignore aria-label="Công cụ tính và đối chiếu SHA-256">
+    <div id="sha-dropzone" class="ple-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả tệp để tính SHA-256">
+      <input id="sha-file-input" type="file" class="sr-only">
+      <p class="font-semibold text-sm mb-1">Kéo thả tệp vào đây hoặc bấm để chọn tệp từ máy</p>
+      <p class="text-xs ple-muted m-0">Xử lý hoàn toàn cục bộ trong trình duyệt — tệp không được tải lên mạng.</p>
+    </div>
+
+    <div>
+      <label for="sha-text-input" class="block text-sm font-semibold mb-1.5">Hoặc nhập văn bản cần băm SHA-256</label>
+      <textarea id="sha-text-input" class="ple-textarea ple-mono text-xs" placeholder="Nhập chuỗi văn bản UTF-8..."></textarea>
+    </div>
+
+    <div class="ple-surface-box">
+      <div class="ple-checksum-head mb-2">
+        <span class="ple-spec-label">Kết quả SHA-256 (Hex)</span>
+        <button id="sha-copy-btn" type="button" class="ple-btn ple-btn-secondary ple-btn-sm" disabled>Sao chép mã băm</button>
+      </div>
+      <code id="sha-output" class="block ple-mono text-sm ple-break-all ple-accent-text">Chưa có dữ liệu đầu vào.</code>
+      <p id="sha-meta" class="text-xs ple-muted mt-2 mb-0"></p>
+    </div>
+
+    <div>
+      <label for="sha-expected-input" class="block text-sm font-semibold mb-1.5">Mã SHA-256 đối chiếu (tùy chọn)</label>
+      <input id="sha-expected-input" class="ple-input ple-mono text-xs" type="text" placeholder="Dán chuỗi SHA-256 gốc để kiểm tra khớp...">
+      <div class="mt-2">
+        <span id="sha-match-status" class="ple-badge" hidden></span>
+      </div>
+    </div>
+  </section>
+
+  {{- $shaJS := resources.Get "js/lab-sha256.js" | resources.Minify | resources.Fingerprint "sha512" -}}
+  <script defer src="{{ $shaJS.RelPermalink }}" integrity="{{ $shaJS.Data.Integrity }}"></script>
+  {{- end -}}
+
+  {{- with .Params.features -}}
+  <section class="ple-card mb-8" aria-label="Tính năng nổi bật">
+    <h2 class="ple-section-title mb-3">Tính năng nổi bật</h2>
+    <ul class="ple-feature-list">
+      {{- range . -}}
+        <li>{{ . }}</li>
+      {{- end -}}
+    </ul>
+  </section>
+  {{- end -}}
+
+  {{- with .Content -}}
+  <section class="ple-card prose dark:prose-invert max-w-none mb-8">
+    {{ . }}
+  </section>
+  {{- end -}}
+
+  {{- with .Params.changelog -}}
+  <section class="ple-card" aria-label="Changelog">
+    <h2 class="ple-section-title mb-3">Lịch sử phiên bản</h2>
+    <ul class="ple-list-divide text-sm">
+      {{- range . -}}
+        <li class="py-3">
+          <div class="ple-checksum-head mb-1">
+            <strong class="ple-mono ple-accent-text">v{{ .version }}</strong>
+            <span class="ple-mono ple-text-xs ple-muted">{{ .date }}</span>
+          </div>
+          <p class="text-sm ple-secondary m-0">{{ .notes }}</p>
+        </li>
+      {{- end -}}
+    </ul>
+  </section>
+  {{- end -}}
+</article>
+{{ end }}

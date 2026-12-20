@@ -1,20 +1,13 @@
 ---
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
-slug: "{{ .File.ContentBaseName }}"
 description: ""
 date: {{ .Date }}
-lastmod: {{ .Date }}
 status: "active"
+type_label: "Project"
+version: ""
 featured: false
-weight: 10
-version: "1.0.0"
-tools: []
 github_repo: ""
-demo: ""
-docs_url: ""
+download_url: ""
+demo_url: ""
 article: ""
-app_page: ""
-goal: ""
-roadmap: []
-draft: true
 ---

@@ -21,41 +21,47 @@ export function parsePost(raw) {
   return { meta, body: match[2] };
 }
 
+function validateDateField(value, field, now) {
+  const timestamp = Date.parse(value);
+  assert.ok(typeof value === 'string' && DATE.test(value) && Number.isFinite(timestamp) && timestamp <= now, `Invalid or future ${field}; use +07:00`);
+  const local = new Date(timestamp + 7 * 3600000).toISOString().slice(0, 19);
+  assert.equal(local, value.slice(0, 19), `Invalid calendar date in ${field}`);
+  return timestamp;
+}
+
 export function validatePost(relative, raw, existing = [], now = Date.now(), allowDraft = false) {
   const filename = relative.match(POST);
   assert.ok(filename, 'Use content/posts/YYYY-MM-DD-slug.md');
   const { meta, body } = parsePost(raw);
-  for (const field of ['title', 'description', 'slug', 'date', 'lastmod']) {
+  for (const field of ['title', 'description', 'date']) {
     assert.ok(typeof meta[field] === 'string' && meta[field].trim(), `Missing or invalid ${field}`);
   }
-  assert.ok(SLUG.test(meta.slug) && meta.slug === filename[2], 'Slug must match filename');
-  for (const field of ['date', 'lastmod']) {
-    const timestamp = Date.parse(meta[field]);
-    assert.ok(DATE.test(meta[field]) && Number.isFinite(timestamp) && timestamp <= now, `Invalid or future ${field}; use +07:00`);
-    const local = new Date(timestamp + 7 * 3600000).toISOString().slice(0, 19);
-    assert.equal(local, meta[field].slice(0, 19), `Invalid calendar date in ${field}`);
-  }
+  const slug = meta.slug ?? filename[2];
+  assert.ok(typeof slug === 'string' && SLUG.test(slug) && slug === filename[2], 'Slug must match filename');
+  const dateTs = validateDateField(meta.date, 'date', now);
   assert.equal(meta.date.slice(0, 10), filename[1], 'Filename date must match date');
-  assert.ok(Date.parse(meta.lastmod) >= Date.parse(meta.date), 'lastmod precedes date');
-  assert.equal(typeof meta.draft, 'boolean', 'draft must be boolean');
-  assert.ok(allowDraft || !meta.draft, 'draft must be false for publishing');
-  for (const field of ['featured', 'showComments']) assert.equal(typeof meta[field], 'boolean', `${field} must be boolean`);
-  for (const field of ['categories', 'tags']) {
-    assert.ok(Array.isArray(meta[field]) && meta[field].length && meta[field].every(v => typeof v === 'string' && v.trim()), `${field} must be a nonempty list`);
+  if (meta.lastmod !== undefined) {
+    const lastmodTs = validateDateField(meta.lastmod, 'lastmod', now);
+    assert.ok(lastmodTs >= dateTs, 'lastmod precedes date');
   }
+  const draft = meta.draft ?? false;
+  assert.equal(typeof draft, 'boolean', 'draft must be boolean');
+  assert.ok(allowDraft || !draft, 'draft must be false for publishing');
+  for (const field of ['featured', 'math', 'mermaid']) {
+    if (meta[field] !== undefined) assert.equal(typeof meta[field], 'boolean', `${field} must be boolean`);
+  }
+  assert.ok(Array.isArray(meta.tags) && meta.tags.length > 0 && meta.tags.every(v => typeof v === 'string' && v.trim()), 'tags must be a nonempty list');
   assert.ok(body.trim(), 'Empty article');
   assert.ok(!/\{\{|\{%/.test(raw), 'Unexpected Liquid tag');
   assert.ok(!meta.url && !meta.outputs && !meta.type && !meta.layout, 'Do not override the standard post route or layout');
   if (meta.aliases !== undefined) {
-    assert.ok(Array.isArray(meta.aliases) && meta.aliases.every(alias => alias === `/bai-viet/${meta.slug}/`) && meta.aliases.length <= 1, 'Only the standard legacy article alias is allowed');
+    assert.ok(Array.isArray(meta.aliases) && meta.aliases.every(a => typeof a === 'string' && a.startsWith('/')), 'aliases must be root-relative paths');
   }
-  const sources = body.match(/^#{2,6}\s+Nguồn tham khảo\s*$([\s\S]*)/im);
-  assert.ok(sources && /https?:\/\/[^\s)>]+/i.test(sources[1]), 'Add a Nguồn tham khảo section with source URLs');
   for (const other of existing) {
-    assert.notEqual(other.slug, meta.slug, `Duplicate slug: ${meta.slug}`);
+    assert.notEqual(other.slug, slug, `Duplicate slug: ${slug}`);
     assert.notEqual(String(other.title || '').trim().toLowerCase(), meta.title.trim().toLowerCase(), 'Duplicate title');
   }
-  return meta;
+  return { ...meta, slug, draft };
 }
 
 function insideFile(relative) {
@@ -77,12 +83,18 @@ function inspect(relative, allowDraft = false) {
     .filter(e => e.isFile() && e.name.endsWith('.md') && e.name !== '_index.md' && `content/posts/${e.name}` !== relative)
     .map(e => {
       const { meta } = parsePost(fs.readFileSync(insideFile(`content/posts/${e.name}`), 'utf8'));
-      return { ...meta, slug: meta.slug || e.name.replace(/\.md$/, '') };
+      const slug = meta.slug || e.name.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
+      return { ...meta, slug };
     });
-  const meta = validatePost(relative, raw, others, Date.now(), allowDraft);
-  const { categories } = yaml.load(fs.readFileSync(insideFile('data/site/categories.yaml'), 'utf8'));
-  assert.ok(meta.categories.every(category => categories.some(c => c.name === category)), 'Use categories from data/site/categories.yaml');
-  return meta;
+  return validatePost(relative, raw, others, Date.now(), allowDraft);
+}
+
+function resolveGh() {
+  if (process.platform === 'win32') {
+    const winDefault = 'C:\\Program Files\\GitHub CLI\\gh.exe';
+    if (fs.existsSync(winDefault)) return winDefault;
+  }
+  return 'gh';
 }
 
 function command(exe, args, { capture = true, timeout = 120000 } = {}) {
@@ -93,7 +105,7 @@ function command(exe, args, { capture = true, timeout = 120000 } = {}) {
   });
 }
 const git = (...args) => command('git', args);
-const gh = (...args) => command('gh', args);
+const gh = (...args) => command(resolveGh(), args);
 const ghRepo = (...args) => gh(...args, '--repo', REPO);
 function npmRun(name) {
   assert.ok(process.env.npm_execpath, 'Run this command via npm');
@@ -117,11 +129,15 @@ export function postScope(status, relative, slug) {
   return { files: files.sort(), isNew: postStatus === '??' };
 }
 
-export function preservePostIdentity(meta, previous) {
-  assert.equal(meta.slug, previous.slug, 'Keep the original slug when updating an article');
+export function preservePostIdentity(meta, previous, filenameSlug) {
+  const nextSlug = meta.slug ?? filenameSlug;
+  const prevSlug = previous.slug ?? filenameSlug;
+  assert.equal(nextSlug, prevSlug, 'Keep the original slug when updating an article');
   assert.equal(meta.date, previous.date, 'Keep the original publication date');
   assert.deepEqual(meta.aliases || [], previous.aliases || [], 'Keep existing article aliases');
-  assert.ok(Date.parse(meta.lastmod) >= Date.parse(previous.lastmod || previous.date), 'Do not move lastmod backwards');
+  if (meta.lastmod !== undefined) {
+    assert.ok(Date.parse(meta.lastmod) >= Date.parse(previous.lastmod || previous.date), 'Do not move lastmod backwards');
+  }
 }
 
 function fingerprints(files) {
@@ -141,10 +157,9 @@ function currentPR(url, head, state = 'OPEN') {
 }
 
 async function waitForChecks(url, head) {
-  // A new PR may not have registered its CI job yet.
   for (let i = 0; i < 24; i++) {
     if (currentPR(url, head).statusCheckRollup?.length) {
-      command('gh', ['pr', 'checks', url, '--watch', '--repo', REPO], { capture: false, timeout: 900000 });
+      command(resolveGh(), ['pr', 'checks', url, '--watch', '--repo', REPO], { capture: false, timeout: 900000 });
       assertGreenChecks(JSON.parse(ghRepo('pr', 'checks', url, '--json', 'name,workflow,bucket')));
       currentPR(url, head);
       return;
@@ -163,7 +178,7 @@ async function confirmDeployment(url, head, slug) {
     const run = runs.find(item => item.headSha === sha);
     if (run) {
       console.log(`[publisher] Deployment: ${run.url}`);
-      command('gh', ['run', 'watch', String(run.databaseId), '--exit-status', '--repo', REPO], { capture: false, timeout: 900000 });
+      command(resolveGh(), ['run', 'watch', String(run.databaseId), '--exit-status', '--repo', REPO], { capture: false, timeout: 900000 });
       const live = `https://phongle206.github.io/posts/${slug}/`;
       const response = await fetch(live, { method: 'HEAD', signal: AbortSignal.timeout(15000), cache: 'no-store' });
       assert.ok(response.ok && new URL(response.url).pathname === `/posts/${slug}/`, `Cannot verify article URL: ${live}`);
@@ -184,7 +199,7 @@ async function publish(relative, meta, merge) {
   const branch = current === 'main' ? postBranch + new Date().toISOString().replace(/\D/g, '').slice(0, 14) : current;
   const scope = postScope(git('status', '--porcelain=v1', '-z', '--untracked-files=all'), relative, meta.slug);
   const checksums = fingerprints(scope.files);
-  if (!scope.isNew) preservePostIdentity(meta, parsePost(git('show', `HEAD:${relative}`)).meta);
+  if (!scope.isNew) preservePostIdentity(meta, parsePost(git('show', `HEAD:${relative}`)).meta, meta.slug);
   gh('auth', 'status', '--hostname', 'github.com');
   git('fetch', 'origin', 'main');
   assert.equal(git('rev-parse', 'HEAD').trim(), git('rev-parse', 'origin/main').trim(), 'Branch must start at current origin/main; update main safely first');

@@ -15,7 +15,6 @@ tags:
   - ai-agent
   - ag-auto-click-scroll
   - huong-dan
-showComments: true
 aliases:
   - /bai-viet/auto-accept-hoan-toan-tren-antigravity/
 ---

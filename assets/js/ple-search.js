@@ -53,10 +53,8 @@
 
   function sectionLabel(url) {
     if (url.startsWith('/posts/')) return 'Bài viết';
-    if (url.startsWith('/apps/')) return 'Ứng dụng';
-    if (url.startsWith('/projects/')) return 'Dự án';
-    if (url.startsWith('/knowledge/')) return 'Kiến thức';
-    if (url.startsWith('/lab/')) return 'Lab';
+    if (url.startsWith('/products/')) return 'Sản phẩm';
+    if (url.startsWith('/about/')) return 'Giới thiệu';
     return 'Trang';
   }
 

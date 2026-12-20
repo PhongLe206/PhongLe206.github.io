@@ -11,7 +11,6 @@ tags:
   - jekyll
   - huong-dan
 featured: false
-showComments: true
 aliases:
   - /bai-viet/dua-website-len-github-pages/
 ---

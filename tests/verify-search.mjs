@@ -213,8 +213,8 @@ async function main() {
       { q: 'hướng dẫn', expectedUrl: '/posts/' },
       { q: 'huong dan', expectedUrl: '/posts/' },
       { q: 'dua website', expectedUrl: '/posts/dua-website-len-github-pages/' },
-      { q: 'dien tu', expectedUrl: '/knowledge/dien-tu/' },
-      { q: 'Ple Dowload', expectedUrl: '/apps/ple-dowload/' },
+      { q: 'Ple Dowload', expectedUrl: '/products/ple-dowload/' },
+      { q: 'SHA-256', expectedUrl: '/products/sha256-verifier/' },
       { q: 'GitHub Pages', expectedUrl: '/posts/dua-website-len-github-pages/' },
     ];
 
@@ -280,21 +280,21 @@ async function main() {
     })()`);
     assert.equal(themeToggleOk, true, 'Appearance switcher did not toggle dark/light class');
 
-    // 4. Test Lab SHA-256 interactive Web Crypto tool
-    await navigateAndWait(cdp, `${baseUrl}/lab/sha256-verifier/`);
-    const expectedSha = crypto.createHash('sha256').update('Ple 2.0').digest('hex');
+    // 4. Test SHA-256 interactive Web Crypto tool inside unified Products
+    await navigateAndWait(cdp, `${baseUrl}/products/sha256-verifier/`);
+    const expectedSha = crypto.createHash('sha256').update('Ple 3.0').digest('hex');
     const actualSha = await cdp.eval(`(async () => {
       const input = document.getElementById('sha-text-input');
-      input.value = 'Ple 2.0';
+      input.value = 'Ple 3.0';
       input.dispatchEvent(new Event('input', { bubbles: true }));
       await new Promise(r => setTimeout(r, 200));
       return document.getElementById('sha-output').textContent.trim();
     })()`);
-    assert.equal(actualSha, expectedSha, 'Lab SHA-256 Web Crypto output mismatch');
+    assert.equal(actualSha, expectedSha, 'SHA-256 Web Crypto output mismatch');
 
     const droppedFileSha = await cdp.eval(`(async () => {
       const transfer = new DataTransfer();
-      transfer.items.add(new File(['Ple 2.0'], 'checksum.txt'));
+      transfer.items.add(new File(['Ple 3.0'], 'checksum.txt'));
       document.getElementById('sha-dropzone').dispatchEvent(new DragEvent('drop', { dataTransfer: transfer }));
       await new Promise(r => setTimeout(r, 200));
       return {
@@ -303,42 +303,28 @@ async function main() {
       };
     })()`);
     assert.equal(droppedFileSha.hash, expectedSha, 'Dropped file SHA-256 output mismatch');
-    assert.ok(droppedFileSha.label.includes('checksum.txt'), 'Lab did not process the dropped file');
-
-    await navigateAndWait(cdp, `${baseUrl}/apps/`);
-    const filters = await cdp.eval(`(() => {
-      const card = document.querySelector('[data-app-card][data-title="Ple Dowload"]');
-      const query = document.getElementById('apps-filter-query');
-      const filter = (value) => {
-        query.value = value;
-        query.dispatchEvent(new Event('input', { bubbles: true }));
-        return !card.hidden;
-      };
-      const accented = filter('plé dowload');
-      const unmatched = filter('missing-app-xyz');
-      const emptyMessageShown = !document.getElementById('apps-filter-empty').hidden;
-      const reset = filter('');
-      return { accented, unmatched, emptyMessageShown, reset };
-    })()`);
-    assert.deepEqual(filters, { accented: true, unmatched: false, emptyMessageShown: true, reset: true });
+    assert.ok(droppedFileSha.label.includes('checksum.txt'), 'SHA-256 tool did not process the dropped file');
 
     // 5. Test responsive zero horizontal overflow across key routes & viewports
     const routes = [
       '/',
       '/posts/',
       '/posts/ple-dowload-in-tai-lieu-studocu-scribd/',
-      '/apps/',
-      '/apps/ple-dowload/',
-      '/projects/',
-      '/projects/ple-dowload/',
-      '/knowledge/',
-      '/lab/sha256-verifier/',
+      '/products/',
+      '/products/ple-dowload/',
+      '/products/website-ca-nhan/',
+      '/products/sha256-verifier/',
       '/about/',
+      '/tags/',
     ];
     const viewports = [
+      { width: 320, height: 640, mobile: true },
       { width: 375, height: 812, mobile: true },
+      { width: 390, height: 844, mobile: true },
       { width: 768, height: 1024, mobile: true },
+      { width: 1024, height: 768, mobile: false },
       { width: 1440, height: 900, mobile: false },
+      { width: 1920, height: 1080, mobile: false },
     ];
     for (const vp of viewports) {
       await cdp.send('Emulation.setDeviceMetricsOverride', {
@@ -363,7 +349,7 @@ async function main() {
     assert.equal(runtimeErrors.length, 0, `Uncaught browser exceptions: ${JSON.stringify(runtimeErrors)}`);
 
     console.log(
-      `[verify-search] Passed: ${queries.length} Pagefind queries (accented & unaccented), search modal and shortcuts, dark/light toggle, app filters, SHA-256 text and file, and ${routes.length * viewports.length} responsive viewport checks.`
+      `[verify-search] Passed: ${queries.length} Pagefind queries (accented & unaccented), search modal and shortcuts, dark/light toggle, SHA-256 text and file, and ${routes.length * viewports.length} responsive viewport checks.`
     );
   } finally {
     if (cdp) cdp.close();

@@ -12,7 +12,6 @@ tags:
   - bao-mat
   - huong-dan
 featured: true
-showComments: true
 aliases:
   - /bai-viet/chan-quang-cao-mien-phi-ublock-origin-lite/
 ---

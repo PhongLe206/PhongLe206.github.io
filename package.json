@@ -1,11 +1,10 @@
 {
-  "name": "ple-v2",
-  "version": "2.0.0",
+  "name": "ple-v3",
+  "version": "3.0.0",
   "private": true,
-  "description": "Ple. 2.0 — Personal technology hub built with Hugo, Blowfish and Pagefind; content managed through Git.",
+  "description": "Ple. 3.0 — Minimal personal technology hub built with Hugo, Blowfish and Pagefind.",
   "type": "module",
   "scripts": {
-    "sync:github": "node scripts/sync-github.mjs",
     "build:hugo": "hugo --gc --minify",
     "build:search": "pagefind --site public",
     "build": "node scripts/build.mjs",

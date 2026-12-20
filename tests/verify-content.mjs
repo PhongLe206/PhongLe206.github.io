@@ -32,43 +32,23 @@ async function walkFiles(dir, ignoreDirs = new Set()) {
 
 async function main() {
   // 1. Validate the YAML data and content directories consumed by Hugo.
-  const dataFiles = [
-    'data/site/profile.yaml', 'data/site/home.yaml', 'data/site/categories.yaml',
-    'data/site/knowledge_topics.yaml', 'data/site/giscus.yaml', 'data/github/config.yaml',
-  ];
-  for (const rel of dataFiles) {
-    const value = yaml.load(await fs.readFile(path.join(ROOT, rel), 'utf8'));
-    assert.ok(value && typeof value === 'object' && !Array.isArray(value), `Invalid YAML data: ${rel}`);
-  }
-  const { categories } = yaml.load(await fs.readFile(path.join(ROOT, 'data/site/categories.yaml'), 'utf8'));
-  assert.ok(Array.isArray(categories) && categories.length > 0, 'Missing article categories');
-  assert.ok(categories.every(c => typeof c.name === 'string' && c.name && typeof c.slug === 'string' && c.slug), 'Invalid category');
-  assert.equal(new Set(categories.map(c => c.slug)).size, categories.length, 'Duplicate category slug');
-  for (const rel of ['content/posts', 'content/apps', 'content/projects', 'content/knowledge', 'content/lab', 'static/images']) {
+  const profile = yaml.load(await fs.readFile(path.join(ROOT, 'data/site/profile.yaml'), 'utf8'));
+  assert.ok(profile && typeof profile === 'object' && !Array.isArray(profile), 'Invalid YAML data: data/site/profile.yaml');
+  for (const rel of ['content/posts', 'content/products', 'content/about', 'static/images']) {
     assert.ok((await fs.stat(path.join(ROOT, rel))).isDirectory(), `Missing content directory: ${rel}`);
   }
 
-  // 2. Verify required migrated content & new hub files
+  // 2. Verify required real content files
   const requiredContent = [
     'content/posts/2026-12-10-dua-website-len-github-pages.md',
     'content/posts/2026-12-10-ple-dowload-in-tai-lieu-studocu-scribd.md',
     'content/posts/2026-12-11-chan-quang-cao-mien-phi-ublock-origin-lite.md',
     'content/posts/2026-12-13-tu-dong-edit-video-openchatcut-ket-hop-gemini.md',
     'content/posts/2026-12-14-auto-accept-hoan-toan-tren-antigravity.md',
-    'content/projects/ple-dowload.md',
-    'content/projects/website-ca-nhan.md',
-    'content/apps/ple-dowload.md',
-    'content/lab/sha256-verifier.md',
+    'content/products/ple-dowload.md',
+    'content/products/website-ca-nhan.md',
+    'content/products/sha256-verifier.md',
     'content/about/_index.md',
-    'content/knowledge/lap-trinh/_index.md',
-    'content/knowledge/cong-nghe/_index.md',
-    'content/knowledge/dien-tu/_index.md',
-    'content/knowledge/ky-thuat-may-tinh/_index.md',
-    'content/knowledge/mang-may-tinh/_index.md',
-    'content/knowledge/tri-tue-nhan-tao/_index.md',
-    'content/knowledge/he-thong-nhung/_index.md',
-    'content/knowledge/khoa-hoc/_index.md',
-    'content/knowledge/tai-lieu-hoc-tap/_index.md',
   ];
   for (const rel of requiredContent) {
     assert.equal(await exists(rel), true, `Missing required content file: ${rel}`);
@@ -98,15 +78,7 @@ async function main() {
     }
   }
 
-  // 5. Validate GitHub snapshot.json
-  const snapRaw = await fs.readFile(path.join(ROOT, 'data', 'github', 'snapshot.json'), 'utf8');
-  const snap = JSON.parse(snapRaw);
-  assert.ok(snap.repositories && typeof snap.repositories === 'object', 'snapshot.json missing repositories');
-  for (const [repoName, repoData] of Object.entries(snap.repositories)) {
-    assert.equal(repoData.private, false, `Private repository leaked into snapshot.json: ${repoName}`);
-  }
-
-  console.log('[verify-content] All content, YAML data, secret scan, and GitHub snapshot checks passed.');
+  console.log('[verify-content] All content, YAML data, and secret scan checks passed.');
 }
 
 main().catch((err) => {

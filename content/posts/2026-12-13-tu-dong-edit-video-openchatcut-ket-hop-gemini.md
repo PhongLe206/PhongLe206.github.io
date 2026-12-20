@@ -15,7 +15,6 @@ tags:
   - mcp
   - ai-video
   - huong-dan
-showComments: true
 aliases:
   - /bai-viet/tu-dong-edit-video-openchatcut-ket-hop-gemini/
 ---
