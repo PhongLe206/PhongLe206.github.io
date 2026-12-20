@@ -35,11 +35,6 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
-      - name: Sync public GitHub repository metadata
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run sync:github
-
       - name: Build production site and Pagefind index
         run: npm run build
 

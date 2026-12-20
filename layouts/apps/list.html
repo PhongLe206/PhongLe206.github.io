@@ -26,7 +26,6 @@
     <h2 id="apps-featured-heading" class="text-sm font-mono uppercase tracking-wider ple-accent-text mb-3">Ứng dụng nổi bật</h2>
     <div class="ple-bento-grid ple-bento-grid-2">
       {{- range $featured -}}
-        {{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
         <article class="ple-card ple-card-featured flex flex-col justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -46,7 +45,6 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pt-3 ple-divider-t">
             <span class="text-xs font-mono ple-muted">
               Cập nhật: {{ .Params.release_date | default (.Lastmod.Format "2006-01-02") }}
-              {{- if and $repoData (gt (int $repoData.total_downloads) 0) -}} · {{ $repoData.total_downloads }} lượt tải{{- end -}}
             </span>
             <a href="{{ .RelPermalink }}" class="ple-btn ple-btn-primary ple-btn-sm">Chi tiết &amp; Tải xuống</a>
           </div>

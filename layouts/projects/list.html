@@ -11,7 +11,6 @@
 
   <section class="ple-bento-grid ple-bento-grid-2" aria-label="Danh sách dự án">
     {{- range $projects -}}
-      {{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
       <article class="ple-card flex flex-col justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -31,14 +30,6 @@
               <span class="ple-badge">{{ . }}</span>
             {{- end -}}
           </div>
-          {{- if $repoData -}}
-          <div class="flex flex-wrap items-center gap-4 text-xs font-mono ple-muted">
-            {{- with $repoData.language -}}<span>{{ . }}</span>{{- end -}}
-            <span>{{ $repoData.stargazers_count }} stars</span>
-            <span>{{ $repoData.forks_count }} forks</span>
-            <span>Cập nhật {{ substr $repoData.pushed_at 0 10 }}</span>
-          </div>
-          {{- end -}}
         </div>
 
         <div class="flex flex-wrap items-center gap-3 pt-3 ple-divider-t text-xs font-semibold">

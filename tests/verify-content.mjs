@@ -34,7 +34,7 @@ async function main() {
   // 1. Validate the YAML data and content directories consumed by Hugo.
   const dataFiles = [
     'data/site/profile.yaml', 'data/site/home.yaml', 'data/site/categories.yaml',
-    'data/site/knowledge_topics.yaml', 'data/site/giscus.yaml', 'data/github/config.yaml',
+    'data/site/knowledge_topics.yaml',
   ];
   for (const rel of dataFiles) {
     const value = yaml.load(await fs.readFile(path.join(ROOT, rel), 'utf8'));
@@ -98,15 +98,7 @@ async function main() {
     }
   }
 
-  // 5. Validate GitHub snapshot.json
-  const snapRaw = await fs.readFile(path.join(ROOT, 'data', 'github', 'snapshot.json'), 'utf8');
-  const snap = JSON.parse(snapRaw);
-  assert.ok(snap.repositories && typeof snap.repositories === 'object', 'snapshot.json missing repositories');
-  for (const [repoName, repoData] of Object.entries(snap.repositories)) {
-    assert.equal(repoData.private, false, `Private repository leaked into snapshot.json: ${repoName}`);
-  }
-
-  console.log('[verify-content] All content, YAML data, secret scan, and GitHub snapshot checks passed.');
+  console.log('[verify-content] All content, YAML data, and secret scan checks passed.');
 }
 
 main().catch((err) => {

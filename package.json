@@ -5,7 +5,6 @@
   "description": "Ple. 2.0 — Personal technology hub built with Hugo, Blowfish and Pagefind; content managed through Git.",
   "type": "module",
   "scripts": {
-    "sync:github": "node scripts/sync-github.mjs",
     "build:hugo": "hugo --gc --minify",
     "build:search": "pagefind --site public",
     "build": "node scripts/build.mjs",

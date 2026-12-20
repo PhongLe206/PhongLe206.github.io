@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
 <article class="ple-container py-8" data-pagefind-body>
   {{ partial "ple/ascii-alias.html" . }}
 
@@ -21,15 +20,6 @@
 
     <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight m-0">{{ .Title }}</h1>
     <p class="text-base ple-secondary mt-2 mb-4 max-w-3xl">{{ .Description }}</p>
-
-    {{- if $repoData -}}
-    <div class="flex flex-wrap items-center gap-5 text-xs font-mono ple-muted mb-5">
-      {{- with $repoData.language -}}<span>Ngôn ngữ chính: <strong class="ple-text">{{ . }}</strong></span>{{- end -}}
-      <span>Stars: <strong class="ple-text">{{ $repoData.stargazers_count }}</strong></span>
-      <span>Forks: <strong class="ple-text">{{ $repoData.forks_count }}</strong></span>
-      <span>Push gần nhất: <strong class="ple-text">{{ substr $repoData.pushed_at 0 10 }}</strong></span>
-    </div>
-    {{- end -}}
 
     {{- if isset .Params "progress" -}}
     <div class="mb-5 max-w-md">

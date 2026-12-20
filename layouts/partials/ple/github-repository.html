@@ -1,6 +1,0 @@
-{{- $snapshot := hugo.Data.github.snapshot -}}
-{{- $repository := "" -}}
-{{- if and . $snapshot $snapshot.repositories -}}
-  {{- $repository = index $snapshot.repositories . -}}
-{{- end -}}
-{{- return $repository -}}

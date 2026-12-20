@@ -67,7 +67,7 @@ fingerprintAlgorithm = "sha512"
   showWordCount = true
   sharingLinks = ["facebook", "linkedin", "twitter", "telegram", "email"]
   showZenMode = false
-  showComments = true
+  showComments = false
   externalLinkForceNewTab = true
 
 [list]

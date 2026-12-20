@@ -139,7 +139,6 @@
       {{- if $home.show_featured_apps -}}
       <div class="ple-stack-md">
         {{- range $featuredApps | first 2 -}}
-          {{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
           <article class="ple-card ple-card-featured flex flex-col justify-between gap-4">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -159,15 +158,6 @@
                   <span class="ple-badge">{{ . }}</span>
                 {{- end -}}
               </div>
-              {{- if $repoData -}}
-              <div class="flex flex-wrap items-center gap-4 text-xs font-mono ple-muted">
-                <span>{{ $repoData.language }}</span>
-                <span>{{ $repoData.stargazers_count }} stars</span>
-                {{- if gt (int $repoData.total_downloads) 0 -}}
-                  <span>{{ $repoData.total_downloads }} lượt tải</span>
-                {{- end -}}
-              </div>
-              {{- end -}}
             </div>
             <div class="flex flex-wrap gap-2 pt-3 ple-divider-t">
               <a href="{{ .RelPermalink }}" class="ple-btn ple-btn-primary ple-btn-sm">Xem chi tiết &amp; Cài đặt</a>
@@ -232,7 +222,6 @@
     </div>
     <div class="ple-bento-grid ple-bento-grid-2">
       {{- range $featuredProjects.ByWeight | first 2 -}}
-        {{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
         <article class="ple-card flex flex-col justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -249,13 +238,6 @@
               <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
             </h3>
             <p class="text-sm ple-secondary mb-3">{{ .Description }}</p>
-            {{- if $repoData -}}
-            <div class="flex flex-wrap items-center gap-4 text-xs font-mono ple-muted">
-              <span>{{ $repoData.language }}</span>
-              <span>{{ $repoData.stargazers_count }} stars</span>
-              <span>{{ $repoData.forks_count }} forks</span>
-            </div>
-            {{- end -}}
           </div>
           <div class="flex flex-wrap gap-3 text-xs font-semibold pt-3 ple-divider-t">
             <a href="{{ .RelPermalink }}" class="ple-link">Chi tiết &rarr;</a>

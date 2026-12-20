@@ -1,22 +1,9 @@
 {{ define "main" }}
-{{- $repoData := partial "ple/github-repository.html" .Params.github_repo -}}
-{{- $latestRelease := "" -}}
-{{- if and $repoData $repoData.latest_release -}}
-  {{- $latestRelease = $repoData.latest_release -}}
-{{- end -}}
-
 {{- $primaryDownload := .Params.download_url -}}
 {{- $primaryLabel := "Tải xuống" -}}
-{{- if and (not $primaryDownload) $latestRelease (gt (len $latestRelease.assets) 0) -}}
-  {{- $firstAsset := index $latestRelease.assets 0 -}}
-  {{- $primaryDownload = $firstAsset.browser_download_url -}}
-  {{- $primaryLabel = printf "Tải %s (%s)" $firstAsset.name $latestRelease.tag_name -}}
-{{- else if and (not $primaryDownload) $repoData $repoData.archive_zip_url -}}
-  {{- $primaryDownload = $repoData.archive_zip_url -}}
-  {{- $primaryLabel = "Tải mã nguồn (.zip)" -}}
-{{- else if and (not $primaryDownload) .Params.github_repo -}}
+{{- if and (not $primaryDownload) .Params.github_repo -}}
   {{- $primaryDownload = printf "https://github.com/%s/releases" .Params.github_repo -}}
-  {{- $primaryLabel = "Mở trang phát hành GitHub" -}}
+  {{- $primaryLabel = "Tải từ GitHub Releases" -}}
 {{- end -}}
 
 <article class="ple-container py-8" data-pagefind-body>
@@ -69,9 +56,7 @@
     <dl class="ple-spec-grid">
       <div>
         <dt class="text-xs ple-muted">Phiên bản</dt>
-        <dd class="font-mono font-semibold mt-0.5 m-0">
-          {{- if $latestRelease -}}{{ $latestRelease.tag_name }}{{- else -}}v{{ .Params.version }}{{- end -}}
-        </dd>
+        <dd class="font-mono font-semibold mt-0.5 m-0">v{{ .Params.version }}</dd>
       </div>
       <div>
         <dt class="text-xs ple-muted">Ngày phát hành</dt>
@@ -91,20 +76,8 @@
       </div>
       <div class="ple-spec-span-2">
         <dt class="text-xs ple-muted">Giấy phép</dt>
-        <dd class="font-medium mt-0.5 m-0">
-          {{- if and $repoData $repoData.license -}}
-            {{ $repoData.license }}
-          {{- else -}}
-            {{ .Params.license | default "Chưa công bố" }}
-          {{- end -}}
-        </dd>
+        <dd class="font-medium mt-0.5 m-0">{{ .Params.license | default "Chưa công bố" }}</dd>
       </div>
-      {{- if and $repoData (gt (int $repoData.total_downloads) 0) -}}
-      <div class="ple-spec-span-full">
-        <dt class="text-xs ple-muted">Tổng lượt tải từ GitHub Releases</dt>
-        <dd class="font-mono font-semibold mt-0.5 m-0 ple-accent-text">{{ $repoData.total_downloads }} lượt tải</dd>
-      </div>
-      {{- end -}}
     </dl>
 
     {{- with .Params.sha256 -}}
@@ -152,28 +125,6 @@
       <section class="ple-card">
         <h2 class="text-base font-bold mb-2 mt-0">Yêu cầu hệ thống</h2>
         <p class="text-sm ple-secondary m-0">{{ . }}</p>
-      </section>
-      {{- end -}}
-
-      {{- if and $repoData (gt (len $repoData.releases) 0) -}}
-      <section class="ple-card">
-        <h2 class="text-base font-bold mb-3 mt-0">Phiên bản trên GitHub Releases</h2>
-        <ul class="ple-stack-sm m-0 p-0 list-none text-xs">
-          {{- range $repoData.releases -}}
-            <li class="ple-surface-box">
-              <div class="flex items-center justify-between font-mono font-semibold mb-1.5">
-                <a href="{{ .html_url }}" target="_blank" rel="noopener noreferrer" class="ple-link">{{ .tag_name }}</a>
-                <span class="ple-muted">{{ substr .published_at 0 10 }}</span>
-              </div>
-              {{- range .assets -}}
-                <div class="flex items-center justify-between gap-2 py-1 ple-divider-t">
-                  <a href="{{ .browser_download_url }}" target="_blank" rel="noopener noreferrer" class="truncate ple-title-link">{{ .name }}</a>
-                  <span class="font-mono ple-muted shrink-0">{{ div .size 1024 }} KB · {{ .download_count }} tải</span>
-                </div>
-              {{- end -}}
-            </li>
-          {{- end -}}
-        </ul>
       </section>
       {{- end -}}
 
