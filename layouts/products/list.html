@@ -1,0 +1,50 @@
+{{ define "main" }}
+{{- $products := .Pages.ByWeight -}}
+<div class="ple-container py-10" data-pagefind-ignore>
+  <header class="ple-page-header">
+    <h1 class="ple-page-title">{{ .Title }}</h1>
+    {{- with .Description -}}
+      <p class="ple-page-desc">{{ . }}</p>
+    {{- end -}}
+  </header>
+
+  {{- if gt (len $products) 0 -}}
+  <section class="ple-grid ple-grid-2" aria-label="Danh sách sản phẩm">
+    {{- range $products -}}
+      <article class="ple-card ple-product-card">
+        <div class="ple-card-body">
+          <div class="ple-meta-row">
+            {{- with .Params.type_label -}}
+              <span class="ple-badge">{{ . }}</span>
+            {{- end -}}
+            {{- with .Params.status -}}
+              <span class="ple-badge {{ if or (eq . "stable") (eq . "ready") (eq . "active") }}ple-badge-accent{{ end }}">{{ . }}</span>
+            {{- end -}}
+            {{- with .Params.version -}}
+              <span class="ple-mono ple-muted ple-text-xs">v{{ . }}</span>
+            {{- end -}}
+          </div>
+          <h2 class="ple-card-title">
+            <a href="{{ .RelPermalink }}" class="ple-title-link">{{ .Title }}</a>
+          </h2>
+          {{- with .Description -}}
+            <p class="ple-card-desc">{{ . }}</p>
+          {{- end -}}
+        </div>
+
+        <div class="ple-card-footer">
+          <a href="{{ .RelPermalink }}" class="ple-link">
+            {{- if .Params.tool_id -}}Sử dụng trực tiếp &rarr;{{- else -}}Xem chi tiết &rarr;{{- end -}}
+          </a>
+          {{- with .Params.github_repo -}}
+            <a href="https://github.com/{{ . }}" target="_blank" rel="noopener noreferrer" class="ple-link-muted">GitHub ↗</a>
+          {{- end -}}
+        </div>
+      </article>
+    {{- end -}}
+  </section>
+  {{- else -}}
+    <p class="ple-muted">Chưa có sản phẩm nào.</p>
+  {{- end -}}
+</div>
+{{ end }}

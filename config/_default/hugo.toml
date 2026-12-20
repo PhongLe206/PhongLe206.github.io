@@ -22,8 +22,6 @@ buildFuture = false
 
 [taxonomies]
   tag = "tags"
-  category = "categories"
-  series = "series"
 
 [sitemap]
   changefreq = "weekly"
@@ -53,9 +51,7 @@ buildFuture = false
 [permalinks]
   [permalinks.page]
     posts = "/posts/:slug/"
-    apps = "/apps/:slug/"
-    projects = "/projects/:slug/"
-    lab = "/lab/:slug/"
+    products = "/products/:slug/"
 
 [related]
   threshold = 0
@@ -63,12 +59,6 @@ buildFuture = false
   [[related.indices]]
     name = "tags"
     weight = 100
-  [[related.indices]]
-    name = "categories"
-    weight = 80
-  [[related.indices]]
-    name = "series"
-    weight = 60
   [[related.indices]]
     name = "date"
     weight = 10
