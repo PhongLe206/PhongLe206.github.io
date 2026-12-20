@@ -18,7 +18,7 @@ Ple. 2.0 sử dụng **GitHub Actions** kết hợp **GitHub Pages** để tự 
   6. Upload bản preview (`ple-v2-preview`) làm GitHub Actions artifact trong 7 ngày để kiểm tra trước khi merge.
 
 ### B. Triển khai Production (`.github/workflows/deploy.yml`)
-- **Kích hoạt khi:** Push/merge vào nhánh `main` (bao gồm cả khi bạn bấm **Save** từ Pages CMS) hoặc kích hoạt thủ công (`workflow_dispatch`).
+- **Kích hoạt khi:** Merge Pull Request vào nhánh `main` hoặc kích hoạt thủ công (`workflow_dispatch`).
 - **Quyền hạn:** `contents: read`, `pages: write`, `id-token: write`.
 - **Các bước thực hiện:** Chạy đầy đủ các bước sync, build và kiểm thử; nếu tất cả đạt, đóng gói `./public` và triển khai bằng `actions/deploy-pages@v4`. Nếu kiểm thử thất bại, website đang chạy trên production **không bị ghi đè**.
 
@@ -41,4 +41,4 @@ Vì phiên bản Jekyll cũ dùng chế độ *Deploy from a branch*, khi bạn 
 1. Vào **Settings → General → Features** của repository `PhongLe206/PhongLe206.github.io` và tích chọn **Discussions**.
 2. Cài đặt GitHub App [Giscus](https://github.com/apps/giscus) cho repository.
 3. Truy cập [https://giscus.app/](https://giscus.app/), nhập `PhongLe206/PhongLe206.github.io`, chọn chuyên mục `Announcements` và lấy giá trị `data-category-id`.
-4. Mở Pages CMS → **Cấu hình Bình luận (Giscus)** (hoặc sửa `data/site/giscus.yaml`), điền `category_id` và chuyển `enabled: true`.
+4. Sửa `data/site/giscus.yaml`, điền `category_id`, chuyển `enabled: true`, kiểm thử và mở Pull Request.
