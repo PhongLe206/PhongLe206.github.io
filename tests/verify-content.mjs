@@ -19,6 +19,7 @@ async function walkFiles(dir, ignoreDirs = new Set()) {
   const files = [];
   for (const entry of entries) {
     if (ignoreDirs.has(entry.name)) continue;
+    if (path.basename(dir) === '.agk' && ['state', 'config.local.json'].includes(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       files.push(...(await walkFiles(full, ignoreDirs)));
@@ -30,17 +31,21 @@ async function walkFiles(dir, ignoreDirs = new Set()) {
 }
 
 async function main() {
-  // 1. Validate .pages.yml schema and referenced paths
-  const pagesRaw = await fs.readFile(path.join(ROOT, '.pages.yml'), 'utf8');
-  const pagesCfg = yaml.load(pagesRaw);
-  assert.ok(pagesCfg && typeof pagesCfg === 'object', '.pages.yml must parse to an object');
-  assert.ok(pagesCfg.media?.input, '.pages.yml must define media.input');
-  assert.equal(await exists(pagesCfg.media.input), true, `Missing media.input directory: ${pagesCfg.media.input}`);
-  assert.ok(Array.isArray(pagesCfg.content) && pagesCfg.content.length >= 8, '.pages.yml must configure content collections/files');
-
-  for (const item of pagesCfg.content) {
-    assert.ok(item.path, `.pages.yml item ${item.name} missing path`);
-    assert.equal(await exists(item.path), true, `.pages.yml path missing on disk: ${item.path}`);
+  // 1. Validate the YAML data and content directories consumed by Hugo.
+  const dataFiles = [
+    'data/site/profile.yaml', 'data/site/home.yaml', 'data/site/categories.yaml',
+    'data/site/knowledge_topics.yaml', 'data/site/giscus.yaml', 'data/github/config.yaml',
+  ];
+  for (const rel of dataFiles) {
+    const value = yaml.load(await fs.readFile(path.join(ROOT, rel), 'utf8'));
+    assert.ok(value && typeof value === 'object' && !Array.isArray(value), `Invalid YAML data: ${rel}`);
+  }
+  const { categories } = yaml.load(await fs.readFile(path.join(ROOT, 'data/site/categories.yaml'), 'utf8'));
+  assert.ok(Array.isArray(categories) && categories.length > 0, 'Missing article categories');
+  assert.ok(categories.every(c => typeof c.name === 'string' && c.name && typeof c.slug === 'string' && c.slug), 'Invalid category');
+  assert.equal(new Set(categories.map(c => c.slug)).size, categories.length, 'Duplicate category slug');
+  for (const rel of ['content/posts', 'content/apps', 'content/projects', 'content/knowledge', 'content/lab', 'static/images']) {
+    assert.ok((await fs.stat(path.join(ROOT, rel))).isDirectory(), `Missing content directory: ${rel}`);
   }
 
   // 2. Verify required migrated content & new hub files
@@ -48,6 +53,8 @@ async function main() {
     'content/posts/2026-12-10-dua-website-len-github-pages.md',
     'content/posts/2026-12-10-ple-dowload-in-tai-lieu-studocu-scribd.md',
     'content/posts/2026-12-11-chan-quang-cao-mien-phi-ublock-origin-lite.md',
+    'content/posts/2026-12-13-tu-dong-edit-video-openchatcut-ket-hop-gemini.md',
+    'content/posts/2026-12-14-auto-accept-hoan-toan-tren-antigravity.md',
     'content/projects/ple-dowload.md',
     'content/projects/website-ca-nhan.md',
     'content/apps/ple-dowload.md',
@@ -84,7 +91,7 @@ async function main() {
     /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
   ];
   for (const file of sourceFiles) {
-    if (/\.(png|jpg|jpeg|webp|woff2|ico|zip)$/i.test(file)) continue;
+    if (/\.(png|jpg|jpeg|webp|avif|gif|woff2|ico|zip)$/i.test(file)) continue;
     const text = await fs.readFile(file, 'utf8');
     for (const pat of secretPatterns) {
       assert.equal(pat.test(text), false, `Potential secret matched ${pat} in ${file}`);
@@ -99,7 +106,7 @@ async function main() {
     assert.equal(repoData.private, false, `Private repository leaked into snapshot.json: ${repoName}`);
   }
 
-  console.log('[verify-content] All content, CMS schema, secret scan, and GitHub snapshot checks passed.');
+  console.log('[verify-content] All content, YAML data, secret scan, and GitHub snapshot checks passed.');
 }
 
 main().catch((err) => {

@@ -7,18 +7,23 @@ const ROOT = process.cwd();
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
 function resolveHugoBinary() {
-  try {
-    execFileSync('hugo', ['version'], { stdio: 'ignore' });
-    return 'hugo';
-  } catch {
-    if (process.platform === 'win32' && process.env.LOCALAPPDATA) {
-      const candidate = path.join(process.env.LOCALAPPDATA, 'Programs', 'hugo', 'hugo.exe');
-      if (fsSync.existsSync(candidate)) {
-        return candidate;
-      }
+  const candidates = [process.env.HUGO_PATH, 'hugo'];
+  if (process.platform === 'win32') {
+    for (const local of [process.env.LOCALAPPDATA, process.env.USERPROFILE && path.join(process.env.USERPROFILE, 'AppData', 'Local')]) {
+      if (local) candidates.push(path.join(local, 'Programs', 'hugo', 'hugo.exe'));
     }
-    throw new Error('Hugo binary not found in PATH or %LOCALAPPDATA%\\Programs\\hugo\\hugo.exe');
   }
+  const errors = [];
+  for (const candidate of new Set(candidates.filter(Boolean))) {
+    if (candidate !== 'hugo' && !fsSync.existsSync(candidate)) continue;
+    try {
+      execFileSync(candidate, ['version'], { stdio: 'ignore' });
+      return candidate;
+    } catch (error) {
+      errors.push(`${candidate}: ${error.code || error.message}`);
+    }
+  }
+  throw new Error(`Cannot execute Hugo. Set HUGO_PATH to the Hugo Extended executable or add it to PATH. ${errors.join('; ')}`);
 }
 
 async function ensureLegacyFeedCopy() {

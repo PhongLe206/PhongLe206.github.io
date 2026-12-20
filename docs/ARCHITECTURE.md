@@ -6,7 +6,8 @@ Ple. 2.0 được thiết kế theo mô hình **Static-First Modern Technology H
 
 ```mermaid
 flowchart LR
-    Owner["Chủ sở hữu (Pages CMS / Git)"] --> Repo["GitHub Repo (PhongLe206.github.io)"]
+    Owner["Chủ sở hữu"] --> Agent["Antigravity / Gemini"]
+    Agent -->|Markdown, kiểm tra và Pull Request| Repo["GitHub Repo (PhongLe206.github.io)"]
     GitHubAPI["GitHub REST API & Releases"] -->|Build-time Sync| Snapshot["data/github/snapshot.json"]
     Repo --> CI["GitHub Actions (CI / Deploy)"]
     Snapshot --> CI
@@ -26,7 +27,7 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | Static Site Generator | Hugo Extended | `v0.172.0` | Apache-2.0 | Biên dịch Markdown, template, asset pipeline |
 | Theme nền tảng | Blowfish (Git submodule) | `v3.12.0` | MIT | Khung layout, Tailwind CSS biên dịch sẵn, KaTeX/Mermaid vendored |
-| CMS | Pages CMS (`.pages.yml`) | Web app miễn phí | MIT | Quản trị bài viết, ứng dụng, dự án, ảnh và cấu hình qua trình duyệt |
+| Quản lý nội dung | Antigravity + Markdown + Git | — | — | Viết, cập nhật nội dung và xuất bản qua Pull Request |
 | Tìm kiếm | Pagefind | `1.6.0` | MIT | Tìm kiếm toàn văn tĩnh tiếng Việt (có dấu & không dấu), `Ctrl + K` |
 | Bình luận | Giscus | GitHub App | MIT | Bình luận gắn vào GitHub Discussions (cấu hình qua `data/site/giscus.yaml`) |
 | Biểu tượng | Lucide SVG inline | Inline partials | ISC | Icon vector đồng bộ, không phụ thuộc CDN hay JS runtime |
@@ -41,7 +42,7 @@ flowchart LR
 ```text
 PhongLe206.github.io/
 ├── .github/workflows/       # CI kiểm thử PR và Deploy GitHub Pages
-├── .pages.yml               # Schema quản trị nội dung cho Pages CMS
+├── AGENTS.md                # Quy tắc duy nhất cho AI Agent
 ├── archetypes/              # Mẫu tạo nhanh bài viết, ứng dụng, dự án, tài liệu, lab
 ├── assets/
 │   ├── css/schemes/ple.css  # Bảng màu Ple. cho Blowfish
@@ -58,13 +59,13 @@ PhongLe206.github.io/
 │   ├── about/               # Trang giới thiệu cá nhân
 │   ├── tags/ & categories/  # Trang danh mục & thẻ
 ├── data/
-│   ├── site/                # Dữ liệu CMS: profile, home, categories, knowledge_topics, giscus
+│   ├── site/                # Dữ liệu YAML: profile, home, categories, knowledge_topics, giscus
 │   └── github/              # Cấu hình repo công khai & snapshot.json tại thời điểm build
 ├── docs/                    # Bộ tài liệu kỹ thuật & hướng dẫn sử dụng
 ├── i18n/                    # Ghi đè chuỗi tiếng Việt
 ├── layouts/                 # Ghi đè template Hugo (không chỉnh sửa themes/blowfish)
-├── scripts/                 # sync-github.mjs và build.mjs
-├── static/                  # favicon.svg, fonts/*.woff2, ảnh upload CMS, tương thích /assets/
+├── scripts/                 # article-publisher.mjs, sync-github.mjs, build.mjs
+├── static/                  # favicon.svg, fonts/*.woff2, ảnh bài viết, tương thích /assets/
 ├── tests/                   # Bộ kiểm thử tự động (content, build/links, Pagefind search)
 └── themes/blowfish/         # Submodule Blowfish v3.12.0
 ```
@@ -100,8 +101,8 @@ PhongLe206.github.io/
 | Kho kiến thức | `data/site/knowledge_topics.yaml` cấp chủ đề, thanh điều hướng và tag liên quan. `topic_slug` trong các trang chủ đề xác định nội dung hiển thị ở `layouts/knowledge/`. |
 | Lab SHA-256 | `tool_id` trong `content/lab/sha256-verifier.md` chọn giao diện trong `layouts/lab/single.html`. `assets/js/lab-sha256.js` nhận văn bản hoặc tệp, rồi tính và đối chiếu hash bằng Web Crypto trên trình duyệt. |
 | Tìm kiếm | `scripts/build.mjs` chạy Pagefind trên HTML Hugo xuất. `data-pagefind-body` và `data-pagefind-ignore` giới hạn mục được lập chỉ mục, còn partial `ple/ascii-alias.html` bổ sung cách viết bỏ dấu cho `đ/Đ`. `extend-footer.html` nạp hộp thoại và `assets/js/ple-search.js` để truy vấn `/pagefind/pagefind.js`. |
-| Tài nguyên và CMS | `static/fonts/`, `static/favicon.svg` và `assets/images/og-default.png` là nguồn font, favicon và ảnh chia sẻ. Mount trong `config/_default/hugo.toml` xuất các URL Jekyll dưới `/assets/` từ cùng nguồn. `.pages.yml` cấu hình trình soạn thảo cho `content/`, `data/` và ảnh tải lên tại `static/images/`. `archetypes/` cấp mẫu cho `hugo new`. |
-| Build, kiểm thử và triển khai | `package-lock.json` cố định các gói npm. `scripts/build.mjs` chạy Hugo, tạo `feed.xml` và chỉ mục Pagefind. CI và Deploy đều dùng ba bước kiểm thử nội dung, bản build và trình duyệt. Build tìm Hugo qua `PATH` hoặc thư mục cài đặt Windows, còn kiểm thử trình duyệt nhận `CHROME_PATH` nếu cần chỉ định executable. |
+| Tài nguyên và nội dung | `static/fonts/`, `static/favicon.svg` và `assets/images/og-default.png` là nguồn font, favicon và ảnh chia sẻ. Mount trong `config/_default/hugo.toml` bảo toàn URL tài nguyên cũ. Nội dung Markdown, dữ liệu YAML và hình ảnh trong `static/images/` được chỉnh sửa trực tiếp trong workspace. `archetypes/` cấp mẫu cho `hugo new`. |
+| Build, kiểm thử và triển khai | `package-lock.json` cố định các gói npm. `scripts/build.mjs` chạy Hugo, tạo `feed.xml` và chỉ mục Pagefind. CI và Deploy kiểm thử nội dung, Publisher, bản build và trình duyệt. Build nhận `HUGO_PATH` hoặc tìm Hugo trong PATH/thư mục cài đặt Windows; trình duyệt nhận `CHROME_PATH`. |
 
 ---
 
@@ -111,9 +112,9 @@ PhongLe206.github.io/
    - Đọc danh sách repository trong `data/github/config.yaml` và nhận `GITHUB_TOKEN` nếu có.
    - Kiểm tra cờ `private === false` trước khi ghi vào `data/github/snapshot.json`.
    - Khi một số yêu cầu lấy metadata thất bại, script dùng lại mục snapshot tương ứng nếu có. Khi không đồng bộ thành công repository nào, script giữ nguyên snapshot sẵn có.
-2. **Pages CMS:**
-   - Mọi thao tác đăng bài, cập nhật ứng dụng, sửa bio trang chủ hoặc cấu hình liên kết xã hội đều commit trực tiếp vào repository qua `.pages.yml`.
-   - Khi commit vào `main`, GitHub Actions tự động đồng bộ GitHub snapshot, build Hugo, tạo chỉ mục Pagefind, chạy toàn bộ kiểm thử rồi mới deploy lên GitHub Pages.
+2. **Antigravity và AI Publisher:**
+   - AI đọc [AI_PUBLISHER.md](AI_PUBLISHER.md), chỉnh sửa Markdown/YAML và gửi Pull Request sau khi build/test đạt yêu cầu. Bài viết dùng `npm run article:publish`; các nhóm nội dung khác sử dụng quy trình Git/PR tương tự.
+   - Sau khi CI Verification xanh và PR được merge vào `main`, GitHub Actions đồng bộ snapshot, build Hugo, tạo chỉ mục Pagefind và chạy kiểm thử trước khi deploy.
 3. **Bảo mật tĩnh:**
    - Goldmark đặt `unsafe = false` để vô hiệu hóa HTML thô tiêm vào Markdown (chống XSS).
    - Không lưu token/secret trong mã nguồn; CI dùng `secrets.GITHUB_TOKEN` mặc định của GitHub Actions với quyền tối thiểu (`contents: read`).
